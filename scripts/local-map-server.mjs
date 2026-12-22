@@ -60,7 +60,26 @@ async function uploadLocationImage(request, response) {
   }
 }
 
-async function publish(request, response) {
+// Lists what a publish would delete, so an editor that lost its data cannot wipe the map unnoticed.
+async function largeRemovals(dataPath, snapshot) {
+  let current;
+  try {
+    current = JSON.parse(await readFile(dataPath, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return [];
+    throw new Error("The current map file could not be read, so nothing was published.");
+  }
+  const lists = [["loot items", "allLootMarkers"], ["locations", "mapLocations"], ["lines", "mapLines"], ["route pins", "routeMarkers"]];
+  return lists.flatMap(([label, name]) => {
+    const before = Array.isArray(current[name]) ? current[name] : [];
+    const kept = new Set(snapshot[name].map((record) => record?.id));
+    const removed = before.filter((record) => !kept.has(record.id)).length;
+    const isLarge = removed > 0 && (removed === before.length || removed > Math.max(5, before.length * 0.05));
+    return isLarge ? [`${removed} of ${before.length} ${label}`] : [];
+  });
+}
+
+async function publish(request, response, allowRemovals) {
   let raw = "";
   for await (const chunk of request) {
     raw += chunk;
@@ -68,8 +87,8 @@ async function publish(request, response) {
   }
   try {
     const snapshot = JSON.parse(raw);
-    if (!Array.isArray(snapshot.publishedLootMarkers) || !Array.isArray(snapshot.allLootMarkers)) {
-      throw new Error("The editor did not provide valid loot marker data.");
+    if (["publishedLootMarkers", "allLootMarkers", "mapLocations", "mapLines", "routeMarkers"].some((name) => !Array.isArray(snapshot[name]))) {
+      throw new Error("The editor did not provide valid map data.");
     }
     const publishedLootMarkers = dedupeMarkers(snapshot.publishedLootMarkers);
     const cleanedSnapshot = {
@@ -79,6 +98,8 @@ async function publish(request, response) {
       lootMarkers: publishedLootMarkers,
     };
     const dataPath = join(projectRoot, "assets/games/days-gone/published-map.json");
+    const removals = allowRemovals ? [] : await largeRemovals(dataPath, cleanedSnapshot);
+    if (removals.length) return send(response, 409, JSON.stringify({ error: `This publish would delete ${removals.join(", ")}. Nothing was published.`, removals }));
     await mkdir(dirname(dataPath), { recursive: true });
     await writeFile(dataPath, `${JSON.stringify(cleanedSnapshot, null, 2)}\n`);
     run(process.execPath, ["scripts/sync-cloudflare-published-map.mjs"]);
@@ -175,14 +196,24 @@ async function speedrunRoute(request, response) {
 }
 
 createServer(async (request, response) => {
-  const url = new URL(request.url, `http://${request.headers.host}`);
-  if (request.method === "POST" && url.pathname === "/api/publish") return publish(request, response);
+  // Only the editor on this computer may talk to this server.
+  const { host, origin } = request.headers;
+  if (![`localhost:${port}`, `127.0.0.1:${port}`].includes(host) || (origin && origin !== `http://${host}`)) {
+    return send(response, 403, "Forbidden", "text/plain; charset=utf-8");
+  }
+  const url = new URL(request.url, `http://${host}`);
+  if (request.method === "POST" && url.pathname === "/api/publish") return publish(request, response, url.searchParams.get("allow-removals") === "1");
   if (request.method === "POST" && url.pathname === "/api/upload-location-image") return uploadLocationImage(request, response);
   if (request.method === "POST" && url.pathname === "/api/publish-news") return publishNews(request, response);
   if (request.method === "POST" && url.pathname === "/api/publish-region-status") return publishRegionStatus(request, response);
   if (url.pathname === "/api/speedrun-route" && (request.method === "GET" || request.method === "POST")) return speedrunRoute(request, response);
   if (request.method !== "GET" && request.method !== "HEAD") return send(response, 405, "Method not allowed", "text/plain; charset=utf-8");
-  const relativePath = url.pathname === "/" ? "editor-local.html" : decodeURIComponent(url.pathname).replace(/^\/+/, "");
+  let relativePath;
+  try {
+    relativePath = url.pathname === "/" ? "editor-local.html" : decodeURIComponent(url.pathname).replace(/^\/+/, "");
+  } catch {
+    return send(response, 400, "Bad request", "text/plain; charset=utf-8");
+  }
   const filePath = resolve(projectRoot, normalize(relativePath));
   if (!filePath.startsWith(projectRoot)) return send(response, 403, "Forbidden", "text/plain; charset=utf-8");
   try {

@@ -27,7 +27,8 @@ function storedLocationType(value) {
 }
 
 export class MapLocationEditor {
-  constructor({ store, elements, regionForPosition }) {
+  constructor({ store, elements, regionForPosition, onDelete }) {
+    this.onDelete = onDelete;
     this.store = store;
     this.elements = elements;
     this.regionForPosition = regionForPosition;
@@ -166,6 +167,7 @@ export class MapLocationEditor {
     const linkedArrivals = this.store.getAll().filter((item) => item.parentId === marker.id);
     linkedArrivals.forEach((arrival) => this.store.remove(arrival.id));
     this.store.remove(marker.id);
+    this.onDelete?.(marker.title, [marker, ...linkedArrivals]);
     this.reset();
   }
 

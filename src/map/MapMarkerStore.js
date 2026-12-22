@@ -1,6 +1,7 @@
 export class MapMarkerStore {
   constructor(storageKey) {
     this.storageKey = storageKey;
+    this.hasSavedData = localStorage.getItem(storageKey) !== null;
     this.markers = this.read();
     this.listeners = new Set();
   }
@@ -10,6 +11,13 @@ export class MapMarkerStore {
       const markers = JSON.parse(localStorage.getItem(this.storageKey) ?? "[]");
       return Array.isArray(markers) ? markers : [];
     } catch { return []; }
+  }
+
+  // Shows the records saved on disk when this browser has never stored its own.
+  seed(markers) {
+    if (this.hasSavedData || !Array.isArray(markers)) return;
+    this.markers = [...markers];
+    this.listeners.forEach((listener) => listener(this.getAll()));
   }
 
   getAll() { return [...this.markers]; }

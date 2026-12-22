@@ -1,7 +1,8 @@
 const TYPES = [["passable", "Passable route"], ["blocked", "Impassable barrier"], ["boundary", "Area boundary"]];
 
 export class MapLineEditor {
-  constructor({ store, layer, elements, positionForEvent, draftForStart, onFinish }) {
+  constructor({ store, layer, elements, positionForEvent, draftForStart, onFinish, onDelete }) {
+    this.onDelete = onDelete;
     this.store = store; this.layer = layer; this.elements = elements; this.positionForEvent = positionForEvent; this.draftForStart = draftForStart; this.onFinish = onFinish; this.draft = null; this.selectedId = null;
     elements.type.replaceChildren(...TYPES.map(([value, label]) => new Option(label, value)));
     elements.start.addEventListener("click", () => this.start());
@@ -34,6 +35,6 @@ export class MapLineEditor {
     window.addEventListener("pointerup", finish, true);
     window.addEventListener("pointercancel", finish, true);
   }
-  delete() { if (!this.selectedId) return; this.store.remove(this.selectedId); this.reset(); }
+  delete() { if (!this.selectedId) return; const line = this.store.getAll().find((item) => item.id === this.selectedId); this.store.remove(this.selectedId); if (line) this.onDelete?.(line); this.reset(); }
   reset() { this.draft = null; this.selectedId = null; this.elements.start.disabled = false; this.elements.finish.disabled = true; this.elements.cancel.disabled = true; this.elements.delete.disabled = true; this.elements.status.textContent = "Choose a line type, then start drawing."; this.render(); }
 }

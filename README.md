@@ -31,11 +31,11 @@ Built with **HTML, CSS, JavaScript, Native ES Modules, and Node.js**.
 node scripts/local-map-server.mjs
 ```
 
-Public map: `http://localhost:8173/readonly/`
+Open the [local public map](http://localhost:8173/readonly/index.html) with the server running.
 
-Local editor: `http://localhost:8173/editor-local.html`
+The [local editor](http://localhost:8173/editor-local.html) requires private files omitted from a fresh clone.
 
-See [TERRA_GUIDE.md](TERRA_GUIDE.md) for detailed project documentation.
+See [CLAUDE.md](CLAUDE.md) for setup, editor backups and publishing, and [TERRA_GUIDE.md](TERRA_GUIDE.md) for the technical reference.
 
 ## Contributing
 

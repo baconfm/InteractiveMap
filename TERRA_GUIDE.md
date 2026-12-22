@@ -116,6 +116,8 @@ node scripts/local-map-server.mjs
 
 Use `http://localhost:8173/editor-local.html`, `/readonly/index.html`, or `/WIP/speedrun.html`. The server's file handling does not resolve `/readonly/` to an index page; use the explicit filename locally. Keep the user's usual hostname/port for their browser autosave. Reuse an existing server when available; inspect its state before starting another. A server code change requires restarting that server; a static module/CSS change normally requires only reload. The launcher `start-local-map-editor.bat` opens the editor and runs this server.
 
+For a 403 from the Node server, check that the Host is `localhost:<port>` or `127.0.0.1:<port>` and any Origin header matches `http://<host>:<port>` exactly. Use the same hostname throughout the session. A malformed percent escape in a static path returns 400.
+
 `start-local-map.bat` starts a Python static server at port 8000 and opens `/readonly/`. It has no editor API endpoints, so it cannot test uploads, Speedrun route loading, or publishing. Do not mistake a static server's API errors for frontend bugs.
 
 Focused read-only checks:

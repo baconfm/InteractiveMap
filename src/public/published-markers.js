@@ -1,3 +1,4 @@
+import { readSetting, writeSetting } from "./safe-storage.js";
 import { PUBLISHED_MAP_DATA_URL } from "../data/games/days-gone/published-map-source.js";
 import { canonicalLootItemName } from "../data/games/days-gone/loot-item-icons.js";
 
@@ -26,7 +27,7 @@ export async function loadPublishedMap() {
     if (manifestResponse.ok) {
       const manifest = await manifestResponse.json();
       const version = String(manifest.generatedAt ?? manifest.version ?? "");
-      const cachedVersion = localStorage.getItem("days-gone-map-data-version");
+      const cachedVersion = readSetting("days-gone-map-data-version");
       const snapshots = await Promise.all(manifest.regions.map(async (region) => {
         const url = new URL(assetUrl(region.path));
         if (version && version !== cachedVersion) url.searchParams.set("v", version);
@@ -34,7 +35,7 @@ export async function loadPublishedMap() {
         if (!response.ok) throw new Error(`Could not load ${region.label}.`);
         return response.json();
       }));
-      if (version) localStorage.setItem("days-gone-map-data-version", version);
+      if (version) writeSetting("days-gone-map-data-version", version);
       lootMarkers = snapshots.flatMap((snapshot) => snapshot.markers ?? []);
       locationMarkers = snapshots.flatMap((snapshot) => snapshot.locations ?? []);
     } else {

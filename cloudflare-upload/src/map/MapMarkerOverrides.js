@@ -63,17 +63,42 @@ export class MapMarkerOverrides {
     this.listeners.forEach((listener) => listener(this.getAll(), "reset"));
   }
 
+  // Makes the stored records match a backup, relative to the records on disk.
+  replaceAll(markers) {
+    const base = new Map(this.uniqueMarkers(this.baseMarkers).map((marker) => [marker.id, JSON.stringify(marker)]));
+    const kept = new Set(markers.map((marker) => marker.id));
+    this.manualMarkers = markers.filter((marker) => base.get(marker.id) !== JSON.stringify(marker));
+    this.overrides = Object.fromEntries([...base.keys()].filter((id) => !kept.has(id)).map((id) => [id, { hidden: true }]));
+    localStorage.setItem(`${this.storageKey}:manual`, JSON.stringify(this.manualMarkers));
+    localStorage.setItem(this.storageKey, JSON.stringify(this.overrides));
+  }
+
+  // Returns a function that puts the record back.
   remove(id) {
-    const isManual = this.manualMarkers.some((marker) => marker.id === id);
+    const removedMarker = this.manualMarkers.find((marker) => marker.id === id);
+    const removedOverride = this.overrides[id];
+    const isManual = Boolean(removedMarker);
     if (isManual) {
       this.manualMarkers = this.manualMarkers.filter((marker) => marker.id !== id);
       localStorage.setItem(`${this.storageKey}:manual`, JSON.stringify(this.manualMarkers));
       delete this.overrides[id];
+      // Once published, a manual record is on disk too and would come straight back.
+      if (this.baseMarkers.some((marker) => marker.id === id)) this.overrides[id] = { hidden: true };
     } else {
       this.overrides[id] = { ...this.overrides[id], hidden: true };
     }
     localStorage.setItem(this.storageKey, JSON.stringify(this.overrides));
     this.listeners.forEach((listener) => listener(this.getAll(), "remove"));
+    return () => {
+      if (removedMarker) {
+        this.manualMarkers = [...this.manualMarkers, removedMarker];
+        localStorage.setItem(`${this.storageKey}:manual`, JSON.stringify(this.manualMarkers));
+      }
+      if (removedOverride) this.overrides[id] = removedOverride;
+      else delete this.overrides[id];
+      localStorage.setItem(this.storageKey, JSON.stringify(this.overrides));
+      this.listeners.forEach((listener) => listener(this.getAll(), "add"));
+    };
   }
 
   subscribe(listener) {

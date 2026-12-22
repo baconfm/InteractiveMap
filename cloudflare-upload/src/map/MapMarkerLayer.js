@@ -1,4 +1,9 @@
 import { craftableRecipesForItems } from "../data/games/days-gone/crafting-recipes.js";
+import { playerNote } from "../data/games/days-gone/loot-rules.js";
+
+// Screen pixels drawn beyond the viewport, and how much of that must remain before redrawing.
+const VIEW_BUFFER = 240;
+const VIEW_MARGIN = 120;
 
 export class MapMarkerLayer {
   constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, clusterRadius = 52, combineMatchingBelowZoom, combineMatchingRadius = 34, clusterSingletons = false } = {}) {
@@ -15,26 +20,34 @@ export class MapMarkerLayer {
     this.zoom = 1;
     this.layoutZoom = 1;
     this.viewBounds = null;
-    this.renderedViewCenter = null;
+    this.renderedBounds = null;
+    this.laidOutMarkers = [];
+    this.selectedId = null;
   }
 
   render(markers) {
     this.markers = markers;
     this.layoutZoom = this.zoom;
-    const laidOutMarkers = this.layoutMarkers(this.displayMarkers(markers));
-    this.element.replaceChildren(...laidOutMarkers.map((marker) => this.createMarker(marker)));
+    this.laidOutMarkers = this.layoutMarkers(this.displayMarkers(markers));
+    this.renderVisible();
+  }
+
+  // Draws the current layout near the screen without regrouping the markers.
+  renderVisible() {
+    this.renderedBounds = this.viewBounds;
+    this.element.replaceChildren(...this.visibleMarkers(this.laidOutMarkers).map((marker) => this.createMarker(marker)));
   }
 
   setZoom(zoom) {
     const zoomChanged = Math.abs(zoom - this.zoom) > 0.001;
-    if (!zoomChanged) return;
+    if (!zoomChanged) return false;
     const previousZoom = this.zoom;
     this.zoom = zoom;
     this.element.style.setProperty("--map-marker-scale", String(1 / zoom));
     const shouldRelayout = Math.abs(zoom - this.layoutZoom) > 0.3 || this.displayMode(zoom) !== this.displayMode(previousZoom);
-    if (shouldRelayout && this.markers?.length) {
-      this.render(this.markers);
-    }
+    if (!shouldRelayout || !this.markers?.length) return false;
+    this.render(this.markers);
+    return true;
   }
 
   isClustering(zoom) {
@@ -59,18 +72,17 @@ export class MapMarkerLayer {
   }
 
   setView({ x, y, zoom }, { width, height }) {
-    const buffer = 180 / zoom;
-    const center = { x: (width / 2 - x) / zoom, y: (height / 2 - y) / zoom };
-    this.viewBounds = {
-      left: -x / zoom - buffer, right: (width - x) / zoom + buffer,
-      top: -y / zoom - buffer, bottom: (height - y) / zoom + buffer,
-    };
-    if (!this.markers?.length || this.isClustering(this.zoom)) return;
-    const minimumMove = buffer / 2;
-    if (!this.renderedViewCenter || Math.hypot(center.x - this.renderedViewCenter.x, center.y - this.renderedViewCenter.y) > minimumMove) {
-      this.renderedViewCenter = center;
-      this.render(this.markers);
-    }
+    const boundsWithPadding = (pixels) => ({
+      left: (-x - pixels) / zoom, right: (width - x + pixels) / zoom,
+      top: (-y - pixels) / zoom, bottom: (height - y + pixels) / zoom,
+    });
+    this.viewBounds = boundsWithPadding(VIEW_BUFFER);
+    if (this.setZoom(zoom) || !this.markers?.length) return;
+    const needed = boundsWithPadding(VIEW_MARGIN);
+    const drawn = this.renderedBounds;
+    if (drawn && needed.left >= drawn.left && needed.right <= drawn.right && needed.top >= drawn.top && needed.bottom <= drawn.bottom) return;
+    if (this.isClustering(this.zoom)) this.renderVisible();
+    else this.render(this.markers);
   }
 
   displayMarkers(markers) {
@@ -261,20 +273,23 @@ export class MapMarkerLayer {
   }
 
   select(markerId) {
+    this.selectedId = markerId ?? null;
     this.element.querySelectorAll(".map-marker--selected").forEach((element) => element.classList.remove("map-marker--selected"));
-    this.element.querySelector(`[data-marker-id="${CSS.escape(markerId)}"]`)?.classList.add("map-marker--selected");
+    if (this.selectedId === null) return;
+    this.element.querySelector(`[data-marker-id="${CSS.escape(this.selectedId)}"]`)?.classList.add("map-marker--selected");
   }
 
   createMarker(marker) {
     const element = document.createElement("span");
     element.className = "map-marker";
+    if (marker.id === this.selectedId) element.classList.add("map-marker--selected");
     element.style.left = `${(marker.position.x / this.mapSize.width) * 100}%`;
     element.style.top = `${(marker.position.y / this.mapSize.height) * 100}%`;
     element.title = [
       marker.title,
-      marker.grid && `Grid ${marker.grid}`,
-      marker.category,
-      marker.note,
+      marker.grid && marker.grid !== "Manual" && `Grid ${marker.grid}`,
+      marker.category !== "Manual placement" && marker.category,
+      playerNote(marker),
     ].filter(Boolean).join("\n");
     element.setAttribute("aria-label", marker.title);
     element.dataset.markerId = marker.id;

@@ -1,3 +1,3 @@
 import { initMapApplication } from "./public/MapApplication.js";
 
-initMapApplication({ showRandomEncounters: true });
+initMapApplication({ showRandomEncounters: true, showLocations: true });

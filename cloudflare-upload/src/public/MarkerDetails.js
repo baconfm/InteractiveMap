@@ -1,5 +1,6 @@
+import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
-import { isNewGamePlusOnly, isOneTimeSpawn } from "../data/games/days-gone/loot-rules.js";
+import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
 import { LOOT_LEGEND_GROUPS } from "../data/games/days-gone/loot-legend.js";
 
 function isYouTubeUrl(value) {
@@ -23,7 +24,7 @@ export function createMarkerDetails({ layer }) {
   listSettings.className = "marker-details__settings";
   listSettings.innerHTML = `<summary>⚙ Item list settings</summary><label>Item text size <output>100%</output><input type="range" min="80" max="250" step="10" value="100" /></label>`;
   const listSize = listSettings.querySelector("input");
-  const savedSize = Number(localStorage.getItem("days-gone-summary-text-size-v1"));
+  const savedSize = Number(readSetting("days-gone-summary-text-size-v1"));
   listSize.value = String(savedSize >= 80 && savedSize <= 250 ? savedSize : 100);
   const applyListSize = () => {
     panel.style.setProperty("--summary-text-scale", Number(listSize.value) / 100);
@@ -32,7 +33,7 @@ export function createMarkerDetails({ layer }) {
   applyListSize();
   listSize.addEventListener("input", () => {
     applyListSize();
-    localStorage.setItem("days-gone-summary-text-size-v1", listSize.value);
+    writeSetting("days-gone-summary-text-size-v1", listSize.value);
   });
   const locationLabels = {
     camp: "Camp",
@@ -42,7 +43,7 @@ export function createMarkerDetails({ layer }) {
     random_encounter: "Random encounter",
   };
 
-  close?.addEventListener("click", () => { panel.hidden = true; });
+  close?.addEventListener("click", () => { panel.hidden = true; layer.select(null); });
 
   const summarySection = (label, entries, className = "") => {
     const section = document.createElement("section");
@@ -74,7 +75,7 @@ export function createMarkerDetails({ layer }) {
         if (marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
         if (marker.randomEncounters) description.append(summarySection("Random encounters", [`Random encounter ×${marker.randomEncounters}`], "marker-details__chips--encounters"));
       } else {
-        description.textContent = marker.note || marker.grid || "No additional location notes yet.";
+        description.textContent = playerNote(marker) || (marker.grid !== "Manual" && marker.grid) || "No additional location notes yet.";
       }
       const attachments = Array.isArray(marker.photos) ? marker.photos : [];
       photos.replaceChildren(...attachments.map((url, index) => {
@@ -100,6 +101,6 @@ export function createMarkerDetails({ layer }) {
       panel.hidden = false;
       layer.select(marker.id);
     },
-    hide() { panel.hidden = true; },
+    hide() { panel.hidden = true; layer.select(null); },
   };
 }

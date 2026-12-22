@@ -1,3 +1,4 @@
+import { readSetting, writeSetting } from "./safe-storage.js";
 import { APP_CONFIG } from "../core/config.js";
 import { daysGoneMap } from "../data/games/days-gone/map.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
@@ -12,6 +13,16 @@ import { loadPublishedMap } from "./published-markers.js";
 const assetUrl = (path) => new URL(`../../${path}`, import.meta.url).href;
 const tileTemplateUrl = (template) => assetUrl(template.replace("{x}", "tile-column-placeholder").replace("{y}", "tile-row-placeholder"))
   .replace("tile-column-placeholder", "{x}").replace("tile-row-placeholder", "{y}");
+
+// Share of the maximum zoom where area clusters open into item pins.
+const DEFAULT_SPLIT_PERCENT = 0.5;
+
+const LOCATION_FILTERS = [
+  ["camp", "Camps"],
+  ["ambush_camp", "Ambush camps"],
+  ["nero_checkpoint", "NERO checkpoints"],
+  ["frog_jump", "Frog jumps"],
+];
 
 function configuredMap() {
   return {
@@ -34,7 +45,7 @@ function sharedMapState() {
 function applySharedView(engine, state) {
   if (!state.hasView || ![state.x, state.y, state.z].every(Number.isFinite)) return;
   const { width, height } = engine.getViewportSize();
-  const zoom = Math.min(APP_CONFIG.camera.maxZoom, Math.max(APP_CONFIG.camera.minZoom, state.z));
+  const zoom = Math.min(APP_CONFIG.camera.maxZoom, Math.max(engine.camera.minZoom, state.z));
   engine.camera.zoom = zoom;
   engine.camera.x = width / 2 - state.x * zoom;
   engine.camera.y = height / 2 - state.y * zoom;
@@ -62,12 +73,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     filterTextSizeValue.textContent = `${filterTextSize.value}%`;
   };
   if (filterTextSize) {
-    const savedSize = Number(localStorage.getItem("days-gone-filter-text-size-v1"));
+    const savedSize = Number(readSetting("days-gone-filter-text-size-v1"));
     filterTextSize.value = String(savedSize >= 80 && savedSize <= 250 ? savedSize : 100);
     applyFilterTextSize();
     filterTextSize.addEventListener("input", () => {
       applyFilterTextSize();
-      localStorage.setItem("days-gone-filter-text-size-v1", filterTextSize.value);
+      writeSetting("days-gone-filter-text-size-v1", filterTextSize.value);
     });
   }
   const randomEncountersToggle = document.querySelector("#random-encounters-toggle");
@@ -77,12 +88,14 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const randomEncounterKindsRoot = document.querySelector("#random-encounter-kind-filters");
   const sharedState = sharedMapState();
   const isMobile = window.matchMedia("(max-width: 640px)").matches;
-  const savedSplit = Number.parseFloat(localStorage.getItem("days-gone-public-cluster-split-percent-v3"));
-  const splitPercent = Math.max(isMobile ? 0.94 : 0.92, Number.isFinite(savedSplit) && savedSplit >= 0.15 && savedSplit <= 1 ? savedSplit : 0);
+  const savedSplit = Number.parseFloat(readSetting("days-gone-public-cluster-split-percent-v3"));
+  const splitPercent = Number.isFinite(savedSplit) && savedSplit >= 0.15 && savedSplit <= 1 ? savedSplit : DEFAULT_SPLIT_PERCENT;
   let mapClickHandler = onMapClick;
+  let loadFailed = false;
   let publishedMarkers = [];
   let locationMarkers = [];
   let visibleLootMarkers = [];
+  const hiddenLocationTypes = new Set();
   let visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
   mobileFiltersToggle?.addEventListener("click", () => {
     const open = !mapLegend.classList.contains("is-mobile-open");
@@ -102,7 +115,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     cameraConfig: APP_CONFIG.camera,
     onPointerMove: ({ x, y }) => { readout.value = `X ${Math.round(x)} · Y ${Math.round(y)}`; },
     onMapClick: (position) => mapClickHandler?.(position),
-    onBackgroundLoad: () => emptyState.classList.add("is-hidden"),
+    onBackgroundLoad: () => { if (!loadFailed) emptyState.classList.add("is-hidden"); },
   });
   if (isMobile) engine.onPointerMove = undefined;
 
@@ -128,12 +141,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       status.textContent = `Published map - ${visibleMarkers.length} of ${total} ${filterLabel} markers shown`;
     },
   });
-  const activeRandomEncounters = () => !showLocations && showRandomEncounters && randomEncountersToggle?.checked
+  const activeRandomEncounters = () => showRandomEncounters && randomEncountersToggle?.checked
     ? locationMarkers.filter((marker) => marker.type === "random_encounter" && visibleEncounterKinds.has(randomEncounterKind(marker)))
     : [];
   const renderLootMarkers = () => lootLayer.render([...visibleLootMarkers, ...activeRandomEncounters()]);
   const renderLocationMarkers = () => locationLayer.render(showLocations
-    ? locationMarkers.filter((marker) => marker.type !== "fast_travel_arrival")
+    ? locationMarkers.filter((marker) => marker.type !== "fast_travel_arrival" && !(showRandomEncounters && marker.type === "random_encounter") && !hiddenLocationTypes.has(marker.type))
     : []);
   const setOverviewMode = (zoom) => {
     const active = zoom <= APP_CONFIG.camera.minZoom * 1.5;
@@ -144,8 +157,26 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   };
   randomEncountersToggle?.addEventListener("change", () => {
     renderLootMarkers();
-    renderLocationMarkers();
   });
+
+  const locationFiltersRoot = document.createElement("div");
+  randomEncounterKindsRoot?.after(locationFiltersRoot);
+  const renderLocationFilters = () => {
+    locationFiltersRoot.replaceChildren(...LOCATION_FILTERS.flatMap(([type, label]) => {
+      const count = locationMarkers.filter((marker) => marker.type === type).length;
+      if (!showLocations || !count) return [];
+      const item = document.createElement("label");
+      item.className = "map-legend__item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox"; checkbox.checked = !hiddenLocationTypes.has(type);
+      checkbox.addEventListener("change", () => { checkbox.checked ? hiddenLocationTypes.delete(type) : hiddenLocationTypes.add(type); renderLocationMarkers(); });
+      const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon({ type, title: label });
+      const text = document.createElement("span"); text.textContent = label;
+      const badge = document.createElement("span"); badge.className = "map-legend__count"; badge.textContent = String(count);
+      item.append(checkbox, icon, text, badge);
+      return [item];
+    }));
+  };
 
   const renderRandomEncounterFilters = (randomEncounters) => {
     if (!randomEncounterKindsRoot) return;
@@ -174,15 +205,14 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   clusterZoomInput?.addEventListener("input", () => {
     const percent = Number(clusterZoomInput.value) / 100;
     clusterZoomValue.textContent = `${clusterZoomInput.value}%`;
-    localStorage.setItem("days-gone-public-cluster-split-percent-v3", String(percent));
+    writeSetting("days-gone-public-cluster-split-percent-v3", String(percent));
     lootLayer.setClusterBelowZoom(APP_CONFIG.camera.maxZoom * percent);
   });
   engine.onCameraChange = (camera) => {
     locationLayer.setZoom(camera.zoom);
     overlayLayer.setZoom(camera.zoom);
-    lootLayer.setZoom(camera.zoom);
-    setOverviewMode(camera.zoom);
     lootLayer.setView(camera, engine.getViewportSize());
+    setOverviewMode(camera.zoom);
   };
   bindControls(engine);
   engine.mount();
@@ -221,12 +251,17 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (randomEncountersIcon && randomEncounters[0]) randomEncountersIcon.innerHTML = renderDaysGoneMarkerIcon(randomEncounters[0]);
     if (randomEncountersCount) randomEncountersCount.textContent = String(randomEncounters.length);
     renderRandomEncounterFilters(randomEncounters);
+    renderLocationFilters();
     renderLocationMarkers();
     status.textContent = `Published map · ${lootMarkers.length} reviewed loot markers`;
     onReady?.({ engine, map, markers: lootMarkers, locationMarkers, lootLayer, locationLayer, overlayLayer, details, setMapClickHandler });
   }).catch((error) => {
     console.warn(error);
-    status.textContent = "Published snapshot not added yet";
+    loadFailed = true;
+    status.textContent = "Map data couldn't load";
+    emptyState.querySelector(".map-empty-state__eyebrow").textContent = "Map data couldn't load";
+    emptyState.querySelector("p").textContent = "Refresh the page, or tell us on Discord.";
+    emptyState.classList.remove("is-hidden");
   });
 
   function setMapClickHandler(handler) { mapClickHandler = handler; }

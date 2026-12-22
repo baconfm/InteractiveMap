@@ -1,9 +1,17 @@
 export class MapLineStore {
   constructor(storageKey) {
     this.storageKey = storageKey;
+    this.hasSavedData = localStorage.getItem(storageKey) !== null;
     try { this.lines = JSON.parse(localStorage.getItem(storageKey) ?? "[]"); } catch { this.lines = []; }
     if (!Array.isArray(this.lines)) this.lines = [];
     this.listeners = new Set();
+  }
+
+  // Shows the records saved on disk when this browser has never stored its own.
+  seed(lines) {
+    if (this.hasSavedData || !Array.isArray(lines)) return;
+    this.lines = [...lines];
+    this.listeners.forEach((listener) => listener(this.getAll()));
   }
 
   getAll() { return [...this.lines]; }

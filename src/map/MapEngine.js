@@ -141,7 +141,14 @@ export class MapEngine {
       this.camera.zoomAt(this.cameraConfig.zoomStep, this.toViewportPoint(event));
       this.render();
     });
-    window.addEventListener("resize", () => this.resetView());
+    // Keep the same zoom and centre when the window is resized or a phone is rotated.
+    let size = this.getViewportSize();
+    window.addEventListener("resize", () => {
+      const next = this.getViewportSize();
+      this.camera.panBy((next.width - size.width) / 2, (next.height - size.height) / 2);
+      size = next;
+      this.render();
+    });
   }
 
   startPinch() {

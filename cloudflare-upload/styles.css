@@ -394,3 +394,9 @@ button, output { font: inherit; }
   .hide-deek-game-panel { top: auto; bottom: 74px; left: 16px; width: min(310px, calc(100vw - 32px)); backdrop-filter: none; }
   .editor-panel { top: 77px; right: 16px; }
 }
+
+/* Keep zoom controls and hint clear of the filter panel. */
+@media (min-width: 641px) {
+  .map-legend ~ .map-controls { right: 312px; }
+  .map-legend ~ .map-hint { right: 373px; }
+}
