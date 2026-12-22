@@ -4,6 +4,8 @@ import { playerNote } from "../data/games/days-gone/loot-rules.js";
 // Screen pixels drawn beyond the viewport, and how much of that must remain before redrawing.
 const VIEW_BUFFER = 240;
 const VIEW_MARGIN = 120;
+// Map units per group when fully zoomed out.
+const OVERVIEW_CELL_SIZE = 740;
 
 export class MapMarkerLayer {
   constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, clusterRadius = 52, combineMatchingBelowZoom, combineMatchingRadius = 34, clusterSingletons = false } = {}) {
@@ -88,7 +90,7 @@ export class MapMarkerLayer {
   displayMarkers(markers) {
     const inaccessible = markers.filter((marker) => marker.inaccessible === true);
     if (inaccessible.length) return [...this.displayMarkers(markers.filter((marker) => marker.inaccessible !== true)), ...this.visibleMarkers(inaccessible)];
-    if (this.isClustering(this.zoom)) return this.clusterSingletons ? this.overviewRegionClusters(markers) : this.clusterMarkers(markers);
+    if (this.isClustering(this.zoom)) return this.clusterSingletons ? this.overviewClusters(markers) : this.clusterMarkers(markers);
     const visible = this.visibleMarkers(markers);
     if (this.isCombiningMatching(this.zoom)) return this.combineMatchingMarkers(visible);
     return visible;
@@ -106,32 +108,15 @@ export class MapMarkerLayer {
     return this.clustersFromGroups(this.nearbyGroups(markers, radiusInMapUnits));
   }
 
-  overviewRegionClusters(markers) {
-    const regions = new Map();
+  // Groups by position, not saved region, so every area with loot has a marker near it.
+  overviewClusters(markers) {
+    const cells = new Map();
     markers.forEach((marker) => {
-      const key = marker.region || "Unassigned";
-      if (!regions.has(key)) regions.set(key, []);
-      regions.get(key).push(marker);
+      const key = `${Math.floor(marker.position.x / OVERVIEW_CELL_SIZE)},${Math.floor(marker.position.y / OVERVIEW_CELL_SIZE)}`;
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key).push(marker);
     });
-    const groups = [];
-    regions.forEach((regionMarkers) => {
-      const xValues = regionMarkers.map((marker) => marker.position.x);
-      const yValues = regionMarkers.map((marker) => marker.position.y);
-      const minimumX = Math.min(...xValues);
-      const minimumY = Math.min(...yValues);
-      const width = Math.max(1, Math.max(...xValues) - minimumX + 1);
-      const height = Math.max(1, Math.max(...yValues) - minimumY + 1);
-      const cells = new Map();
-      regionMarkers.forEach((marker) => {
-        const column = Math.min(2, Math.floor(((marker.position.x - minimumX) / width) * 3));
-        const row = Math.min(1, Math.floor(((marker.position.y - minimumY) / height) * 2));
-        const key = `${column},${row}`;
-        if (!cells.has(key)) cells.set(key, []);
-        cells.get(key).push(marker);
-      });
-      groups.push(...cells.values());
-    });
-    return this.clustersFromGroups(groups);
+    return this.clustersFromGroups([...cells.values()]);
   }
 
   clustersFromGroups(groups) {
