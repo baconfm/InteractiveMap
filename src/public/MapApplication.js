@@ -160,9 +160,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   let dataLoaded = false;
   // Pins that come straight from the game files. They share the filter rows of the published pins.
   const extraLayers = showOptionalLayers ? OPTIONAL_LAYERS.filter(({ id, merged }) => merged && (!focusedMap || focusedMap.extraLayers?.includes(id))) : [];
-  let animalMarkers = [];
-  let showAnimals = false;
-  let animalsCheckbox;
+  const ownLayers = showOptionalLayers && !focusedMap ? OPTIONAL_LAYERS.filter(({ merged }) => !merged).map((layer) => ({ layer, markers: [], checkbox: document.createElement("input") })) : [];
+  let linkedHiddenPin;
   let visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
   const setFiltersOpen = (open) => {
     mapLegend.classList.toggle("is-mobile-open", open);
@@ -392,8 +391,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       visibleEncounterKinds = new Set(shown ? RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind) : []);
       if (randomEncountersToggle) randomEncountersToggle.checked = shown;
       if (!shown) {
-        showAnimals = false;
-        if (animalsCheckbox) animalsCheckbox.checked = false;
+        ownLayers.forEach(({ checkbox }) => { checkbox.checked = false; });
+        linkedHiddenPin = undefined;
       }
       renderRandomEncounterFilters();
       renderLocationFilters();
@@ -415,16 +414,17 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && isKindShown(marker);
   };
   const renderPins = () => {
-    const animals = showAnimals ? animalMarkers : [];
+    const ownPins = ownLayers.filter(({ checkbox }) => checkbox.checked).flatMap(({ markers }) => markers);
+    if (linkedHiddenPin && !ownPins.some(({ id }) => id === linkedHiddenPin.id)) ownPins.push(linkedHiddenPin);
     const pins = [
       ...visibleLootMarkers.filter(isPinShown),
       ...(showLocations || showRandomEncounters ? locationMarkers.filter((marker) => (showLocations || marker.type === "random_encounter") && isPinShown(marker)) : []),
-      ...animals,
+      ...ownPins,
     ];
     lootLayer.render(pins);
     updatePlaceNames();
     if (!dataLoaded || focusedMap?.heat) return;
-    const total = publishedMarkers.length + locationMarkers.filter(({ type }) => type !== "fast_travel_arrival").length + animals.length;
+    const total = publishedMarkers.length + locationMarkers.filter(({ type }) => type !== "fast_travel_arrival").length + ownPins.length;
     const { spawn } = legend.getState();
     const count = (number) => number.toLocaleString("en");
     // The spawn filter is about loot, so its count leaves out places and encounters.
@@ -477,7 +477,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       loadingNote.fail("Some pins couldn't load.", () => { loadingNote.hide(); loadExtraPins(); });
       return;
     }
-    if (!pins.length) return;
+    if (!pins.length) return openHiddenPin();
     const loot = pins.filter(hasLegendRow);
     publishedMarkers = [...publishedMarkers, ...loot];
     locationMarkers = [...locationMarkers, ...pins.filter((marker) => !hasLegendRow(marker))];
@@ -488,37 +488,43 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe(), { keepDetails: true });
     const linkedPin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
     if (linkedPin) showPin(linkedPin, { animate: false });
+    else openHiddenPin();
   };
-  // Animals have no other row to belong to, so they keep their own.
-  const createAnimalsRow = () => {
-    const layer = OPTIONAL_LAYERS.find(({ id }) => id === "animals");
-    if (focusedMap || !showOptionalLayers) return;
+  // Layers that don't belong in another row get their own on the full map.
+  const createOwnLayerRow = (own) => {
+    const { layer, checkbox } = own;
     const item = document.createElement("label");
     item.className = "map-legend__item";
-    animalsCheckbox = document.createElement("input");
-    animalsCheckbox.type = "checkbox";
-    animalsCheckbox.dataset.optionalLayer = layer.id;
+    checkbox.type = "checkbox";
+    checkbox.dataset.optionalLayer = layer.id;
     const toggle = async () => {
-      showAnimals = animalsCheckbox.checked;
       try {
-        if (showAnimals && !animalMarkers.length) animalMarkers = await loadOptionalLayer(layer.file);
+        if (checkbox.checked && !own.markers.length) own.markers = await loadOptionalLayer(layer.file);
       } catch (error) {
         console.warn(error);
-        showAnimals = false;
-        animalsCheckbox.checked = false;
-        status.textContent = "The animals couldn't load. Try again.";
+        checkbox.checked = false;
+        status.textContent = `${layer.label} couldn't load. Try again.`;
         return;
       }
       renderPins();
     };
-    animalsCheckbox.addEventListener("change", toggle);
+    checkbox.addEventListener("change", toggle);
     const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon(layer.icon);
     const text = document.createElement("span"); text.textContent = layer.label;
-    item.append(animalsCheckbox, icon, text);
+    item.append(checkbox, icon, text);
     locationLayersRoot.append(item);
-    if (!sharedState.layers.includes("animals")) return;
-    animalsCheckbox.checked = true;
+    if (!sharedState.layers.includes(layer.id)) return;
+    checkbox.checked = true;
     toggle();
+  };
+  // A link to a pin of a layer that is off still opens it, and shows that pin alone.
+  const openHiddenPin = async () => {
+    if (!showOptionalLayers || !sharedState.pin || focusedMap?.heat || [...publishedMarkers, ...locationMarkers].some(({ id }) => id === sharedState.pin)) return;
+    const layers = await Promise.all(OPTIONAL_LAYERS.filter(({ merged }) => !merged).map(({ file }) => loadOptionalLayer(file).catch(() => [])));
+    linkedHiddenPin = layers.flat().find(({ id }) => id === sharedState.pin);
+    if (!linkedHiddenPin) return;
+    renderPins();
+    showPin(linkedHiddenPin, { animate: false });
   };
 
   const renderRandomEncounterFilters = () => {
@@ -626,7 +632,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       if (spawns.together) url.searchParams.set("together", "1");
       spawns.without.forEach((source) => url.searchParams.append("without", source));
     }
-    if (showAnimals) url.searchParams.append("layer", "animals");
+    ownLayers.filter(({ checkbox }) => checkbox.checked).forEach(({ layer }) => url.searchParams.append("layer", layer.id));
     if (filters.spawn !== "all") url.searchParams.set("spawn", filters.spawn);
     await copyLink(share, url.href);
   });
@@ -648,7 +654,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (randomEncountersIcon && randomEncounters[0]) randomEncountersIcon.innerHTML = renderDaysGoneMarkerIcon(randomEncounters[0]);
     renderRandomEncounterFilters();
     renderLocationFilters();
-    createAnimalsRow();
+    ownLayers.forEach(createOwnLayerRow);
     dataLoaded = true;
     renderPins();
     openStartView();

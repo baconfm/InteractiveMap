@@ -97,6 +97,10 @@ function withOneTimeSpawnBadge(marker, icon) {
 }
 
 export function renderDaysGoneMarkerIcon(marker) {
+  if (marker.type === "out_of_bounds") return mapIcon("Out of bounds");
+  if (marker.outOfBounds) {
+    return `<span class="inaccessible-loot-icon">${renderDaysGoneMarkerIcon({ ...marker, outOfBounds: false })}<b class="inaccessible-loot-icon__badge" aria-label="Out of bounds">!</b></span>`;
+  }
   if (marker.inaccessible === true) {
     return `<span class="inaccessible-loot-icon">${renderDaysGoneMarkerIcon({ ...marker, inaccessible: false })}<b class="inaccessible-loot-icon__badge" aria-label="Inaccessible loot">!</b></span>`;
   }

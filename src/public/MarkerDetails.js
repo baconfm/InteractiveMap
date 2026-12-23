@@ -97,6 +97,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       // Named collectibles show their kind. Everything else shows its filter group.
       const label = kind !== marker.title ? kind : isLoot ? legendGroupFor(marker).label : "";
       const spawnLabel = locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
+        : marker.outOfBounds ? "Out of bounds"
         : marker.inaccessible === true ? "Inaccessible loot · see access notes"
         : marker.type === "loot_cluster" ? "Area summary"
         : marker.type === "loot_stack" ? "Nearby matching pickups"
