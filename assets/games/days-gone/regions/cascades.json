@@ -24259,9 +24259,9 @@
     },
     {
       "id": "map-location-1786987899706",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Spotted During Night - Specific Spawn Conditions Unknown\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpotted During Night - Specific Spawn Conditions Unknown\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3572.42533863096,
         "y": 2080.625130846587
@@ -24270,12 +24270,12 @@
     },
     {
       "id": "map-location-1787207064972",
-      "title": "2 Survivors",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "4 hostages held by 6 Marauders.\nSeen here: 2 survivors and 4 Marauders on a bike.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
-        "x": 2745.3551150213125,
-        "y": 556.6100475461723
+        "x": 2778,
+        "y": 543.6
       },
       "region": "Cascades"
     },
@@ -24305,9 +24305,9 @@
     },
     {
       "id": "map-location-1789487485162",
-      "title": "Survivor",
+      "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "2x survivors fighting marauders.\nSpawn conditions: between 08:00 and 16:00 game time; before clearing the Deerborn Ambush Camp (10% chance after).",
+      "note": "2 survivors attacked by Marauders on the road.\nSpawn conditions: before clearing the Deerborn Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3676.626294181583,

@@ -97,9 +97,9 @@
     },
     {
       "id": "map-location-1786987899706",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Spotted During Night - Specific Spawn Conditions Unknown\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpotted During Night - Specific Spawn Conditions Unknown\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3572.42533863096,
         "y": 2080.625130846587
@@ -119,9 +119,9 @@
     },
     {
       "id": "map-location-1786997004540",
-      "title": "2 Survivors",
+      "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike\nSpotted during night\nSpawn conditions: unknown.",
+      "note": "2 survivors attacked by Marauders on the road.\n4 Marauders on Bike\nSpotted during night\nSpawn conditions: before clearing the Bear Creek Hot Springs Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "position": {
         "x": 1943.8711037943362,
         "y": 663.2759076759174
@@ -131,20 +131,20 @@
     },
     {
       "id": "map-location-1787207064972",
-      "title": "2 Survivors",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "4 hostages held by 6 Marauders.\nSeen here: 2 survivors and 4 Marauders on a bike.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
-        "x": 2745.3551150213125,
-        "y": 556.6100475461723
+        "x": 2778,
+        "y": 543.6
       },
       "region": "Cascades"
     },
     {
       "id": "map-location-1787222239602",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Generally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nGenerally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3180.9533162011635,
         "y": 2588.098232102413
@@ -153,9 +153,9 @@
     },
     {
       "id": "map-location-1787222374984",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions unknown.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 5 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
         "x": 2486.1814456828624,
         "y": 2914.5317487762823
@@ -164,9 +164,9 @@
     },
     {
       "id": "map-location-1787586149247",
-      "title": "Survivor",
+      "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1945.1695149665927,
         "y": 677.0946696906034
@@ -175,9 +175,9 @@
     },
     {
       "id": "map-location-1787586185872",
-      "title": "Survivor",
+      "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 2012.2461683578356,
         "y": 709.4221468447721
@@ -197,9 +197,9 @@
     },
     {
       "id": "map-location-1787587744259",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "4 Marauders - Spotted during night\nSpawn conditions: none confirmed for this spot.",
+      "note": "1 hostage held by 4 Marauders.\nSpotted during night\nSpawn conditions: none confirmed for this spot.",
       "position": {
         "x": 966.6658168103356,
         "y": 4729.476393542546
@@ -230,9 +230,9 @@
     },
     {
       "id": "map-location-1787594034610",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "In a car\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1664.7314061241052,
         "y": 1022.5379180888433
@@ -244,9 +244,9 @@
     },
     {
       "id": "map-location-1787596326293",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
+      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1486.942500468484,
@@ -256,9 +256,9 @@
     },
     {
       "id": "map-location-1787598839045",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.\nSpawn conditions: unknown.",
+      "note": "2 hostages held by 9 Marauders.\n1 during night time, up to two during day time.\nSpawn conditions: after clearing the Bear Creek Hot Springs Ambush Camp.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1411.226339259761,
@@ -316,9 +316,9 @@
     },
     {
       "id": "map-location-1787843560576",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Guarded by - 3 Rippers\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.\nSpawn conditions: none confirmed for this spot.",
+      "note": "1 hostage held by 3 Rippers.\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1798.7163539911537,
@@ -366,19 +366,19 @@
       "id": "map-location-1787848943164",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 9 elite Rippers and Ripper bombers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
-        "x": 1130.5115623883203,
-        "y": 2804.686431211062
+        "x": 1162,
+        "y": 2832.1
       },
       "region": "Iron Butte"
     },
     {
       "id": "map-location-1787849643846",
-      "title": "Hostage",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1022.7847698342031,
@@ -390,7 +390,7 @@
       "id": "map-location-1787850339968",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 4 Rippers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1258.6045951237081,
@@ -484,9 +484,9 @@
     },
     {
       "id": "map-location-1788026134395",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "1 hostage held by 4 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 2281.7847857029146,
@@ -570,9 +570,9 @@
     },
     {
       "id": "map-location-1788088555134",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1247.0819723394384,
@@ -582,9 +582,9 @@
     },
     {
       "id": "map-location-1788597345358",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 3 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3214.4371936018224,
@@ -690,9 +690,9 @@
     },
     {
       "id": "map-location-1789487485162",
-      "title": "Survivor",
+      "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "2x survivors fighting marauders.\nSpawn conditions: between 08:00 and 16:00 game time; before clearing the Deerborn Ambush Camp (10% chance after).",
+      "note": "2 survivors attacked by Marauders on the road.\nSpawn conditions: before clearing the Deerborn Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3676.626294181583,
@@ -219539,5 +219539,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-23T15:41:34.690Z"
+  "generatedAt": "2026-12-23T18:14:06.251Z"
 }

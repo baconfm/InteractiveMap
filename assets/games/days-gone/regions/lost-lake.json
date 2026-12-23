@@ -9113,9 +9113,9 @@
   "locations": [
     {
       "id": "map-location-1787222239602",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Generally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nGenerally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3180.9533162011635,
         "y": 2588.098232102413
@@ -9124,9 +9124,9 @@
     },
     {
       "id": "map-location-1787843560576",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Guarded by - 3 Rippers\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.\nSpawn conditions: none confirmed for this spot.",
+      "note": "1 hostage held by 3 Rippers.\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1798.7163539911537,
@@ -9160,9 +9160,9 @@
     },
     {
       "id": "map-location-1788597345358",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 3 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3214.4371936018224,

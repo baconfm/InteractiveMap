@@ -12223,9 +12223,9 @@
     },
     {
       "id": "map-location-1787587744259",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "4 Marauders - Spotted during night\nSpawn conditions: none confirmed for this spot.",
+      "note": "1 hostage held by 4 Marauders.\nSpotted during night\nSpawn conditions: none confirmed for this spot.",
       "position": {
         "x": 966.6658168103356,
         "y": 4729.476393542546
@@ -12329,9 +12329,9 @@
     },
     {
       "id": "map-location-1788026134395",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "1 hostage held by 4 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 2281.7847857029146,

@@ -10057,9 +10057,9 @@
     },
     {
       "id": "map-location-1786997004540",
-      "title": "2 Survivors",
+      "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike\nSpotted during night\nSpawn conditions: unknown.",
+      "note": "2 survivors attacked by Marauders on the road.\n4 Marauders on Bike\nSpotted during night\nSpawn conditions: before clearing the Bear Creek Hot Springs Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "position": {
         "x": 1943.8711037943362,
         "y": 663.2759076759174
@@ -10069,9 +10069,9 @@
     },
     {
       "id": "map-location-1787586149247",
-      "title": "Survivor",
+      "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1945.1695149665927,
         "y": 677.0946696906034
@@ -10080,9 +10080,9 @@
     },
     {
       "id": "map-location-1787586185872",
-      "title": "Survivor",
+      "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 2012.2461683578356,
         "y": 709.4221468447721
@@ -10102,9 +10102,9 @@
     },
     {
       "id": "map-location-1787594034610",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "In a car\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1664.7314061241052,
         "y": 1022.5379180888433
@@ -10116,9 +10116,9 @@
     },
     {
       "id": "map-location-1787596326293",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
+      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1486.942500468484,
@@ -10128,9 +10128,9 @@
     },
     {
       "id": "map-location-1787598839045",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.\nSpawn conditions: unknown.",
+      "note": "2 hostages held by 9 Marauders.\n1 during night time, up to two during day time.\nSpawn conditions: after clearing the Bear Creek Hot Springs Ambush Camp.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1411.226339259761,
@@ -10152,9 +10152,9 @@
     },
     {
       "id": "map-location-1788088555134",
-      "title": "Survivor",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1247.0819723394384,

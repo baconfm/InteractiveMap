@@ -5062,9 +5062,9 @@
   "locations": [
     {
       "id": "map-location-1787222374984",
-      "title": "Survivor",
+      "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions unknown.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 5 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
         "x": 2486.1814456828624,
         "y": 2914.5317487762823
@@ -5123,19 +5123,19 @@
       "id": "map-location-1787848943164",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 9 elite Rippers and Ripper bombers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
-        "x": 1130.5115623883203,
-        "y": 2804.686431211062
+        "x": 1162,
+        "y": 2832.1
       },
       "region": "Iron Butte"
     },
     {
       "id": "map-location-1787849643846",
-      "title": "Hostage",
+      "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1022.7847698342031,
@@ -5147,7 +5147,7 @@
       "id": "map-location-1787850339968",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 4 Rippers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1258.6045951237081,
