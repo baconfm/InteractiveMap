@@ -174,7 +174,10 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const progress = map.trackFound && createProgress({ found, word: map.foundWord ?? "found", onHideFound });
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
   const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
-  const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds });
+  let listed = [];
+  let hiddenKinds = new Set();
+  const updatePins = () => pins?.update(listed.filter((marker) => !hiddenKinds.has(map.kindFilter?.(marker))));
+  const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const tools = [intro, progress, recipes, areas, kinds, pins].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));
@@ -184,7 +187,8 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
       progress?.update([...locationMarkers, ...lootMarkers]);
       recipes?.update(lootMarkers);
       kinds?.update(locationMarkers);
-      pins?.update([...locationMarkers, ...lootMarkers]);
+      listed = [...locationMarkers, ...lootMarkers];
+      updatePins();
     },
     getRecipe: () => recipes?.getRecipe(),
     setAreas: (kinds) => areas?.setAreas(kinds),

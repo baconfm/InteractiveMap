@@ -495,7 +495,7 @@ button, output { font: inherit; }
 .focused-pin:hover, .focused-pin:focus-visible { background: #334235; border-color: #e3b746; outline: none; }
 .focused-pin__found { color: #83d077; }
 .focused-spot__count { color: #f0be5d; }
-.focused-pins { max-height: calc(100vh - 330px); overflow-y: auto; }
+.map-legend > .focused-tools:has(.focused-pins) { flex-shrink: 1; min-height: 0; overflow-y: auto; }
 .found-pin-icon { position: relative; display: grid; width: 100%; height: 100%; place-items: center; }
 .found-pin-icon > :first-child { opacity: 0.45; }
 .found-pin-icon__badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 17px; height: 17px; color: #0d160e; background: #83d077; border: 1px solid #182018; border-radius: 50%; font: 900 11px/1 Arial, sans-serif; }
@@ -513,7 +513,7 @@ button, output { font: inherit; }
 @media (max-width: 640px), (max-height: 560px) {
   .map-app--public .map-legend { display: none; overflow-y: auto; }
   .map-app--public .map-legend.is-mobile-open { display: block; }
-  .map-app--public .map-legend__items, .map-app--public .focused-pins { max-height: none; overflow: visible; }
+  .map-app--public .map-legend__items, .map-app--public .map-legend > .focused-tools { max-height: none; overflow: visible; }
 }
 @media (min-width: 641px) {
   .map-legend.is-collapsed > :not(.map-legend__heading, .cluster-settings) { display: none; }

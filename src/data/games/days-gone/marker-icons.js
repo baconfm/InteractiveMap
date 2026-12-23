@@ -40,6 +40,9 @@ const NAMED_ICONS = {
 
 const ENCOUNTER_ICONS = {
   survivor: "Survivor",
+  "survivor-car": "Survivor in a car",
+  "survivor-house": "Survivor in a house",
+  "survivor-road": "Survivor on the road",
   hostage: "Hostage",
   sniper: "Sniper",
   "exploding-car": "Exploding car ambush",

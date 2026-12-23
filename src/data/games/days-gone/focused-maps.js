@@ -1,6 +1,7 @@
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
-import { randomEncounterKind, randomEncounterLabel } from "./random-encounters.js";
+import { nearestPlace } from "./places.js";
+import { isRescue, randomEncounterLabel } from "./random-encounters.js";
 
 export function resourceIdFor(marker) {
   if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
@@ -13,7 +14,6 @@ const CRAFTING_RESOURCES = new Set(DAYS_GONE_RECIPES.flatMap(({ ingredients, alt
 ]));
 const COLLECTIBLE_TYPES = new Set(["collectible_historical", "collectible_nero_intel", "collectible_character", "collectible_tourism", "collectible_sermon", "collectible_speech", "collectible_injector", "collectible_ipca", "collectible_cairn"]);
 const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"].includes(marker.type) || marker.title === "Cedar Sapling";
-const isRescue = (marker) => marker.type === "random_encounter" && ["survivor", "hostage"].includes(randomEncounterKind(marker));
 
 // The full map is at readonly/. Every other map is a view of the same pins with its own page and data file.
 // Run scripts/build-focused-maps.mjs after changing this list.
@@ -62,11 +62,13 @@ export const FOCUSED_MAPS = [
     label: "Survivors",
     tagline: "Everyone you can rescue, and when they can show up.",
     title: "Days Gone Survivors Map",
-    description: "Where to find survivors and hostages in Days Gone, with the spawn conditions known for each spot.",
+    description: "Where to find survivors and hostages in Days Gone: held hostage, trapped in a car or house, or attacked on the road, with the spawn conditions known for each spot.",
     icon: { type: "random_encounter", title: "Survivor" },
     matches: isRescue,
     extraLayers: ["encounters"],
+    kindFilter: randomEncounterLabel,
     pinList: true,
+    pinLabel: (marker) => { const place = nearestPlace(marker.position); return place ? `Near ${place.name}` : marker.title; },
     splitZoom: 6,
   },
   {

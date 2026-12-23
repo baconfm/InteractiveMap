@@ -1,5 +1,8 @@
 // Each kind is one filter row with its own icon. An encounter belongs to the first kind whose words are in its title.
 const KINDS = [
+  { id: "survivor-car", label: "Survivor trapped in a car", words: ["trapped in a car"] },
+  { id: "survivor-house", label: "Survivor trapped in a house", words: ["trapped in a house"] },
+  { id: "survivor-road", label: "Survivors attacked on the road", words: ["attacked on the road"] },
   { id: "survivor", label: "Survivor", words: ["survivor"] },
   { id: "hostage", label: "Hostage", words: ["hostage"] },
   { id: "sniper", label: "Sniper Ambush", words: ["sniper"] },
@@ -15,6 +18,7 @@ const KINDS = [
   { id: "freaker-car", label: "Freaker in a Car", words: ["freaker in a car"] },
   { id: "marauders", label: "Marauders & Freaks", words: ["marauder", "freak"] },
 ];
+const RESCUES = new Set(["survivor-car", "survivor-house", "survivor-road", "survivor", "hostage"]);
 const OTHER = { id: "other", label: "Other" };
 
 export const RANDOM_ENCOUNTER_KINDS = [...KINDS, OTHER].map(({ id, label }) => [id, label]);
@@ -25,4 +29,5 @@ function kindFor(marker) {
 }
 
 export const randomEncounterKind = (marker) => kindFor(marker).id;
+export const isRescue = (marker) => marker.type === "random_encounter" && RESCUES.has(kindFor(marker).id);
 export const randomEncounterLabel = (marker) => kindFor(marker).label;
