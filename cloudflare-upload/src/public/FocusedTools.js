@@ -1,5 +1,6 @@
 import { DAYS_GONE_RECIPES } from "../data/games/days-gone/crafting-recipes.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
+import { nearestPlace } from "../data/games/days-gone/places.js";
 import { AREA_LEVELS } from "./area-layer.js";
 import { bestSpots, recipeById, recipeText } from "./recipe-spots.js";
 
@@ -152,8 +153,9 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
       return;
     }
     result.append(create("h2", "", { textContent: "Best spots to gather everything" }), ...spots.map((spot) => {
+      const place = nearestPlace(spot.position);
       const button = create("button", "focused-pin", { type: "button" });
-      button.append(create("b", "focused-spot__count", { textContent: `${spot.crafts} craft${spot.crafts === 1 ? "" : "s"}` }), create("span", "", { textContent: `${spot.region}, ${spot.pickups} pickups` }));
+      button.append(create("b", "focused-spot__count", { textContent: `${spot.crafts} craft${spot.crafts === 1 ? "" : "s"}` }), create("span", "", { textContent: `${place ? `Near ${place.name}` : spot.region}, ${spot.pickups} pickups` }));
       button.addEventListener("click", () => onSpot(spot));
       return button;
     }));

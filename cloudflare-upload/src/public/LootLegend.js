@@ -1,3 +1,4 @@
+import { matchesSearch, searchTerm as toSearchTerm } from "../core/search-text.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isOneTimeSpawn } from "../data/games/days-gone/loot-rules.js";
 import { HERB_KINDS, LOOT_LEGEND_GROUPS, currentLegendNames, hasLegendRow, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
@@ -82,9 +83,9 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
 
   function createGroup(group, items) {
     const herbKind = HERB_KINDS.find(({ id }) => id === group.id);
-    const groupMatches = `${group.section} ${group.label}`.toLocaleLowerCase().includes(searchTerm);
+    const groupMatches = matchesSearch(`${group.section} ${group.label}`, searchTerm);
     const entries = [...items.values()]
-      .filter(({ name }) => groupMatches || name.toLocaleLowerCase().includes(searchTerm))
+      .filter(({ name }) => groupMatches || matchesSearch(name, searchTerm))
       .sort((a, b) => (a.name === herbKind?.unknown) - (b.name === herbKind?.unknown) || a.name.localeCompare(b.name));
     if (!entries.length) return [];
     const rows = entries.map((entry) => createItem({
@@ -165,7 +166,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   };
   showAll?.addEventListener("click", () => setAllShown(true));
   hideAll?.addEventListener("click", () => setAllShown(false));
-  searchInput?.addEventListener("input", () => { searchTerm = searchInput.value.trim().toLocaleLowerCase(); render(); });
+  searchInput?.addEventListener("input", () => { searchTerm = toSearchTerm(searchInput.value); render(); });
 
   return {
     setMarkers(nextMarkers) { markers = nextMarkers; selection = { only: false, names: new Set() }; render(); notify(); },
