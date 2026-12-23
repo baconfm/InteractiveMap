@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildFocusedMapData } from "./build-focused-maps.mjs";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptDirectory, "..");
@@ -83,7 +84,9 @@ for (const [id, label] of regions) {
   const locations = mapLocations.filter((marker) => marker.region === label);
   const path = `assets/games/days-gone/regions/${id}.json`;
   await writeFile(resolve(regionsDirectory, `${id}.json`), `${JSON.stringify({ version: 1, region: label, markers, locations }, null, 2)}\n`);
-  manifestRegions.push({ id, label, path, markerCount: markers.length, locationCount: locations.length });
+  // The public map does not show fast travel arrivals, so the start page does not count them.
+  manifestRegions.push({ id, label, path, markerCount: markers.length, locationCount: locations.filter(({ type }) => type !== "fast_travel_arrival").length });
 }
-await writeFile(resolve(regionsDirectory, "manifest.json"), `${JSON.stringify({ version: 1, generatedAt: nextSnapshot.generatedAt, regions: manifestRegions }, null, 2)}\n`);
+const maps = await buildFocusedMapData(allMarkers, mapLocations);
+await writeFile(resolve(regionsDirectory, "manifest.json"), `${JSON.stringify({ version: 1, generatedAt: nextSnapshot.generatedAt, regions: manifestRegions, maps }, null, 2)}\n`);
 console.log(`Built ${manifestRegions.length} region files from ${allMarkers.length} markers${shouldReclassifyRegions ? " after reclassifying coordinates" : " using saved classifications"}.`);

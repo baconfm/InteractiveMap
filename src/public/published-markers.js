@@ -13,7 +13,9 @@ export function dedupeMarkers(markers) {
   });
 }
 
-export async function loadPublishedMap() {
+// A focused map has its own small data file. Without one, its pins are picked from the full map.
+export async function loadPublishedMap({ focusedMap } = {}) {
+  if (focusedMap?.layer) return { lootMarkers: [], locationMarkers: await loadLayerFile(focusedMap.layer) };
   let lootMarkers;
   let locationMarkers = [];
   if (PUBLISHED_MAP_DATA_URL) {
@@ -27,8 +29,10 @@ export async function loadPublishedMap() {
     if (manifestResponse.ok) {
       const manifest = await manifestResponse.json();
       const version = String(manifest.generatedAt ?? manifest.version ?? "");
+      const focusedSource = focusedMap && manifest.maps?.find(({ id }) => id === focusedMap.id);
+      const sources = focusedSource ? [{ ...focusedSource, label: focusedMap.label }] : manifest.regions;
       const cachedVersion = readSetting("days-gone-map-data-version");
-      const snapshots = await Promise.all(manifest.regions.map(async (region) => {
+      const snapshots = await Promise.all(sources.map(async (region) => {
         const url = new URL(assetUrl(region.path));
         if (version && version !== cachedVersion) url.searchParams.set("v", version);
         const response = await fetch(url);
@@ -47,8 +51,41 @@ export async function loadPublishedMap() {
     }
   }
   if (!Array.isArray(lootMarkers) || !Array.isArray(locationMarkers)) throw new Error("Published map data is invalid.");
+  if (focusedMap) {
+    lootMarkers = lootMarkers.filter(focusedMap.matches);
+    locationMarkers = locationMarkers.filter(focusedMap.matches);
+  }
   const normalizedLootMarkers = lootMarkers.map((marker) => ({ ...marker, title: canonicalLootItemName(marker.title) }));
   return { lootMarkers: dedupeMarkers(normalizedLootMarkers), locationMarkers: dedupeMarkers(locationMarkers) };
+}
+
+const layerFiles = new Map();
+
+async function fetchLayerFile(name) {
+  const response = await fetch(assetUrl(`assets/games/days-gone/optional-layers/${name}.json`), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load the ${name} layer.`);
+  return dedupeMarkers((await response.json()).markers);
+}
+
+// Layers that share a file download it once. A failed download can be tried again.
+function loadLayerFile(name) {
+  if (!layerFiles.has(name)) layerFiles.set(name, fetchLayerFile(name).catch((error) => { layerFiles.delete(name); throw error; }));
+  return layerFiles.get(name);
+}
+
+// Likelihood areas for a focused map, by kind.
+export async function loadAreas(name) {
+  const response = await fetch(assetUrl(`assets/games/days-gone/optional-layers/${name}.json`), { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load ${name}.`);
+  return response.json();
+}
+
+// Collectibles other than herbs can be picked up once.
+const isNamedCollectible = ({ type }) => type.startsWith("collectible_") && !["collectible_plant", "collectible_mushroom"].includes(type);
+
+// Pins from the game files, marked so that the code can tell them from the published ones.
+export async function loadOptionalLayer(file) {
+  return (await loadLayerFile(file)).map((marker) => ({ ...marker, optional: true, ...(isNamedCollectible(marker) && { oneTimeSpawn: true }) }));
 }
 
 export async function loadPublishedMarkers() {

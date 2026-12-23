@@ -1,0 +1,184 @@
+import { DAYS_GONE_RECIPES } from "../data/games/days-gone/crafting-recipes.js";
+import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
+import { AREA_LEVELS } from "./area-layer.js";
+import { bestSpots, recipeById, recipeText } from "./recipe-spots.js";
+
+const create = (tag, className, properties = {}) => Object.assign(document.createElement(tag), { className, ...properties });
+
+function createProgress({ found, word, onHideFound }) {
+  const root = create("section", "focused-tool");
+  const text = create("strong", "focused-progress__text");
+  const bar = create("progress", "focused-progress__bar");
+  bar.setAttribute("aria-label", `${word[0].toUpperCase()}${word.slice(1)} so far`);
+  const hideLabel = create("label", "focused-progress__hide");
+  const hide = create("input", "", { type: "checkbox" });
+  hide.addEventListener("change", () => onHideFound(hide.checked));
+  hideLabel.append(hide, `Hide the ones I've ${word}`);
+  root.append(text, bar, hideLabel, create("small", "focused-tool__note", { textContent: "Saved in this browser only." }));
+  return {
+    root,
+    update(markers) {
+      const count = markers.filter(({ id }) => found.has(id)).length;
+      text.textContent = `${count} of ${markers.length} ${word}`;
+      bar.max = markers.length || 1;
+      bar.value = count;
+    },
+  };
+}
+
+function createPinList({ found, foundWord, labelFor = ({ title }) => title, onSelect }) {
+  const root = create("section", "focused-tool focused-pins");
+  return {
+    root,
+    update(markers) {
+      const sorted = [...markers].sort((a, b) => a.region.localeCompare(b.region) || labelFor(a).localeCompare(labelFor(b)));
+      const totals = sorted.reduce((counts, marker) => counts.set(marker.region + labelFor(marker), (counts.get(marker.region + labelFor(marker)) ?? 0) + 1), new Map());
+      const used = new Map();
+      let region;
+      root.replaceChildren(...sorted.flatMap((marker) => {
+        const label = labelFor(marker);
+        const key = marker.region + label;
+        used.set(key, (used.get(key) ?? 0) + 1);
+        const button = create("button", "focused-pin", { type: "button" });
+        const icon = create("span", "map-legend__icon");
+        icon.innerHTML = renderDaysGoneMarkerIcon(marker);
+        // Pins that share a name get a number, so the list has no identical rows.
+        button.append(icon, create("span", "", { textContent: totals.get(key) > 1 ? `${label} ${used.get(key)}` : label }));
+        if (found?.has(marker.id)) button.append(create("b", "focused-pin__found", { textContent: "✓", ariaLabel: foundWord }));
+        button.addEventListener("click", () => onSelect(marker));
+        if (region === marker.region) return [button];
+        region = marker.region;
+        return [create("h2", "", { textContent: region }), button];
+      }));
+    },
+  };
+}
+
+// Picks the kind whose likely areas are shaded.
+function createAreaPicker({ initialArea, onArea }) {
+  const root = create("section", "focused-tool");
+  const label = create("label", "focused-recipe", { textContent: "Where can I find it?" });
+  const select = create("select", "focused-recipe__select");
+  const result = create("div", "focused-recipe__result");
+  label.append(select);
+  root.append(label, result);
+  root.hidden = true;
+  const render = (areas) => {
+    result.replaceChildren();
+    const area = areas[select.value];
+    if (!area) return;
+    const scale = create("p", "area-scale");
+    const used = new Set(area.cells.map(([, , level]) => level));
+    scale.append(...AREA_LEVELS.filter(({ level }) => used.has(level)).map(({ label: text, color }) => {
+      const item = create("span", "area-scale__item");
+      const swatch = create("i", "area-scale__swatch");
+      swatch.style.background = color;
+      item.append(swatch, text);
+      return item;
+    }));
+    result.append(scale, create("p", "focused-tool__note", { textContent: area.rules }), create("p", "focused-tool__note", { textContent: "Shaded areas are a likelihood, not exact spots." }));
+  };
+  return {
+    root,
+    setAreas(areas) {
+      select.replaceChildren(new Option("Exact spots of every animal", ""), ...Object.keys(areas).sort().map((kind) => new Option(kind, kind)));
+      select.addEventListener("change", () => { render(areas); onArea(select.value); });
+      root.hidden = false;
+      if (!areas[initialArea]) return;
+      select.value = initialArea;
+      render(areas);
+      onArea(initialArea);
+    },
+    getArea: () => select.value,
+  };
+}
+
+// One checkbox per kind, such as one per animal.
+function createKindFilter({ property, onKinds }) {
+  const root = create("section", "focused-tool");
+  const hidden = new Set();
+  let latest = [];
+  return {
+    root,
+    // Shows the pins of one kind, or of every kind without one.
+    showOnly(kind) {
+      hidden.clear();
+      if (kind) latest.map((marker) => marker[property]).filter((name) => name !== kind).forEach((name) => hidden.add(name));
+      this.update(latest);
+      onKinds(new Set(hidden));
+    },
+    update(markers) {
+      latest = markers;
+      const kinds = new Map();
+      markers.forEach((marker) => kinds.set(marker[property], [...(kinds.get(marker[property]) ?? []), marker]));
+      root.replaceChildren(...[...kinds].sort(([, a], [, b]) => b.length - a.length).map(([kind, members]) => {
+        const label = create("label", "map-legend__item");
+        const checkbox = create("input", "", { type: "checkbox", checked: !hidden.has(kind) });
+        checkbox.addEventListener("change", () => { if (checkbox.checked) hidden.delete(kind); else hidden.add(kind); onKinds(new Set(hidden)); });
+        const icon = create("span", "map-legend__icon");
+        icon.innerHTML = renderDaysGoneMarkerIcon(members[0]);
+        label.append(checkbox, icon, create("span", "", { textContent: kind }), create("span", "map-legend__count", { textContent: String(members.length) }));
+        return label;
+      }));
+    },
+  };
+}
+
+function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
+  const root = create("section", "focused-tool");
+  const label = create("label", "focused-recipe", { textContent: "What do you want to craft?" });
+  const select = create("select", "focused-recipe__select");
+  select.append(new Option("Everything", ""), ...DAYS_GONE_RECIPES.map(({ id, name }) => new Option(name, id)));
+  select.value = recipeById(initialRecipe) ? initialRecipe : "";
+  label.append(select);
+  const result = create("div", "focused-recipe__result");
+  root.append(label, result);
+  let markers = [];
+  const render = () => {
+    const recipe = recipeById(select.value);
+    result.replaceChildren();
+    if (!recipe) return;
+    result.append(create("p", "focused-recipe__needs", { textContent: recipeText(recipe) }));
+    const spots = bestSpots(recipe, markers);
+    if (!spots.length) {
+      result.append(create("p", "focused-tool__note", { textContent: "No single spot has every ingredient. Check the map for the closest ones." }));
+      return;
+    }
+    result.append(create("h2", "", { textContent: "Best spots to gather everything" }), ...spots.map((spot) => {
+      const button = create("button", "focused-pin", { type: "button" });
+      button.append(create("b", "focused-spot__count", { textContent: `${spot.crafts} craft${spot.crafts === 1 ? "" : "s"}` }), create("span", "", { textContent: `${spot.region}, ${spot.pickups} pickups` }));
+      button.addEventListener("click", () => onSpot(spot));
+      return button;
+    }));
+  };
+  select.addEventListener("change", () => { render(); onRecipe(recipeById(select.value)); });
+  return {
+    root,
+    update(nextMarkers) { markers = nextMarkers; render(); },
+    getRecipe: () => recipeById(select.value),
+  };
+}
+
+// Builds the tools a focused map asks for, above its filters.
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, onHideFound, onSelect, onKinds, onArea, onRecipe, onSpot }) {
+  const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
+  const progress = map.trackFound && createProgress({ found, word: map.foundWord ?? "found", onHideFound });
+  const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
+  const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
+  const kinds = map.kindFilter && createKindFilter({ property: map.kindFilter, onKinds });
+  const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
+  const tools = [intro, progress, recipes, areas, kinds, pins].filter(Boolean);
+  root.replaceChildren(...tools.map((tool) => tool.root));
+  root.hidden = !tools.length;
+  return {
+    update({ lootMarkers, locationMarkers }) {
+      progress?.update([...locationMarkers, ...lootMarkers]);
+      recipes?.update(lootMarkers);
+      kinds?.update(locationMarkers);
+      pins?.update([...locationMarkers, ...lootMarkers]);
+    },
+    getRecipe: () => recipes?.getRecipe(),
+    setAreas: (kinds) => areas?.setAreas(kinds),
+    getArea: () => areas?.getArea(),
+  };
+}

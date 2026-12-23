@@ -210,7 +210,7 @@ createServer(async (request, response) => {
   if (request.method !== "GET" && request.method !== "HEAD") return send(response, 405, "Method not allowed", "text/plain; charset=utf-8");
   let relativePath;
   try {
-    relativePath = url.pathname === "/" ? "editor-local.html" : decodeURIComponent(url.pathname).replace(/^\/+/, "");
+    relativePath = url.pathname === "/" ? "editor-local.html" : decodeURIComponent(url.pathname).replace(/^\/+/, "").replace(/\/$/, "/index.html");
   } catch {
     return send(response, 400, "Bad request", "text/plain; charset=utf-8");
   }

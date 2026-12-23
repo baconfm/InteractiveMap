@@ -747,27 +747,11 @@
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
-      "quantity": 1,
+      "quantity": 2,
       "oneTimeSpawn": false,
       "position": {
-        "x": 1852.4434748688561,
-        "y": 5259.9654992208525
-      }
-    },
-    {
-      "id": "manual-loot-1787948817062",
-      "type": "loot_item",
-      "title": "Growler",
-      "location": "Manual placement",
-      "region": "Crater Lake",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1852.4434748688561,
-        "y": 5260.2154992208525
+        "x": 1846.043,
+        "y": 5258.4011
       }
     },
     {
@@ -1483,13 +1467,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2442.8032511807364,
         "y": 5248.305729127976
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788001921114",
@@ -1531,13 +1516,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2326.7199178474034,
         "y": 5245.222395794642
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788002026689",
@@ -1878,14 +1864,14 @@
     {
       "id": "manual-loot-1788002654025",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Special Suppressor",
       "location": "Manual placement",
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2229.351160690264,
         "y": 5165.470892644326
@@ -2253,13 +2239,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
         "x": 2203.7837623532687,
         "y": 5252.1909935876
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788006375498",
@@ -2318,13 +2305,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2231.200429019935,
         "y": 5241.857660254267
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788006469968",
@@ -2334,13 +2322,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2288.617095686602,
         "y": 5150.024326920934
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788006498266",
@@ -2830,7 +2819,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -2846,7 +2835,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3167,7 +3156,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3327,13 +3316,14 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2470.8029092939473,
         "y": 4324.034594240532
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788010287254",
@@ -3969,7 +3959,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2290.8862426272804,
         "y": 4165.534594240532
@@ -4224,31 +4214,15 @@
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
-      "quantity": 1,
+      "quantity": 2,
       "oneTimeSpawn": false,
       "position": {
-        "x": 2231,
-        "y": 3967
+        "x": 2234.2753,
+        "y": 3970.2237
       },
       "photos": [
         "/assets/photos/hide-deek-1788011705509.png"
       ]
-    },
-    {
-      "id": "manual-loot-1788011512998",
-      "type": "loot_item",
-      "title": "Polystyrene",
-      "location": "Manual placement",
-      "region": "Crater Lake",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2230.9660734716936,
-        "y": 3966.8874620326037
-      }
     },
     {
       "id": "manual-loot-1788011736289",
@@ -4402,7 +4376,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Lavender",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -5730,7 +5704,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bistort",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -5762,7 +5736,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Scaly Hedgehog",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7074,7 +7048,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Silverweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8004,7 +7978,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8020,7 +7994,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8244,7 +8218,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Blue Camas",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8260,7 +8234,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8292,7 +8266,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Silverweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8340,7 +8314,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8420,7 +8394,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Silverweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8757,7 +8731,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8837,7 +8811,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Scaly Hedgehog",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -9189,7 +9163,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -10726,7 +10700,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Blue Camas",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -11031,7 +11005,7 @@
       "region": "Crater Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Blue Camas",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -11385,14 +11359,931 @@
         "x": 2486.0420002969577,
         "y": 4936.980661972305
       }
+    },
+    {
+      "id": "game-61438560f25dad09",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1853.8241,
+        "y": 3759.4239
+      }
+    },
+    {
+      "id": "game-1593c58cf72e790a",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1814.6757,
+        "y": 4158.6649
+      }
+    },
+    {
+      "id": "game-07ebc23eb3103edd",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1240.4433,
+        "y": 4364.2551
+      }
+    },
+    {
+      "id": "game-ea5c4ebfcb9469cc",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2447.1592,
+        "y": 4930.6816
+      }
+    },
+    {
+      "id": "game-80100dfa2a22504a",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1171.1225,
+        "y": 5000.5663
+      }
+    },
+    {
+      "id": "game-0c10eec3fd045a79",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1788.9907,
+        "y": 5286.5433
+      }
+    },
+    {
+      "id": "game-a77ae5d21c0b3e28",
+      "type": "collectible_character",
+      "title": "Colonel - \"Sleepy Tea\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1753.8916,
+        "y": 4761.245
+      }
+    },
+    {
+      "id": "game-7a9eaf0e2fe184c9",
+      "type": "collectible_character",
+      "title": "Colonel - \"The Good Book\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1749.1136,
+        "y": 4761.2322
+      }
+    },
+    {
+      "id": "game-b4f20c1dcf2052f8",
+      "type": "collectible_character",
+      "title": "Doc Jiminez - \"Doctor Arturo\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1614.2397,
+        "y": 4696.9545
+      }
+    },
+    {
+      "id": "game-d20920cc297e5a65",
+      "type": "collectible_character",
+      "title": "Kouri - \"To Protect and Serve\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1129.3637,
+        "y": 4148.3216
+      }
+    },
+    {
+      "id": "game-ef956efcc43dd1d0",
+      "type": "collectible_character",
+      "title": "Taylor - \"Delivery Boy\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1640.1252,
+        "y": 4650.9027
+      }
+    },
+    {
+      "id": "game-81ae1dbe85429285",
+      "type": "collectible_character",
+      "title": "Taylor - \"Flying High\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1646.36,
+        "y": 4650.4556
+      }
+    },
+    {
+      "id": "game-4129dde9d73e6437",
+      "type": "collectible_historical",
+      "title": "Booker-Hicks Logging Camp - \"The Wandering Timber Town\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2013.1914,
+        "y": 3796.469
+      }
+    },
+    {
+      "id": "game-c64bd0b22ab7dab9",
+      "type": "collectible_historical",
+      "title": "Camp Adair - \"The War Games\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2484.6824,
+        "y": 4763.9529
+      }
+    },
+    {
+      "id": "game-8981972e54e8bd83",
+      "type": "collectible_historical",
+      "title": "Crater Lake - \"The Native American Legend\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2215.4024,
+        "y": 4722.7853
+      }
+    },
+    {
+      "id": "game-5457b02d15cd17d1",
+      "type": "collectible_historical",
+      "title": "Crater Lake - \"The Old Man of the Lake\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2102.6322,
+        "y": 4428.2831
+      }
+    },
+    {
+      "id": "game-06f4f95b02eda0f3",
+      "type": "collectible_historical",
+      "title": "Crater Lake - \"The Volcanic Lake\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2217.5756,
+        "y": 5125.7892
+      }
+    },
+    {
+      "id": "game-4085f3495a28d54a",
+      "type": "collectible_historical",
+      "title": "Lost Cabin Mine - \"The Goldmine\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 855.531,
+        "y": 3937.2692
+      }
+    },
+    {
+      "id": "game-f23c97a4e8048473",
+      "type": "collectible_historical",
+      "title": "Mazama Falls - \"The Silent Falls\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 892.995,
+        "y": 5103.9803
+      }
+    },
+    {
+      "id": "game-c0d8bcc8bfd4225e",
+      "type": "collectible_historical",
+      "title": "Mazama Village - \"The New Deal Projects\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 791.8051,
+        "y": 4946.4427
+      }
+    },
+    {
+      "id": "game-70da40b1f2fd62d9",
+      "type": "collectible_historical",
+      "title": "The Phantom Ship - \"The Ghost on the Water\"",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2284.8095,
+        "y": 4821.445
+      }
+    },
+    {
+      "id": "game-db7107fbc170cd34",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2447.5635,
+        "y": 4299.1587
+      }
+    },
+    {
+      "id": "game-2171eb36c07eea76",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2095.4076,
+        "y": 4919.1528
+      }
+    },
+    {
+      "id": "game-d60e3748c1fae500",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 987.7318,
+        "y": 5259.6812
+      }
+    },
+    {
+      "id": "game-086f392bf553c8e1",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 879.6992,
+        "y": 3905.2085
+      }
+    },
+    {
+      "id": "game-49f56eab77108eac",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 694.4329,
+        "y": 4195.2763
+      }
+    },
+    {
+      "id": "game-708b73e3c0151419",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2444.9238,
+        "y": 4263.3397
+      }
+    },
+    {
+      "id": "game-92b68605d8fe2cb4",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2108.2934,
+        "y": 4919.6068
+      }
+    },
+    {
+      "id": "game-342d782d3fbc607e",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 869.6699,
+        "y": 5091.2413
+      }
+    },
+    {
+      "id": "game-1894376753c5af5a",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 1532.3625,
+        "y": 5176.0163
+      }
+    },
+    {
+      "id": "game-306fc3fa67f5eac6",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 948.1466,
+        "y": 5280.494
+      }
+    },
+    {
+      "id": "game-8c1186c9c4a7cd65",
+      "type": "collectible_nero_intel",
+      "title": "Flight Data Recording - 1787",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2106.9421,
+        "y": 4918.9312
+      }
+    },
+    {
+      "id": "game-9bee26d4201c132c",
+      "type": "collectible_nero_intel",
+      "title": "Inspector Field Note - 1680",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1793.4814,
+        "y": 3802.8767
+      }
+    },
+    {
+      "id": "game-0bb1b5f2365f7b0a",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1682",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2423.8816,
+        "y": 4276.6945
+      }
+    },
+    {
+      "id": "game-6838aed57f9365a3",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1683",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 938.6469,
+        "y": 5288.1444
+      }
+    },
+    {
+      "id": "game-24b72d1d432c56c8",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1463",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 868.0463,
+        "y": 5089.765
+      }
+    },
+    {
+      "id": "game-736683273635d011",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1833",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 692.9356,
+        "y": 4193.3064
+      }
+    },
+    {
+      "id": "game-3861b8e7428c201e",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2043",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1251.5087,
+        "y": 4683.153
+      }
+    },
+    {
+      "id": "game-dc4894ab1cc41f83",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2069",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1532.3928,
+        "y": 5177.4197
+      }
+    },
+    {
+      "id": "game-2875820a88749f42",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2072",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 882.5416,
+        "y": 3905.3793
+      }
+    },
+    {
+      "id": "game-6a7d57ff1f02b621",
+      "type": "collectible_speech",
+      "title": "Mourning Doc Jiminez",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"For an Outlaw Biker\" if you didn't pick it up during that side quest.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1750.5674,
+        "y": 4763.5434
+      }
+    },
+    {
+      "id": "game-1642e7fcc244fc82",
+      "type": "collectible_speech",
+      "title": "Sealing the Ark",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"For an Outlaw Biker\" if you didn't pick it up during that side quest.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1751.5313,
+        "y": 4761.6169
+      }
+    },
+    {
+      "id": "game-c0d1f94796c66c5d",
+      "type": "collectible_speech",
+      "title": "The Ark",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"For an Outlaw Biker\" if you didn't pick it up during that side quest.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1751.0486,
+        "y": 4760.8603
+      }
+    },
+    {
+      "id": "game-01fb014fc98cee49",
+      "type": "collectible_speech",
+      "title": "The War Against the Freaks",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"For an Outlaw Biker\" if you didn't pick it up during that side quest.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1754.2109,
+        "y": 4763.8132
+      }
+    },
+    {
+      "id": "game-8ec6b0d42a612c1d",
+      "type": "collectible_speech",
+      "title": "Welcome",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"For an Outlaw Biker\" if you didn't pick it up during that side quest.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1747.2267,
+        "y": 4764.2759
+      }
+    },
+    {
+      "id": "game-09e62227ee16cf85",
+      "type": "collectible_tourism",
+      "title": "Crater Lake Postcards",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2204.0979,
+        "y": 5142.4541
+      }
+    },
+    {
+      "id": "game-e2372d47dca02b9b",
+      "type": "collectible_tourism",
+      "title": "Fishing At Diamond Lake Village",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1087.7521,
+        "y": 4117.8236
+      }
+    },
+    {
+      "id": "game-eaa7d488a0e1ebeb",
+      "type": "collectible_tourism",
+      "title": "Preserving the Beauty of Crater Lake Poster",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2226.8087,
+        "y": 5113.2336
+      }
+    },
+    {
+      "id": "game-growler-16-10",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: McLeod Ridge Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 1548.65,
+        "y": 4032.61
+      }
+    },
+    {
+      "id": "game-growler-17-08",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Crater Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Mt. Bailey Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 1051.22,
+        "y": 4243.72
+      }
     }
   ],
   "locations": [
     {
+      "id": "map-location-1787586260787",
+      "title": "Marauders",
+      "type": "random_encounter",
+      "note": "Spotted during night\nSpawn conditions: unknown.",
+      "position": {
+        "x": 845.9991497138985,
+        "y": 4918.7926705328655
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "map-location-1787587744259",
+      "title": "Survivor",
+      "type": "random_encounter",
+      "note": "4 Marauders - Spotted during night\nSpawn conditions: none confirmed for this spot.",
+      "position": {
+        "x": 966.6658168103356,
+        "y": 4729.476393542546
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "map-location-1787588530849",
+      "title": "Sniper",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "position": {
+        "x": 1244.8164752289988,
+        "y": 4755.012971263068
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "map-location-1787681553096",
+      "title": "Snare Trap",
+      "type": "random_encounter",
+      "note": "Spotted during night\nSpawn conditions: unknown.",
+      "photos": [],
+      "position": {
+        "x": 2471.438359893537,
+        "y": 4695.697030263582
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "map-location-1787682907214",
+      "title": "Sniper Ambush",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "photos": [],
+      "position": {
+        "x": 2326.412093101771,
+        "y": 5238.647371625907
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "map-location-1787683477149",
+      "title": "Snare Trap",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time.\nPlays once.",
+      "photos": [],
+      "position": {
+        "x": 2466.814136480005,
+        "y": 5200.790764230019
+      },
+      "region": "Crater Lake"
+    },
+    {
       "id": "map-location-1787949600968",
       "title": "Marauders n Freaks",
       "type": "random_encounter",
-      "note": "4 Marauders",
+      "note": "4 Marauders\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 2228.508086750898,
@@ -11404,7 +12295,7 @@
       "id": "map-location-1788016575873",
       "title": "Freaks n Marauders",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 2036.1874354808476,
@@ -11416,7 +12307,7 @@
       "id": "map-location-1788016897788",
       "title": "Sniper ambush",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1978.5612524450146,
@@ -11428,7 +12319,7 @@
       "id": "map-location-1788020276711",
       "title": "Snare Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 2441.102848184664,
@@ -11440,11 +12331,102 @@
       "id": "map-location-1788026134395",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 2281.7847857029146,
         "y": 5897.607191407767
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "game-checkpoint-1682",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1682 is here.",
+      "position": {
+        "x": 2423.8816,
+        "y": 4276.6945
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "game-checkpoint-1683",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1683 is here.",
+      "position": {
+        "x": 938.6469,
+        "y": 5288.1444
+      },
+      "region": "Crater Lake"
+    },
+    {
+      "id": "game-horde-cl090",
+      "title": "Rimview Ranch Horde",
+      "type": "horde",
+      "note": "Size: 150 Freakers.\nSpawn conditions: after clearing the Rimview Ranch Infestation and the Tumblebug River Infestation. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
+      "position": {
+        "x": 2593.72,
+        "y": 4456.71
+      },
+      "region": "Crater Lake",
+      "feeding": {
+        "x": 2385.72,
+        "y": 4270.84
+      },
+      "water": {
+        "x": 2502.62,
+        "y": 4506.7
+      }
+    },
+    {
+      "id": "game-horde-cl285",
+      "title": "Mt. Bailey Horde",
+      "type": "horde",
+      "note": "Size: 300 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Crater Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Spruce Lake Ambush Camp.",
+      "position": {
+        "x": 651.24,
+        "y": 4170.2
+      },
+      "region": "Crater Lake",
+      "feeding": {
+        "x": 925.98,
+        "y": 4031.69
+      },
+      "water": {
+        "x": 940.25,
+        "y": 4216.62
+      }
+    },
+    {
+      "id": "game-horde-cl355",
+      "title": "McLeod Ridge Horde",
+      "type": "horde",
+      "note": "Size: 150 Freakers.\nSpawn conditions: after the mission \"This Could Be It\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
+      "position": {
+        "x": 1470.46,
+        "y": 3819.6
+      },
+      "region": "Crater Lake",
+      "feeding": {
+        "x": 1605.4,
+        "y": 3796.55
+      },
+      "water": {
+        "x": 1469.41,
+        "y": 4021.39
+      }
+    },
+    {
+      "id": "old-frog-map-11",
+      "title": "Mazama Village (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 793,
+        "y": 4941
       },
       "region": "Crater Lake"
     }

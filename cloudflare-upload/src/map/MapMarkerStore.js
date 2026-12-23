@@ -1,3 +1,5 @@
+import { mergeDiskUpdates } from "./disk-updates.js";
+
 export class MapMarkerStore {
   constructor(storageKey) {
     this.storageKey = storageKey;
@@ -19,6 +21,35 @@ export class MapMarkerStore {
     this.markers = [...markers];
     this.listeners.forEach((listener) => listener(this.getAll()));
   }
+
+  // Brings in pins and changes that were made in the project files. Returns how many.
+  syncWithDisk(disk) {
+    if (!Array.isArray(disk)) return { added: 0, updated: 0 };
+    this.seed(disk);
+    let result = { added: 0, updated: 0 };
+    if (this.hasSavedData) {
+      const { markers, added, updated } = mergeDiskUpdates({ saved: this.markers, disk, base: this.readDiskCopy() });
+      result = { added, updated };
+      if (added || updated) {
+        localStorage.setItem(`${this.storageKey}:before-update`, JSON.stringify(this.markers));
+        this.markers = markers;
+        this.persist();
+      }
+    }
+    this.rememberDisk(disk);
+    return result;
+  }
+
+  readDiskCopy() {
+    try {
+      const markers = JSON.parse(localStorage.getItem(`${this.storageKey}:disk`));
+      return Array.isArray(markers) ? markers : undefined;
+    } catch { return undefined; }
+  }
+
+  rememberDisk(disk) { localStorage.setItem(`${this.storageKey}:disk`, JSON.stringify(disk)); }
+
+  forgetDisk() { localStorage.removeItem(`${this.storageKey}:disk`); }
 
   getAll() { return [...this.markers]; }
 

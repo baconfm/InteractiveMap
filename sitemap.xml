@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/collectibles/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/survivors/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/hordes/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/frog-jumps/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/crafting/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/herbs/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/growler-miniguns/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/animals/</loc>
+  </url>
+  <url>
     <loc>https://interactivemap.baconfmspeedruns.workers.dev/readonly/</loc>
   </url>
   <url>

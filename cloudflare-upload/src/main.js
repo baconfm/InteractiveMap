@@ -27,6 +27,9 @@ const lineEditorPanel = document.querySelector("#line-editor-panel");
 const lineEditorToggle = document.querySelector("#line-editor-toggle");
 const addHotbar = document.querySelector("#add-hotbar");
 const saveMapButton = document.querySelector("#save-map");
+const restoreMapButton = document.querySelector("#restore-map");
+const restoreMapFile = document.querySelector("#restore-map-file");
+const undoDeleteButton = document.querySelector("#undo-delete");
 const publishMapButton = document.querySelector("#publish-map");
 const newsEditorToggle = document.querySelector("#news-editor-toggle");
 const newsEditorPanel = document.querySelector("#news-editor-panel");
@@ -71,6 +74,7 @@ let selectedToolboxToolId;
 let showUnreviewed = localStorage.getItem("days-gone-show-unreviewed-v1") === "true";
 let lootOnly = true;
 const EDITOR_CLUSTER_SPLIT_ZOOM = 1;
+const deletedRecords = [];
 const engine = new MapEngine({
   viewport: document.querySelector("#map-viewport"),
   canvas: document.querySelector("#map-canvas"),
@@ -101,19 +105,16 @@ const markerLayer = new MapMarkerLayer(engine.layers.get("entities"), daysGoneMa
   renderIcon: renderDaysGoneMarkerIcon,
   onMarkerPointerDown: moveCollectibleMarker,
   clusterBelowZoom: EDITOR_CLUSTER_SPLIT_ZOOM,
-  clusterRadius: 54,
 });
 const mapLocationLayer = new MapMarkerLayer(engine.layers.get("regions"), daysGoneMap.size, {
   renderIcon: renderDaysGoneMarkerIcon,
   onMarkerPointerDown: moveMapLocationMarker,
   clusterBelowZoom: EDITOR_CLUSTER_SPLIT_ZOOM,
-  clusterRadius: 54,
 });
 const lootLayer = new MapMarkerLayer(engine.layers.get("annotations"), daysGoneMap.size, {
   renderIcon: renderDaysGoneMarkerIcon,
   onMarkerPointerDown: moveLootMarker,
   clusterBelowZoom: EDITOR_CLUSTER_SPLIT_ZOOM,
-  clusterRadius: 54,
   combineMatchingBelowZoom: APP_CONFIG.camera.maxZoom,
   combineMatchingRadius: 34,
 });
@@ -125,10 +126,11 @@ engine.layers.setVisibility("entities", !lootOnly);
 // Map locations are editing aids, so keep camps, checkpoints, and their
 // fast-travel arrivals available while the editor is in its loot-only view.
 engine.layers.setVisibility("regions", true);
-engine.onCameraChange = ({ zoom }) => {
-  markerLayer.setZoom(zoom);
-  mapLocationLayer.setZoom(zoom);
-  lootLayer.setZoom(zoom);
+engine.onCameraChange = (camera) => {
+  const viewport = engine.getViewportSize();
+  markerLayer.setView(camera, viewport);
+  mapLocationLayer.setView(camera, viewport);
+  lootLayer.setView(camera, viewport);
 };
 markerStore.subscribe((markers) => markerLayer.render(markers));
 markerStore.subscribe(() => markAutoSaved());
@@ -235,9 +237,8 @@ function renderToolbox(focusSearch = false) {
     button.innerHTML = `${renderLootItemIcon(tool.title)}<span>${tool.label}</span>`;
     button.addEventListener("click", () => {
       lootEditor.type.value = tool.title;
-      lootEditor.oneTime.checked = tool.oneTimeSpawn;
       selectedToolboxToolId = tool.id;
-      setManualPlacement(true);
+      startManualPlacement(tool.oneTimeSpawn);
     });
     grid.append(button);
   });
@@ -292,7 +293,7 @@ function moveCollectibleMarker(marker, event) {
   const move = (moveEvent) => {
     moved ||= Math.abs(moveEvent.clientX - start.x) > 3 || Math.abs(moveEvent.clientY - start.y) > 3;
     if (!moved) return;
-    const position = positionForMarkerDrag(marker, moveEvent);
+    const position = positionForMarkerDrag(marker, start, moveEvent);
     markerStore.update(marker.id, { position });
   };
   const finish = () => {
@@ -317,7 +318,7 @@ function moveMapLocationMarker(marker, event) {
   let moved = false;
   const move = (moveEvent) => {
     if (Math.hypot(moveEvent.clientX - startPosition.x, moveEvent.clientY - startPosition.y) > 4) moved = true;
-    if (moved) mapLocationStore.update(marker.id, { position: positionForMarkerDrag(marker, moveEvent) });
+    if (moved) mapLocationStore.update(marker.id, { position: positionForMarkerDrag(marker, startPosition, moveEvent) });
   };
   const end = () => {
     window.removeEventListener("pointermove", move);
@@ -333,12 +334,12 @@ function moveMapLocationMarker(marker, event) {
   window.addEventListener("pointerup", end, { once: true });
 }
 
-function positionForMarkerDrag(marker, event) {
-  const camera = engine.camera.getState();
-  const point = engine.coordinates.screenToMap(engine.toViewportPoint(event), camera);
+// Moves the pin by the pointer's travel, so grabbing it off-centre does not make it jump.
+function positionForMarkerDrag(marker, start, event) {
+  const { zoom } = engine.camera.getState();
   return engine.coordinates.clamp({
-    x: point.x - (marker.layoutOffset?.x ?? 0) / camera.zoom,
-    y: point.y - (marker.layoutOffset?.y ?? 0) / camera.zoom,
+    x: marker.position.x + (event.clientX - start.x) / zoom,
+    y: marker.position.y + (event.clientY - start.y) / zoom,
   });
 }
 
@@ -356,7 +357,8 @@ function moveLootMarker(marker, event) {
   let moved = false;
   const move = (moveEvent) => {
     moved ||= Math.abs(moveEvent.clientX - start.x) > 3 || Math.abs(moveEvent.clientY - start.y) > 3;
-    const position = positionForMarkerDrag(marker, moveEvent);
+    if (!moved) return;
+    const position = positionForMarkerDrag(marker, start, moveEvent);
     lootStore.move(marker.id, position);
   };
   const finish = () => {
@@ -379,6 +381,12 @@ async function initializeLootMarkers() {
       ? snapshot.allLootMarkers
       : snapshot.publishedLootMarkers)?.map((marker) => ({ ...marker, title: canonicalLootItemName(marker.title) }));
     if (!Array.isArray(markers)) throw new Error("Clean loot baseline is invalid.");
+    // A browser without saved locations or lines starts from the copy on disk instead of empty.
+    markerStore.seed(snapshot.routeMarkers);
+    const fromDisk = mapLocationStore.syncWithDisk(snapshot.mapLocations);
+    mapLineStore.seed(snapshot.mapLines);
+    mapLineLayer.render(mapLineStore.getAll());
+    saveState.textContent = "Autosave on";
     lootStore = new MapMarkerOverrides("days-gone-loot-item-overrides-v2", markers);
     lootStore.subscribe((markers, change) => {
       renderLootMarkers();
@@ -393,6 +401,7 @@ async function initializeLootMarkers() {
     renderToolbox();
     lootEditor.export.disabled = false;
     document.querySelector("#map-status").textContent = `Clean loot baseline loaded · ${markers.length} markers`;
+    if (fromDisk.added || fromDisk.updated) saveState.textContent = `From the project files: ${fromDisk.added} new and ${fromDisk.updated} updated locations`;
   } catch (error) {
     lootEditor.count.value = "Loot data unavailable";
     document.querySelector("#map-status").textContent = "Clean loot baseline failed to load";
@@ -446,6 +455,7 @@ function refreshLootEditor() {
 
 function clearLootEditor() {
   selectedLootId = undefined;
+  lootLayer.select(null);
   lootEditor.item.textContent = "Select a loot item";
   lootEditor.location.textContent = "Click a colored loot marker to inspect it. Drag it to refine its position.";
   lootEditor.x.value = "";
@@ -502,6 +512,13 @@ function setManualPlacement(active) {
   document.querySelector("#map-status").textContent = active ? "Click the map to place the new loot item" : "Loot editor ready";
 }
 
+// A new item starts from a blank form, never from the item that was selected before it.
+function startManualPlacement(oneTimeSpawn) {
+  if (selectedLootId) clearLootEditor();
+  lootEditor.oneTime.checked = oneTimeSpawn;
+  setManualPlacement(true);
+}
+
 function manualMarkerType(title) {
   if (title === "Cairn") return "collectible_cairn";
   if (title === "Collectible Plant" || title === "Cedar Sapling") return "collectible_plant";
@@ -521,7 +538,7 @@ function placeManualLoot(position) {
     region: regionForPosition(position) ?? "Cascades",
     grid: "Manual",
     category: "Manual placement",
-    note: lootEditor.notes.value.trim() || "Added manually",
+    note: lootEditor.notes.value.trim(),
     quantity: Number(lootEditor.quantity.value),
     inaccessible: lootEditor.inaccessible.checked,
     oneTimeSpawn: lootEditor.oneTime.checked,
@@ -534,7 +551,10 @@ function placeManualLoot(position) {
 
 lootEditorToggle.addEventListener("click", () => toggleLootEditor(lootEditorPanel.hidden));
 document.querySelector("#loot-editor-close").addEventListener("click", () => toggleLootEditor(false));
-lootEditor.place.addEventListener("click", () => setManualPlacement(true));
+lootEditor.place.addEventListener("click", () => {
+  if (selectedLootId) selectedToolboxToolId = undefined;
+  startManualPlacement(selectedLootId ? isOneTimeSpawn({ title: lootEditor.type.value }) : lootEditor.oneTime.checked);
+});
 lootEditor.cancel.addEventListener("click", () => setManualPlacement(false));
 lootEditor.save.addEventListener("click", () => {
   if (!lootStore || !selectedLootId) return;
@@ -543,7 +563,7 @@ lootEditor.save.addEventListener("click", () => {
     quantity: Number(lootEditor.quantity.value),
     inaccessible: lootEditor.inaccessible.checked,
     oneTimeSpawn: lootEditor.oneTime.checked,
-    note: lootEditor.notes.value.trim() || "Added manually",
+    note: lootEditor.notes.value.trim(),
     photos: parsePhotoLinks(lootEditor.photos.value),
     region: lootEditor.region.value,
   });
@@ -554,7 +574,7 @@ function markAutoSaved() {
 }
 
 function saveMapBackup() {
-  const backup = getMapSnapshot();
+  const backup = { ...getMapSnapshot(), diskLocations: mapLocationStore.readDiskCopy() };
   const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
   const link = Object.assign(document.createElement("a"), { href: url, download: "days-gone-map-save.json" });
   link.click();
@@ -574,6 +594,70 @@ function getMapSnapshot() {
     allLootMarkers: lootStore?.getAll() ?? [],
   };
 }
+
+function backupProblem(backup) {
+  const lists = ["allLootMarkers", "mapLocations", "routeMarkers", "mapLines"];
+  if (!backup || lists.some((name) => !Array.isArray(backup[name]))) return "This is not a file made by Save map.";
+  if (!backup.allLootMarkers.length) return "This backup has no loot in it.";
+  const isPoint = (point) => Number.isFinite(point?.x) && Number.isFinite(point?.y);
+  const hasId = (record) => typeof record?.id === "string" && record.id;
+  const markers = [...backup.allLootMarkers, ...backup.mapLocations, ...backup.routeMarkers];
+  if (markers.some((marker) => !hasId(marker) || !isPoint(marker.position))
+    || backup.mapLines.some((line) => !hasId(line) || !Array.isArray(line.points) || !line.points.every(isPoint))) return "This backup has damaged records.";
+  return "";
+}
+
+async function restoreMapBackup(file) {
+  let backup;
+  try { backup = JSON.parse(await file.text()); } catch { backup = null; }
+  const problem = backupProblem(backup);
+  if (problem) return void window.alert(`${problem} Nothing was changed.`);
+  const current = getMapSnapshot();
+  const summary = (map) => `${map.allLootMarkers.length} loot, ${map.mapLocations.length} locations, ${map.mapLines.length} lines, ${map.routeMarkers.length} route pins`;
+  if (!window.confirm(`Replace the map in this editor with the backup?\n\nNow: ${summary(current)}\nBackup: ${summary(backup)}\n\nThe current map is downloaded first.`)) return;
+  saveMapBackup();
+  const lootKey = lootStore.storageKey;
+  const keys = [lootKey, `${lootKey}:manual`, mapLocationStore.storageKey, markerStore.storageKey, mapLineStore.storageKey];
+  const previous = keys.map((key) => [key, localStorage.getItem(key)]);
+  try {
+    lootStore.replaceAll(backup.allLootMarkers);
+    localStorage.setItem(mapLocationStore.storageKey, JSON.stringify(backup.mapLocations));
+    // After the reload, the backup gets the pins that were added to the project files since it was saved.
+    if (Array.isArray(backup.diskLocations)) mapLocationStore.rememberDisk(backup.diskLocations);
+    else mapLocationStore.forgetDisk();
+    localStorage.setItem(markerStore.storageKey, JSON.stringify(backup.routeMarkers));
+    localStorage.setItem(mapLineStore.storageKey, JSON.stringify(backup.mapLines));
+    window.alert("Backup restored. The editor will reload.");
+  } catch (error) {
+    keys.forEach((key) => localStorage.removeItem(key));
+    previous.forEach(([key, value]) => { if (value !== null) localStorage.setItem(key, value); });
+    window.alert(`The backup could not be restored, so your map was left as it was. ${error.message}`);
+  }
+  window.location.reload();
+}
+
+restoreMapButton.addEventListener("click", () => {
+  if (lootStore) restoreMapFile.click();
+  else document.querySelector("#map-status").textContent = "Wait for the map data to load first";
+});
+restoreMapFile.addEventListener("change", async () => {
+  const [file] = restoreMapFile.files;
+  if (file) await restoreMapBackup(file);
+  restoreMapFile.value = "";
+});
+
+function rememberDeleted(title, restore) {
+  deletedRecords.push({ title, restore });
+  undoDeleteButton.disabled = false;
+  document.querySelector("#map-status").textContent = `${title} deleted`;
+}
+undoDeleteButton.addEventListener("click", () => {
+  const deleted = deletedRecords.pop();
+  undoDeleteButton.disabled = !deletedRecords.length;
+  if (!deleted) return;
+  deleted.restore();
+  document.querySelector("#map-status").textContent = `${deleted.title} restored`;
+});
 
 saveMapButton.addEventListener("click", saveMapBackup);
 newsEditor.date.value = new Date().toISOString().slice(0, 10);
@@ -629,13 +713,20 @@ publishMapButton.addEventListener("click", async () => {
   publishMapButton.disabled = true;
   saveState.textContent = "Publishing to GitHub…";
   try {
-    const response = await fetch("/api/publish", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(getMapSnapshot()),
-    });
-    const result = await response.json();
+    const snapshot = getMapSnapshot();
+    const body = JSON.stringify(snapshot);
+    const send = (path) => fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    let response = await send("/api/publish");
+    let result = await response.json();
+    if (response.status === 409 && result.removals) {
+      if (!window.confirm(`${result.error}\n\nPublish anyway? Choose Cancel if you did not delete these yourself.`)) {
+        throw new Error("Publish cancelled. Nothing was changed.");
+      }
+      response = await send("/api/publish?allow-removals=1");
+      result = await response.json();
+    }
     if (!response.ok) throw new Error(result.error || "Publish failed.");
+    mapLocationStore.rememberDisk(snapshot.mapLocations);
     saveState.textContent = `Published ${result.markerCount} markers`;
   } catch (error) {
     saveState.textContent = error.message;
@@ -662,9 +753,10 @@ lootEditor.type.addEventListener("change", () => {
 lootEditor.reset.addEventListener("click", () => lootStore?.reset(selectedLootId));
 lootEditor.delete.addEventListener("click", () => {
   if (!lootStore || !selectedLootId) return;
-  lootStore.remove(selectedLootId);
+  const { title } = lootStore.getAll().find((marker) => marker.id === selectedLootId) ?? { title: "Loot item" };
+  const id = selectedLootId;
   clearLootEditor();
-  document.querySelector("#map-status").textContent = "Loot item deleted";
+  rememberDeleted(title, lootStore.remove(id));
 });
 lootEditor.export.addEventListener("click", () => {
   if (!lootStore) return;
@@ -698,6 +790,7 @@ markerEditor = new MarkerEditor({
 mapLocationEditor = new MapLocationEditor({
   store: mapLocationStore,
   regionForPosition,
+  onDelete: (title, records) => rememberDeleted(title, () => records.forEach((record) => mapLocationStore.add(record))),
   elements: {
     type: document.querySelector("#map-location-type"),
     title: document.querySelector("#map-location-title"),
@@ -746,7 +839,7 @@ bindImageUpload(lootPhotoUpload, lootEditor.photos, (message) => {
   document.querySelector("#map-status").textContent = message;
 });
 
-mapLineEditor = new MapLineEditor({ store: mapLineStore, layer: mapLineLayer, elements: {
+mapLineEditor = new MapLineEditor({ store: mapLineStore, layer: mapLineLayer, onDelete: (line) => rememberDeleted(line.title || "Line", () => mapLineStore.add(line)), elements: {
   type: document.querySelector("#map-line-type"), title: document.querySelector("#map-line-title"),
   start: document.querySelector("#start-map-line"), finish: document.querySelector("#finish-map-line"),
   cancel: document.querySelector("#cancel-map-line"), delete: document.querySelector("#delete-map-line"), status: document.querySelector("#map-line-status"),

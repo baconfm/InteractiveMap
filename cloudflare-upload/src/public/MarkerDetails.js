@@ -1,7 +1,7 @@
 import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
-import { LOOT_LEGEND_GROUPS } from "../data/games/days-gone/loot-legend.js";
+import { hasLegendRow, herbFor, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 
 function isYouTubeUrl(value) {
   try {
@@ -12,7 +12,7 @@ function isYouTubeUrl(value) {
   }
 }
 
-export function createMarkerDetails({ layer }) {
+export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIcon, getActions, onSelect }) {
   const panel = document.querySelector("#marker-details");
   const close = document.querySelector("#marker-details-close");
   const icon = document.querySelector("#marker-details-icon");
@@ -20,6 +20,8 @@ export function createMarkerDetails({ layer }) {
   const title = document.querySelector("#marker-details-title");
   const description = document.querySelector("#marker-details-description");
   const photos = document.querySelector("#marker-details-photos");
+  const actions = document.querySelector("#marker-details-actions");
+  let current = null;
   const listSettings = document.createElement("details");
   listSettings.className = "marker-details__settings";
   listSettings.innerHTML = `<summary>⚙ Item list settings</summary><label>Item text size <output>100%</output><input type="range" min="80" max="250" step="10" value="100" /></label>`;
@@ -40,10 +42,15 @@ export function createMarkerDetails({ layer }) {
     ambush_camp: "Ambush camp",
     nero_checkpoint: "NERO checkpoint",
     frog_jump: "Frog Jump",
+    animal_spawn: "Animal spawn",
+    horde: "Horde",
+    horde_feeding: "Horde feeding spot",
+    horde_water: "Horde water spot",
     random_encounter: "Random encounter",
   };
 
-  close?.addEventListener("click", () => { panel.hidden = true; layer.select(null); });
+  const hide = () => { panel.hidden = true; current = null; layer.select(null); onSelect?.(null); };
+  close?.addEventListener("click", hide);
 
   const summarySection = (label, entries, className = "") => {
     const section = document.createElement("section");
@@ -57,25 +64,45 @@ export function createMarkerDetails({ layer }) {
     return section;
   };
 
+  const renderActions = () => {
+    if (!actions || !current) return;
+    const buttons = getActions?.(current) ?? [];
+    actions.hidden = !buttons.length;
+    actions.replaceChildren(...buttons.map(({ label, primary, pressed, onClick }) => {
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: label });
+      button.classList.toggle("is-primary", Boolean(primary));
+      if (pressed !== undefined) button.setAttribute("aria-pressed", String(pressed));
+      button.addEventListener("click", () => onClick(button));
+      return button;
+    }));
+  };
+
   return {
     show(marker) {
-      const group = LOOT_LEGEND_GROUPS.find((entry) => entry.items.includes(marker.title));
+      current = marker;
+      const herb = herbFor(marker);
+      const kind = herb?.kind.label ?? legendNameFor(marker);
+      const place = ["Manual placement", "Game data"].includes(marker.location) ? "" : marker.location;
+      const isLoot = marker.type === "loot_stack" || hasLegendRow(marker);
+      // Named collectibles show their kind. Everything else shows its filter group.
+      const label = kind !== marker.title ? kind : isLoot ? legendGroupFor(marker).label : "";
       const spawnLabel = locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
         : marker.inaccessible === true ? "Inaccessible loot · see access notes"
         : marker.type === "loot_cluster" ? "Area summary"
         : marker.type === "loot_stack" ? "Nearby matching pickups"
           : isOneTimeSpawn(marker) ? "One-time spawn" : "Respawnable item");
-      icon.innerHTML = renderDaysGoneMarkerIcon(marker);
-      type.textContent = group ? `${group.label} · ${spawnLabel}` : spawnLabel;
-      title.textContent = marker.title;
+      icon.innerHTML = renderIcon(marker);
+      type.textContent = label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
+      title.textContent = herb?.name ?? marker.title;
       description.replaceChildren();
       if (marker.type === "loot_cluster") {
         description.append(listSettings);
-        description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
+        if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
         if (marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
         if (marker.randomEncounters) description.append(summarySection("Random encounters", [`Random encounter ×${marker.randomEncounters}`], "marker-details__chips--encounters"));
+        if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => `${locationLabels[type] ?? type} ×${count}`)));
       } else {
-        description.textContent = playerNote(marker) || (marker.grid !== "Manual" && marker.grid) || "No additional location notes yet.";
+        description.textContent = [place && `${place[0].toUpperCase()}${place.slice(1)}.`, herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker)].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
       }
       const attachments = Array.isArray(marker.photos) ? marker.photos : [];
       photos.replaceChildren(...attachments.map((url, index) => {
@@ -98,9 +125,19 @@ export function createMarkerDetails({ layer }) {
         return link;
       }));
       photos.hidden = attachments.length === 0;
+      renderActions();
       panel.hidden = false;
+      panel.scrollTop = 0;
       layer.select(marker.id);
+      onSelect?.(marker);
     },
-    hide() { panel.hidden = true; layer.select(null); },
+    // Redraws the icon and buttons after the open pin changes.
+    refresh() {
+      if (!current) return;
+      icon.innerHTML = renderIcon(current);
+      renderActions();
+    },
+    isOpen: () => !panel.hidden,
+    hide,
   };
 }

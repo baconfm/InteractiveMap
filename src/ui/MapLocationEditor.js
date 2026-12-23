@@ -3,6 +3,7 @@ const LOCATION_TYPES = [
   ["ambush_camp", "Ambush camp"],
   ["nero_checkpoint", "NERO checkpoint"],
   ["frog_jump", "Frog Jump"],
+  ["horde", "Horde"],
   ["encounter:sniper", "Sniper"],
   ["encounter:survivor", "Survivor"],
   ["encounter:clothesline", "Clothesline Trap"],

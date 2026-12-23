@@ -1,0 +1,135 @@
+import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
+import { herbFor } from "./loot-legend.js";
+import { randomEncounterKind } from "./random-encounters.js";
+
+export function resourceIdFor(marker) {
+  if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
+  return resourceIdForName(herbFor(marker)?.kind.resource ?? marker.title);
+}
+
+const CRAFTING_RESOURCES = new Set(DAYS_GONE_RECIPES.flatMap(({ ingredients, alternatives }) => [
+  ...ingredients.map(([id]) => id),
+  ...alternatives.flatMap(([, options]) => options.map(([id]) => id)),
+]));
+const COLLECTIBLE_TYPES = new Set(["collectible_historical", "collectible_nero_intel", "collectible_character", "collectible_tourism", "collectible_sermon", "collectible_speech", "collectible_injector", "collectible_ipca", "collectible_cairn"]);
+const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"].includes(marker.type) || marker.title === "Cedar Sapling";
+const isRescue = (marker) => marker.type === "random_encounter" && ["survivor", "hostage"].includes(randomEncounterKind(marker));
+
+// The full map is at readonly/. Every other map is a view of the same pins with its own page and data file.
+// Run scripts/build-focused-maps.mjs after changing this list.
+//   matches         picks the pins, for the data file and the extra layers
+//   extraLayers     layers of pins from the game files to merge in, by id from optional-layers.js
+//   pinList         lists every pin in the panel, for maps with few pins
+//   pinLabel        the name of a pin in that list. The default is its title.
+//   layer           shows an optional layer's file instead of published pins
+//   kindFilter      the pin property that gets one checkbox per value
+//   areas           a file with likelihood areas per kind, for the kind picker
+//   intro           a short text above the tools
+//   trackFound      lets people tick pins off. Only for things that never respawn.
+//   foundWord       the word for a ticked pin. The default is "found".
+//   recipes         shows the recipe picker
+//   spawnFilter     shows the respawnable and one-time buttons
+//   splitZoom       zoom where groups open into pins. Without it, the map uses the reader's own setting.
+export const FULL_MAP = { id: "full", label: "Full map", tagline: "Every pin and every filter.", path: "readonly/", icon: { type: "loot_item", title: "Scrap" } };
+
+export const FOCUSED_MAPS = [
+  {
+    id: "collectibles",
+    label: "Collectibles",
+    tagline: "Tick them off as you find them.",
+    title: "Days Gone Collectibles Map",
+    description: "Every Days Gone collectible on one map: historical markers, NERO Intel, injectors, IPCA Tech, characters, tourism, sermons and cairns. Tick them off as you go.",
+    icon: { type: "collectible_injector", title: "NERO Injector" },
+    matches: (marker) => COLLECTIBLE_TYPES.has(marker.type),
+    trackFound: true,
+    splitZoom: 6,
+  },
+  {
+    id: "hordes",
+    label: "Hordes",
+    tagline: "Dens, feeding and water spots. Tick off your kills.",
+    title: "Days Gone Horde Map",
+    description: "40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them.",
+    icon: { type: "horde", title: "Horde" },
+    matches: (marker) => marker.type === "horde",
+    trackFound: true,
+    foundWord: "killed",
+    pinList: true,
+    splitZoom: 6,
+  },
+  {
+    id: "survivors",
+    label: "Survivors",
+    tagline: "Survivors and hostages to rescue.",
+    title: "Days Gone Survivors Map",
+    description: "Where to find survivors and hostages in Days Gone, with the spawn conditions known for each spot.",
+    icon: { type: "random_encounter", title: "Survivor" },
+    matches: isRescue,
+    extraLayers: ["encounters"],
+    pinList: true,
+    splitZoom: 6,
+  },
+  {
+    id: "frog-jumps",
+    label: "Frog jumps",
+    tagline: "Every frog jump marked so far.",
+    title: "Days Gone Frog Jumps Map",
+    description: "Every known Days Gone frog jump location on one map.",
+    icon: { type: "frog_jump", title: "Frog jump" },
+    matches: (marker) => marker.type === "frog_jump",
+    pinList: true,
+    splitZoom: 6,
+  },
+  {
+    id: "crafting",
+    label: "Crafting",
+    tagline: "Pick a recipe, see only its ingredients.",
+    title: "Days Gone Crafting Materials Map",
+    description: "Pick a Days Gone recipe, such as a Molotov or Pipe Bomb, and see where its ingredients are and the best spots to gather them all.",
+    icon: { type: "loot_item", title: "Molotov" },
+    matches: (marker) => CRAFTING_RESOURCES.has(resourceIdFor(marker)),
+    extraLayers: ["loot", "plants", "saplings"],
+    recipes: true,
+    spawnFilter: true,
+  },
+  {
+    id: "herbs",
+    label: "Herbs",
+    tagline: "Plants, mushrooms, berries and saplings.",
+    title: "Days Gone Herbs Map",
+    description: "Days Gone plants, mushrooms, berries and cedar saplings by species.",
+    icon: { type: "collectible_plant", title: "Plant", kindIcon: true },
+    matches: isHerbOrSapling,
+    extraLayers: ["plants", "saplings"],
+    splitZoom: 6,
+  },
+  {
+    id: "growler-miniguns",
+    label: "Growler miniguns",
+    tagline: "Every pickup spot for the New Game+ minigun.",
+    title: "Days Gone Growler Minigun Map",
+    description: "Where to find the Growler minigun in Days Gone New Game+: every pickup spot from the game files.",
+    icon: { type: "loot_item", title: "Growler Minigun" },
+    matches: (marker) => marker.title === "Growler Minigun",
+    intro: "New Game+ only. Spots come from the game files, listed by the nearest horde.",
+    pinList: true,
+    pinLabel: (marker) => { const horde = /^Nearest horde: (.+?)( Horde)?\.$/m.exec(marker.note)?.[1]; return horde ? `Near ${horde}` : marker.title; },
+    splitZoom: 6,
+  },
+  {
+    id: "animals",
+    label: "Animals",
+    tagline: "Deer, wolves, bears, cougars and crows.",
+    title: "Days Gone Animals Map",
+    description: "Where to find animals in Days Gone: likely areas for deer, wolves, bears, cougars and Runners, and exact spots for crows, Criers, deer crossings and hunts, with their spawn conditions.",
+    icon: { type: "animal_spawn", animal: "Deer" },
+    matches: (marker) => marker.type === "animal_spawn",
+    layer: "animals",
+    kindFilter: "animal",
+    areas: "animal-areas",
+    intro: "Pins are exact spots. Pick an animal to shade the areas where it can roam.",
+    splitZoom: 6,
+  },
+].map((map) => ({ ...map, path: `maps/${map.id}/` }));
+
+export const focusedMapFor = (id) => FOCUSED_MAPS.find((map) => map.id === id);

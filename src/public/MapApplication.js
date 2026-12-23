@@ -3,12 +3,21 @@ import { APP_CONFIG } from "../core/config.js";
 import { daysGoneMap } from "../data/games/days-gone/map.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { RANDOM_ENCOUNTER_KINDS, randomEncounterKind } from "../data/games/days-gone/random-encounters.js";
+import { FOCUSED_MAPS, FULL_MAP, focusedMapFor, resourceIdFor } from "../data/games/days-gone/focused-maps.js";
+import { hasLegendRow, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 import { MapEngine } from "../map/MapEngine.js";
 import { MapMarkerLayer } from "../map/MapMarkerLayer.js";
 import { bindControls } from "../ui/Controls.js";
-import { createLootLegend } from "./LootLegend.js";
+import { createLegendDropdown, createLootLegend } from "./LootLegend.js";
+import { createFocusedTools } from "./FocusedTools.js";
+import { createFoundPins } from "./found-pins.js";
+import { createMapSwitcher } from "./MapSwitcher.js";
 import { createMarkerDetails } from "./MarkerDetails.js";
-import { loadPublishedMap } from "./published-markers.js";
+import { createLoadingNote } from "./loading-note.js";
+import { createAreaLayer } from "./area-layer.js";
+import { loadAreas, loadOptionalLayer, loadPublishedMap } from "./published-markers.js";
+import { OPTIONAL_LAYERS } from "../data/games/days-gone/optional-layers.js";
+import { recipeResources } from "./recipe-spots.js";
 
 const assetUrl = (path) => new URL(`../../${path}`, import.meta.url).href;
 const tileTemplateUrl = (template) => assetUrl(template.replace("{x}", "tile-column-placeholder").replace("{y}", "tile-row-placeholder"))
@@ -22,7 +31,21 @@ const LOCATION_FILTERS = [
   ["ambush_camp", "Ambush camps"],
   ["nero_checkpoint", "NERO checkpoints"],
   ["frog_jump", "Frog jumps"],
+  ["horde", "Hordes"],
 ];
+
+// The den is the horde's pin. Its feeding and water spots only show while that horde is selected.
+function hordeSpots(horde) {
+  return [["horde_feeding", horde.feeding, "It eats here at night."], ["horde_water", horde.water, "It drinks here at night."]]
+    .filter(([, position]) => position)
+    .map(([type, position, note]) => ({ id: `${horde.id}-${type}`, type, title: horde.title, note, position, horde }));
+}
+
+function boundsOf(markers) {
+  const xs = markers.map(({ position }) => position.x);
+  const ys = markers.map(({ position }) => position.y);
+  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+}
 
 function configuredMap() {
   return {
@@ -38,7 +61,12 @@ function sharedMapState() {
     x: Number(params.get("x")), y: Number(params.get("y")), z: Number(params.get("z")),
     hasView: params.has("x") && params.has("y") && params.has("z"),
     titles: params.has("selection") ? params.getAll("item") : undefined,
+    except: params.get("selection") === "except",
     spawn: params.get("spawn") || "all",
+    layers: params.getAll("layer"),
+    pin: params.get("pin"),
+    recipe: params.get("recipe"),
+    area: params.get("area"),
   };
 }
 
@@ -52,11 +80,33 @@ function applySharedView(engine, state) {
   engine.render();
 }
 
-export function initMapApplication({ onReady, onMapClick, showLocations = false, showRandomEncounters = false } = {}) {
+async function copyLink(button, url) {
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = "Link copied";
+    window.setTimeout(() => { button.textContent = label; }, 1800);
+  } catch {
+    window.prompt("Copy this map link:", url);
+  }
+}
+
+export function initMapApplication({ onReady, onMapClick, showLocations = false, showRandomEncounters = false, showOptionalLayers = false } = {}) {
   const map = configuredMap();
+  const focusedMap = focusedMapFor(document.body.dataset.map);
+  createMapSwitcher(focusedMap ?? FULL_MAP);
+  const hasLootRows = !focusedMap?.pinList && !focusedMap?.kindFilter;
+  const found = createFoundPins();
+  // Only pins of a map that tracks them can be ticked, such as collectibles and hordes. The full map shows the same ticks.
+  const trackingMapFor = (marker) => (marker.horde ? undefined : FOCUSED_MAPS.find((entry) => entry.trackFound && (!focusedMap || entry === focusedMap) && entry.matches(marker)));
+  const isFound = (marker) => found.has(marker.id) && Boolean(trackingMapFor(marker));
+  const foundWordFor = (marker) => trackingMapFor(marker)?.foundWord ?? "found";
+  const renderIcon = (marker) => (isFound(marker)
+    ? `<span class="found-pin-icon">${renderDaysGoneMarkerIcon(marker)}<b class="found-pin-icon__badge" aria-label="${foundWordFor(marker)}">✓</b></span>`
+    : renderDaysGoneMarkerIcon(marker));
   const status = document.querySelector("#map-status");
   const readout = document.querySelector("#coordinate-readout");
-  const emptyState = document.querySelector("#map-empty-state");
+  const loadingNote = createLoadingNote();
   const clusterSettingsToggle = document.querySelector("#cluster-settings-toggle");
   const clusterSettings = document.querySelector("#cluster-settings");
   const clusterZoomInput = document.querySelector("#cluster-zoom");
@@ -87,21 +137,36 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const randomEncountersCount = document.querySelector("#random-encounters-count");
   const randomEncounterKindsRoot = document.querySelector("#random-encounter-kind-filters");
   const sharedState = sharedMapState();
-  const isMobile = window.matchMedia("(max-width: 640px)").matches;
+  const phoneLayout = window.matchMedia("(max-width: 640px)");
+  const isMobile = phoneLayout.matches;
   const savedSplit = Number.parseFloat(readSetting("days-gone-public-cluster-split-percent-v3"));
   const splitPercent = Number.isFinite(savedSplit) && savedSplit >= 0.15 && savedSplit <= 1 ? savedSplit : DEFAULT_SPLIT_PERCENT;
   let mapClickHandler = onMapClick;
-  let loadFailed = false;
+  let hideFound = false;
   let publishedMarkers = [];
   let locationMarkers = [];
   let visibleLootMarkers = [];
   const hiddenLocationTypes = new Set();
+  let hiddenKinds = new Set();
+  let selectedHorde = null;
+  let dataLoaded = false;
+  // Pins that come straight from the game files. They share the filter rows of the published pins.
+  const extraLayers = showOptionalLayers ? OPTIONAL_LAYERS.filter(({ id, merged }) => merged && (!focusedMap || focusedMap.extraLayers?.includes(id))) : [];
+  let animalMarkers = [];
+  let showAnimals = false;
+  let animalsCheckbox;
   let visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
-  mobileFiltersToggle?.addEventListener("click", () => {
-    const open = !mapLegend.classList.contains("is-mobile-open");
+  const setFiltersOpen = (open) => {
     mapLegend.classList.toggle("is-mobile-open", open);
-    mobileFiltersToggle.setAttribute("aria-expanded", String(open));
-  });
+    mobileFiltersToggle?.setAttribute("aria-expanded", String(open));
+    if (open && phoneLayout.matches) details.hide();
+  };
+  mobileFiltersToggle?.addEventListener("click", () => setFiltersOpen(!mapLegend.classList.contains("is-mobile-open")));
+  const legendToggle = document.querySelector("#legend-toggle");
+  const updateLegendToggle = () => { legendToggle.textContent = phoneLayout.matches ? "Show map" : document.querySelector("#map-legend-items").hidden ? "Show" : "Hide"; };
+  updateLegendToggle();
+  phoneLayout.addEventListener("change", updateLegendToggle);
+  legendToggle.addEventListener("click", () => { if (phoneLayout.matches) setFiltersOpen(false); });
   mobileMenuToggle?.addEventListener("click", () => {
     const open = !topBarLinks.classList.contains("is-open");
     topBarLinks.classList.toggle("is-open", open);
@@ -114,53 +179,193 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     map,
     cameraConfig: APP_CONFIG.camera,
     onPointerMove: ({ x, y }) => { readout.value = `X ${Math.round(x)} · Y ${Math.round(y)}`; },
-    onMapClick: (position) => mapClickHandler?.(position),
-    onBackgroundLoad: () => { if (!loadFailed) emptyState.classList.add("is-hidden"); },
+    onMapClick: (position) => {
+      if (mapClickHandler) return mapClickHandler(position);
+      details.hide();
+      setFiltersOpen(false);
+    },
   });
   if (isMobile) engine.onPointerMove = undefined;
 
   const lootLayer = new MapMarkerLayer(engine.layers.get("annotations"), map.size, {
-    renderIcon: renderDaysGoneMarkerIcon,
-    clusterBelowZoom: APP_CONFIG.camera.maxZoom * splitPercent,
-    clusterRadius: isMobile ? 46 : 38,
+    renderIcon,
+    clusterBelowZoom: focusedMap?.splitZoom ?? APP_CONFIG.camera.maxZoom * splitPercent,
     combineMatchingBelowZoom: APP_CONFIG.camera.maxZoom,
     combineMatchingRadius: 42,
   });
-  const details = createMarkerDetails({ layer: lootLayer });
+  // The part of the map that open panels cover, so that pins land beside them.
+  const coveredArea = () => {
+    const panel = document.querySelector("#marker-details").getBoundingClientRect();
+    if (phoneLayout.matches) return { bottom: panel.height };
+    const { right } = engine.viewport.getBoundingClientRect();
+    return { left: panel.width ? panel.right : 0, right: right - mapLegend.getBoundingClientRect().left };
+  };
+  // Also keeps a group of pins clear of the zoom buttons on phones.
+  const clearArea = () => (phoneLayout.matches ? { ...coveredArea(), right: 56 } : coveredArea());
+  // Close enough for the pin to stand on its own, without zooming out.
+  const zoomForPin = (marker) => lootLayer.zoomForOwnPin(marker, Math.max(engine.camera.zoom, 1.5));
+  const pinLink = (marker) => {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    url.searchParams.set("pin", marker.id);
+    return url.href;
+  };
+  const zoomToCluster = ({ bounds }) => {
+    details.hide();
+    const zoom = engine.camera.zoom;
+    engine.fitBounds(bounds, { insets: coveredArea(), maxZoom: Math.max(zoom * 1.8, lootLayer.clusterBelowZoom * 1.05) });
+  };
+  const toggleFound = (marker) => {
+    found.toggle(marker.id);
+    legend.refresh();
+    renderPins();
+    updateFocusedTools();
+    details.refresh();
+  };
+  const detailActions = (marker) => {
+    if (marker.type === "loot_cluster") return [{ label: "Zoom in here", primary: true, onClick: () => zoomToCluster(marker) }];
+    if (marker.type === "loot_stack" || marker.horde) return [];
+    const foundWord = foundWordFor(marker);
+    return [
+      ...(trackingMapFor(marker) ? [{ label: isFound(marker) ? `✓ ${foundWord[0].toUpperCase()}${foundWord.slice(1)}` : `Mark as ${foundWord}`, primary: !isFound(marker), pressed: isFound(marker), onClick: () => toggleFound(marker) }] : []),
+      { label: "Copy link", onClick: (button) => copyLink(button, pinLink(marker)) },
+    ];
+  };
+  // On phones the details cover the lower part of the map. Moves the map if they cover the chosen pin.
+  const keepPinVisible = ({ position }) => {
+    if (!phoneLayout.matches) return;
+    setFiltersOpen(false);
+    const { bottom } = coveredArea();
+    const y = position.y * engine.camera.zoom + engine.camera.y;
+    const lowest = engine.getViewportSize().height - bottom - 40;
+    if (y > lowest) { engine.camera.panBy(0, lowest - y); engine.render(); }
+  };
+  const selectHorde = (marker) => {
+    const horde = marker?.type === "horde" ? marker : marker?.horde ?? null;
+    if (horde === selectedHorde) return;
+    selectedHorde = horde;
+    renderHordeSpots();
+  };
+  const details = createMarkerDetails({
+    layer: lootLayer,
+    renderIcon,
+    getActions: detailActions,
+    onSelect: (marker) => {
+      selectHorde(marker);
+      if (marker) keepPinVisible(marker);
+    },
+  });
+  const showPin = (marker, { animate = true } = {}) => {
+    setFiltersOpen(false);
+    details.show(marker);
+    const spots = marker.type === "horde" ? hordeSpots(marker) : [];
+    if (spots.length) engine.fitBounds(boundsOf([marker, ...spots]), { insets: clearArea(), maxZoom: zoomForPin(marker), animate });
+    else engine.centerOn(marker.position, zoomForPin(marker), { insets: coveredArea(), animate });
+  };
+  const tools = createFocusedTools({
+    map: focusedMap ?? FULL_MAP,
+    root: document.querySelector("#focused-tools"),
+    found,
+    initialRecipe: sharedState.recipe,
+    initialArea: sharedState.area,
+    onHideFound: (hide) => { hideFound = hide; renderPins(); },
+    onSelect: (marker) => showPin(marker),
+    onKinds: (hidden) => { hiddenKinds = hidden; details.hide(); renderPins(); },
+    onArea: (kind) => { const area = areas?.animals[kind]; areaLayer.show(area?.cells, areas?.cellSize); },
+    onRecipe: (recipe) => applyRecipe(recipe),
+    onSpot: ({ position, radius }) => {
+      setFiltersOpen(false);
+      details.hide();
+      engine.fitBounds({ left: position.x - radius, right: position.x + radius, top: position.y - radius, bottom: position.y + radius }, { insets: coveredArea() });
+    },
+  });
+  const areaLayer = createAreaLayer(engine.layers.get("routes"));
+  let areas;
+  const showAreas = async () => {
+    try {
+      areas = await loadAreas(focusedMap.areas);
+      tools.setAreas(areas.animals);
+    } catch (error) { console.warn(error); }
+  };
+  const updateFocusedTools = () => tools.update({ lootMarkers: publishedMarkers, locationMarkers });
+  // Shows only the ingredients of the recipe, or every ingredient without one.
+  const applyRecipe = (recipe, { keepDetails = false } = {}) => {
+    if (!keepDetails) details.hide();
+    if (!recipe) return legend.setState();
+    const resources = recipeResources(recipe);
+    legend.setState({ titles: [...new Set(publishedMarkers.filter((marker) => resources.has(resourceIdFor(marker))).map(legendNameFor))], spawn: legend.getState().spawn });
+  };
   lootLayer.onMarkerClick = (marker) => details.show(marker);
+  // The feeding and water spots of the selected horde.
   const locationLayer = new MapMarkerLayer(engine.layers.get("regions"), map.size, {
-    renderIcon: renderDaysGoneMarkerIcon,
+    renderIcon,
     onMarkerClick: (marker) => details.show(marker),
   });
   const overlayLayer = new MapMarkerLayer(engine.layers.get("entities"), map.size, { renderIcon: renderDaysGoneMarkerIcon });
   const legend = createLootLegend({
-    onChange: (visibleMarkers, { total, spawnFilter }) => {
+    showSpawnFilter: !focusedMap || Boolean(focusedMap.spawnFilter),
+    showItems: hasLootRows,
+    isFound: focusedMap?.trackFound && isFound,
+    onShowAll: (shown) => {
+      LOCATION_FILTERS.forEach(([type]) => { if (shown) hiddenLocationTypes.delete(type); else hiddenLocationTypes.add(type); });
+      visibleEncounterKinds = new Set(shown ? RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind) : []);
+      if (randomEncountersToggle) randomEncountersToggle.checked = shown;
+      if (!shown) {
+        showAnimals = false;
+        if (animalsCheckbox) animalsCheckbox.checked = false;
+      }
+      renderRandomEncounterFilters();
+      renderLocationFilters();
+      renderHordeSpots();
+    },
+    onChange: (visibleMarkers) => {
       visibleLootMarkers = visibleMarkers;
-      renderLootMarkers();
-      const filterLabel = spawnFilter === "all" ? "all spawn types" : spawnFilter;
-      status.textContent = `Published map - ${visibleMarkers.length} of ${total} ${filterLabel} markers shown`;
+      renderPins();
     },
   });
-  const activeRandomEncounters = () => showRandomEncounters && randomEncountersToggle?.checked
-    ? locationMarkers.filter((marker) => marker.type === "random_encounter" && visibleEncounterKinds.has(randomEncounterKind(marker)))
-    : [];
-  const renderLootMarkers = () => lootLayer.render([...visibleLootMarkers, ...activeRandomEncounters()]);
-  const renderLocationMarkers = () => locationLayer.render(showLocations
-    ? locationMarkers.filter((marker) => marker.type !== "fast_travel_arrival" && !(showRandomEncounters && marker.type === "random_encounter") && !hiddenLocationTypes.has(marker.type))
-    : []);
-  const setOverviewMode = (zoom) => {
-    const active = zoom <= APP_CONFIG.camera.minZoom * 1.5;
-    if (lootLayer.clusterSingletons === active) return;
-    lootLayer.clusterSingletons = active;
-    lootLayer.clusterRadius = active ? (isMobile ? 20 : 16) : (isMobile ? 46 : 38);
-    renderLootMarkers();
+  const isEncounterShown = (marker) => showRandomEncounters && randomEncountersToggle?.checked && visibleEncounterKinds.has(randomEncounterKind(marker));
+  const isPinShown = (marker) => {
+    if (hideFound && isFound(marker)) return false;
+    if (marker.type === "random_encounter") return isEncounterShown(marker);
+    if (hasLegendRow(marker)) return true;
+    return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && !hiddenKinds.has(marker[focusedMap?.kindFilter]);
   };
+  const renderPins = () => {
+    const animals = showAnimals ? animalMarkers : [];
+    const pins = [
+      ...visibleLootMarkers.filter(isPinShown),
+      ...(showLocations || showRandomEncounters ? locationMarkers.filter((marker) => (showLocations || marker.type === "random_encounter") && isPinShown(marker)) : []),
+      ...animals,
+    ];
+    lootLayer.render(pins);
+    if (!dataLoaded) return;
+    const total = publishedMarkers.length + locationMarkers.filter(({ type }) => type !== "fast_travel_arrival").length + animals.length;
+    const { spawn } = legend.getState();
+    const count = (number) => number.toLocaleString("en");
+    // The spawn filter is about loot, so its count leaves out places and encounters.
+    if (spawn !== "all") status.textContent = `${count(visibleLootMarkers.length)} of ${count(publishedMarkers.length)} loot pins shown, ${spawn} only`;
+    else status.textContent = pins.length === total ? `${count(total)} pins` : `${count(pins.length)} of ${count(total)} pins shown`;
+  };
+  const renderHordeSpots = () => locationLayer.render(selectedHorde && !hiddenLocationTypes.has("horde") ? hordeSpots(selectedHorde) : []);
   randomEncountersToggle?.addEventListener("change", () => {
-    renderLootMarkers();
+    // Ticking the row after Hide all brings every kind back.
+    if (randomEncountersToggle.checked && !visibleEncounterKinds.size) {
+      visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
+      renderRandomEncounterFilters();
+    }
+    renderPins();
   });
 
+  if (randomEncounterKindsRoot && randomEncountersToggle) {
+    const row = randomEncountersToggle.closest("label");
+    const position = document.createComment("");
+    row.before(position);
+    position.replaceWith(createLegendDropdown({ label: row, list: randomEncounterKindsRoot, name: "Random Encounters" }));
+  }
   const locationFiltersRoot = document.createElement("div");
-  randomEncounterKindsRoot?.after(locationFiltersRoot);
+  const locationLayersRoot = document.createElement("div");
+  randomEncounterKindsRoot?.after(locationFiltersRoot, locationLayersRoot);
   const renderLocationFilters = () => {
     locationFiltersRoot.replaceChildren(...LOCATION_FILTERS.flatMap(([type, label]) => {
       const count = locationMarkers.filter((marker) => marker.type === type).length;
@@ -169,7 +374,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       item.className = "map-legend__item";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox"; checkbox.checked = !hiddenLocationTypes.has(type);
-      checkbox.addEventListener("change", () => { checkbox.checked ? hiddenLocationTypes.delete(type) : hiddenLocationTypes.add(type); renderLocationMarkers(); });
+      checkbox.addEventListener("change", () => { checkbox.checked ? hiddenLocationTypes.delete(type) : hiddenLocationTypes.add(type); renderPins(); renderHordeSpots(); });
       const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon({ type, title: label });
       const text = document.createElement("span"); text.textContent = label;
       const badge = document.createElement("span"); badge.className = "map-legend__count"; badge.textContent = String(count);
@@ -178,20 +383,77 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     }));
   };
 
-  const renderRandomEncounterFilters = (randomEncounters) => {
+  // Adds the pins of the extra layers to the published ones.
+  const loadExtraPins = async () => {
+    let pins;
+    try {
+      pins = (await Promise.all(extraLayers.map(({ file }) => loadOptionalLayer(file)))).flat().filter((marker) => !focusedMap || focusedMap.matches(marker));
+    } catch (error) {
+      console.warn(error);
+      loadingNote.fail("Some pins couldn't load.", () => { loadingNote.hide(); loadExtraPins(); });
+      return;
+    }
+    if (!pins.length) return;
+    const loot = pins.filter(hasLegendRow);
+    publishedMarkers = [...publishedMarkers, ...loot];
+    locationMarkers = [...locationMarkers, ...pins.filter((marker) => !hasLegendRow(marker))];
+    renderRandomEncounterFilters();
+    renderLocationFilters();
+    legend.addMarkers(loot);
+    updateFocusedTools();
+    if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe(), { keepDetails: true });
+    const linkedPin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
+    if (linkedPin) showPin(linkedPin, { animate: false });
+  };
+  // Animals have no other row to belong to, so they keep their own.
+  const createAnimalsRow = () => {
+    const layer = OPTIONAL_LAYERS.find(({ id }) => id === "animals");
+    if (focusedMap || !showOptionalLayers) return;
+    const item = document.createElement("label");
+    item.className = "map-legend__item";
+    animalsCheckbox = document.createElement("input");
+    animalsCheckbox.type = "checkbox";
+    animalsCheckbox.dataset.optionalLayer = layer.id;
+    const toggle = async () => {
+      showAnimals = animalsCheckbox.checked;
+      try {
+        if (showAnimals && !animalMarkers.length) animalMarkers = await loadOptionalLayer(layer.file);
+      } catch (error) {
+        console.warn(error);
+        showAnimals = false;
+        animalsCheckbox.checked = false;
+        status.textContent = "The animals couldn't load. Try again.";
+        return;
+      }
+      renderPins();
+    };
+    animalsCheckbox.addEventListener("change", toggle);
+    const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon(layer.icon);
+    const text = document.createElement("span"); text.textContent = layer.label;
+    item.append(animalsCheckbox, icon, text);
+    locationLayersRoot.append(item);
+    if (!sharedState.layers.includes("animals")) return;
+    animalsCheckbox.checked = true;
+    toggle();
+  };
+
+  const renderRandomEncounterFilters = () => {
     if (!randomEncounterKindsRoot) return;
-    randomEncounterKindsRoot.replaceChildren(...RANDOM_ENCOUNTER_KINDS.map(([kind, label]) => {
-      const count = randomEncounters.filter((marker) => randomEncounterKind(marker) === kind).length;
+    if (randomEncountersCount) randomEncountersCount.textContent = String(locationMarkers.filter((marker) => marker.type === "random_encounter").length);
+    randomEncounterKindsRoot.replaceChildren(...RANDOM_ENCOUNTER_KINDS.flatMap(([kind, label]) => {
+      const countKind = (markers) => markers.filter((marker) => marker.type === "random_encounter" && randomEncounterKind(marker) === kind).length;
+      const count = countKind(locationMarkers);
+      if (!count) return [];
       const item = document.createElement("label");
       item.className = "map-legend__item map-legend__item--subfilter";
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox"; checkbox.checked = visibleEncounterKinds.has(kind);
-      checkbox.addEventListener("change", () => { checkbox.checked ? visibleEncounterKinds.add(kind) : visibleEncounterKinds.delete(kind); renderLootMarkers(); });
+      checkbox.addEventListener("change", () => { checkbox.checked ? visibleEncounterKinds.add(kind) : visibleEncounterKinds.delete(kind); renderPins(); });
       const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon({ type: "random_encounter", title: label });
       const text = document.createElement("span"); text.textContent = label;
       const badge = document.createElement("span"); badge.className = "map-legend__count"; badge.textContent = String(count);
       item.append(checkbox, icon, text, badge);
-      return item;
+      return [item];
     }));
   };
 
@@ -208,11 +470,43 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     writeSetting("days-gone-public-cluster-split-percent-v3", String(percent));
     lootLayer.setClusterBelowZoom(APP_CONFIG.camera.maxZoom * percent);
   });
+  // Opens the pin, the pins or the tools this link or map is about.
+  const openStartView = () => {
+    const pins = [...publishedMarkers, ...locationMarkers];
+    const pin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
+    if (pin) return showPin(pin, { animate: false });
+    if (sharedState.hasView) return;
+    if (focusedMap?.recipes && !sharedState.recipe) setFiltersOpen(true);
+    if (!(focusedMap?.pinList || focusedMap?.kindFilter) || !pins.length) return;
+    engine.fitBounds(boundsOf(pins), { insets: clearArea(), maxZoom: 1.2, animate: false });
+  };
+  if (focusedMap) {
+    document.querySelector("#map-legend-eyebrow").hidden = true;
+    document.querySelector("#map-legend-title").textContent = focusedMap.label;
+    document.querySelector("#map-legend-search").hidden = !hasLootRows;
+    document.querySelector(".map-legend__actions").hidden = !hasLootRows;
+    if (mobileFiltersToggle) mobileFiltersToggle.textContent = focusedMap.pinList ? "List" : focusedMap.recipes ? "Recipes" : "Filters";
+    if (focusedMap.splitZoom) [clusterZoomInput, document.querySelector('label[for="cluster-zoom"]')].forEach((element) => { element.hidden = true; });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (details.isOpen()) details.hide();
+    else setFiltersOpen(false);
+  });
+  // Arrow keys and plus or minus move the map while it has focus.
+  engine.viewport.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const pan = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[event.key];
+    if (pan) { engine.stopAnimation(); engine.camera.panBy(...pan); engine.requestRender(); }
+    else if (event.key === "+" || event.key === "=") engine.zoomIn();
+    else if (event.key === "-") engine.zoomOut();
+    else return;
+    event.preventDefault();
+  });
   engine.onCameraChange = (camera) => {
     locationLayer.setZoom(camera.zoom);
     overlayLayer.setZoom(camera.zoom);
     lootLayer.setView(camera, engine.getViewportSize());
-    setOverviewMode(camera.zoom);
   };
   bindControls(engine);
   engine.mount();
@@ -228,41 +522,57 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     url.searchParams.set("y", String(Math.round((height / 2 - y) / zoom)));
     url.searchParams.set("z", String(Number(zoom.toFixed(3))));
     if (filters.hasCustomSelection) {
-      url.searchParams.set("selection", "custom");
+      url.searchParams.set("selection", filters.except ? "except" : "custom");
       filters.titles.forEach((title) => url.searchParams.append("item", title));
     }
+    const recipe = tools.getRecipe();
+    if (recipe) url.searchParams.set("recipe", recipe.id);
+    if (tools.getArea()) url.searchParams.set("area", tools.getArea());
+    if (showAnimals) url.searchParams.append("layer", "animals");
     if (filters.spawn !== "all") url.searchParams.set("spawn", filters.spawn);
-    try {
-      await navigator.clipboard.writeText(url.href);
-      share.textContent = "Link copied";
-      window.setTimeout(() => { share.textContent = "Share view"; }, 1800);
-    } catch {
-      window.prompt("Copy this map link:", url.href);
-    }
+    await copyLink(share, url.href);
   });
 
-  loadPublishedMap().then(({ lootMarkers, locationMarkers: nextLocationMarkers }) => {
+  const showPublishedMap = ({ lootMarkers, locationMarkers: nextLocationMarkers }) => {
     publishedMarkers = lootMarkers;
     locationMarkers = nextLocationMarkers;
     legend.setMarkers(lootMarkers);
     legend.setState(sharedState);
+    updateFocusedTools();
+    if (focusedMap?.areas) showAreas();
+    if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe());
     const randomEncounters = locationMarkers.filter((marker) => marker.type === "random_encounter");
-    if (randomEncountersFilter) randomEncountersFilter.hidden = !showRandomEncounters || !randomEncounters.length;
+    const hasEncounters = showRandomEncounters && randomEncounters.length > 0;
+    const hasLocations = hasEncounters || (!focusedMap && locationMarkers.length > 0);
+    if (randomEncountersFilter) randomEncountersFilter.hidden = !hasLocations;
+    document.querySelector("#map-locations-heading").hidden = !hasLocations;
+    randomEncountersToggle?.closest(".map-legend__dropdown")?.toggleAttribute("hidden", !hasEncounters);
     if (randomEncountersIcon && randomEncounters[0]) randomEncountersIcon.innerHTML = renderDaysGoneMarkerIcon(randomEncounters[0]);
-    if (randomEncountersCount) randomEncountersCount.textContent = String(randomEncounters.length);
-    renderRandomEncounterFilters(randomEncounters);
+    renderRandomEncounterFilters();
     renderLocationFilters();
-    renderLocationMarkers();
-    status.textContent = `Published map · ${lootMarkers.length} reviewed loot markers`;
+    createAnimalsRow();
+    dataLoaded = true;
+    renderPins();
+    openStartView();
+    loadingNote.hide();
+    loadExtraPins();
     onReady?.({ engine, map, markers: lootMarkers, locationMarkers, lootLayer, locationLayer, overlayLayer, details, setMapClickHandler });
-  }).catch((error) => {
-    console.warn(error);
-    loadFailed = true;
-    status.textContent = "Map data couldn't load";
-    emptyState.querySelector(".map-empty-state__eyebrow").textContent = "Map data couldn't load";
-    emptyState.querySelector("p").textContent = "Refresh the page, or tell us on Discord.";
-    emptyState.classList.remove("is-hidden");
-  });
+  };
+  const load = async () => {
+    loadingNote.loading(load);
+    status.textContent = "Loading published map";
+    try {
+      const publishedMap = await loadPublishedMap({ focusedMap });
+      // A second try can overtake a slow first one.
+      if (!dataLoaded) showPublishedMap(publishedMap);
+    } catch (error) {
+      console.warn(error);
+      if (dataLoaded) return;
+      status.textContent = "Map data couldn't load";
+      loadingNote.fail("The pins couldn't load.", load);
+    }
+  };
+  load();
 
   function setMapClickHandler(handler) { mapClickHandler = handler; }
   return { engine, map, getMarkers: () => publishedMarkers, lootLayer, locationLayer, overlayLayer, details, setMapClickHandler };

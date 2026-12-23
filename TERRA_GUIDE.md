@@ -118,7 +118,7 @@ Use `http://localhost:8173/editor-local.html`, `/readonly/index.html`, or `/WIP/
 
 For a 403 from the Node server, check that the Host is `localhost:<port>` or `127.0.0.1:<port>` and any Origin header matches `http://<host>:<port>` exactly. Use the same hostname throughout the session. A malformed percent escape in a static path returns 400.
 
-`start-local-map.bat` starts a Python static server at port 8000 and opens `/readonly/`. It has no editor API endpoints, so it cannot test uploads, Speedrun route loading, or publishing. Do not mistake a static server's API errors for frontend bugs.
+`start-local-map.bat` starts a Python static server at port 8000 and opens the start page. It has no editor API endpoints, so it cannot test uploads, Speedrun route loading, or publishing. Do not mistake a static server's API errors for frontend bugs.
 
 Focused read-only checks:
 

@@ -459,7 +459,7 @@
     },
     {
       "id": "manual-loot-1786733743982",
-      "type": "loot_item",
+      "type": "collectible_cairn",
       "title": "Cairn",
       "location": "Manual placement",
       "region": "Cascades",
@@ -639,7 +639,8 @@
       "position": {
         "x": 3447.497378099088,
         "y": 1080.7153888289508
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786735155278",
@@ -664,7 +665,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3462.7828523698113,
@@ -729,7 +730,8 @@
       "position": {
         "x": 3444.075311810538,
         "y": 1191.1118348959415
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786735315195",
@@ -924,7 +926,8 @@
       "position": {
         "x": 3314.8029476606953,
         "y": 1138.7592651808943
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786735538927",
@@ -1958,7 +1961,8 @@
       "position": {
         "x": 2832.7140968357517,
         "y": 962.2894860446339
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786737275074",
@@ -2033,7 +2037,8 @@
       "position": {
         "x": 2775.7366892558484,
         "y": 981.648865565112
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786737379995",
@@ -3477,7 +3482,8 @@
       "position": {
         "x": 3158.7495667523226,
         "y": 1602.2053170808088
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786778151722",
@@ -3627,7 +3633,8 @@
       "position": {
         "x": 3203.59954233826,
         "y": 1605.6053109772931
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786778269184",
@@ -3757,13 +3764,14 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "position": {
         "x": 3254,
         "y": 1590
       },
-      "oneTimeSpawn": true
+      "oneTimeSpawn": true,
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1786778426519",
@@ -3808,7 +3816,8 @@
       "position": {
         "x": 3263.3495728558382,
         "y": 1603.2053094514142
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786778498493",
@@ -4118,7 +4127,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3414.5495240277132,
@@ -4133,7 +4142,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Scaly Hedgehog",
       "quantity": 1,
       "position": {
         "x": 3395,
@@ -4167,7 +4176,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3417.6807751682836,
@@ -4182,7 +4191,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3461.6807751682836,
@@ -4197,7 +4206,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: King Bolete",
       "quantity": 1,
       "position": {
         "x": 3457.6807751682836,
@@ -4362,7 +4371,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3412.6807751682836,
@@ -4377,7 +4386,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Black Currant",
       "quantity": 1,
       "position": {
         "x": 3401.4807782200414,
@@ -4407,7 +4416,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "position": {
         "x": 3401.6807751682836,
@@ -4427,7 +4436,8 @@
       "position": {
         "x": 3390.6807751682836,
         "y": 1681.0080768117034
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786781033257",
@@ -4602,7 +4612,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: King Bolete",
       "quantity": 1,
       "position": {
         "x": 3196.6322844701567,
@@ -4622,7 +4632,8 @@
       "position": {
         "x": 3113.6322844701567,
         "y": 1858.4492950077356
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786781536497",
@@ -4862,7 +4873,8 @@
       "position": {
         "x": 2970.03229362543,
         "y": 1945.0492858524622
-      }
+      },
+      "oneTimeSpawn": true
     },
     {
       "id": "manual-loot-1786781770340",
@@ -5052,7 +5064,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Scaly Hedgehog",
       "quantity": 1,
       "position": {
         "x": 3257.828976462976,
@@ -5382,7 +5394,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Wood Lily",
       "quantity": 1,
       "position": {
         "x": 3011.2963390294685,
@@ -5757,7 +5769,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Wild Bergamot",
       "quantity": 1,
       "position": {
         "x": 2939.049190872168,
@@ -6340,7 +6352,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2483.149062487131,
         "y": 1621.253791828999
@@ -6578,13 +6590,14 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2638,
         "y": 1648
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1786792962527",
@@ -7602,7 +7615,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: King Bolete",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7874,7 +7887,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8066,7 +8079,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8082,7 +8095,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Crowberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8621,7 +8634,7 @@
     {
       "id": "manual-loot-1786804855732",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Sidearm Suppressor",
       "location": "sometimes spawns as scrap",
       "region": "Cascades",
       "grid": "Manual",
@@ -8692,7 +8705,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1984,
         "y": 1568
@@ -8941,7 +8954,7 @@
     {
       "id": "manual-loot-1786805472479",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Sidearm Suppressor",
       "location": "sometimes spawns as scrap",
       "region": "Cascades",
       "grid": "Manual",
@@ -8980,7 +8993,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1984,
         "y": 1553
@@ -8994,7 +9007,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -9044,7 +9057,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1977.0761430780983,
         "y": 1538.0036937083403
@@ -9106,7 +9119,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -9490,7 +9503,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Arrowhead",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -9506,7 +9519,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Arrowhead",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -10658,13 +10671,14 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1665.8098373905789,
         "y": 1634.722816858052
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1786819667661",
@@ -11165,7 +11179,7 @@
     {
       "id": "manual-loot-1786820252118",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -11181,7 +11195,7 @@
     {
       "id": "manual-loot-1786820255362",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -11196,8 +11210,8 @@
     },
     {
       "id": "manual-loot-1786820273559",
-      "type": "loot_item",
-      "title": "Random",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -11208,7 +11222,8 @@
       "position": {
         "x": 2480.435061455866,
         "y": 1627.3302424714927
-      }
+      },
+      "icon": "ipca"
     },
     {
       "id": "manual-loot-1786820304167",
@@ -11512,7 +11527,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Wood Lily",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -11528,7 +11543,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -11592,7 +11607,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Black Currant",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -12808,7 +12823,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -12840,7 +12855,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -12904,7 +12919,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -13299,7 +13314,7 @@
       "category": "Manual placement",
       "note": "car",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2700,
         "y": 3371
@@ -13395,13 +13410,14 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2693.680221543526,
         "y": 3355.1670928613858
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1786894316179",
@@ -13493,7 +13509,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -13970,7 +13986,7 @@
     {
       "id": "manual-loot-1786895882771",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -14553,27 +14569,11 @@
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
-      "quantity": 1,
+      "quantity": 2,
       "oneTimeSpawn": false,
       "position": {
-        "x": 2116.8945997729757,
-        "y": 3245.2666551764055
-      }
-    },
-    {
-      "id": "manual-loot-1786897748483",
-      "type": "loot_item",
-      "title": "Bottle",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2116.911272543158,
-        "y": 3245.2666551764055
+        "x": 2122.9181,
+        "y": 3242.7883
       }
     },
     {
@@ -14942,7 +14942,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "coltsfoot",
+      "note": "coltsfoot\nSpecies: Coltsfoot",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -16022,7 +16022,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Blue Camas",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -17784,7 +17784,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bunchberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -17896,7 +17896,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Blue Camas",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -17930,7 +17930,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 846.6567269216881,
         "y": 3947.731571823762
@@ -19531,7 +19531,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -20173,7 +20173,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 919.845842321891,
         "y": 5007.769424648159
@@ -20381,7 +20381,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 931.6876821224206,
         "y": 5045.353120754516
@@ -22193,7 +22193,7 @@
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Golden Chanterelle",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -22860,7 +22860,7 @@
     {
       "id": "manual-loot-1787947298488",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -23320,6 +23320,848 @@
         "x": 1233.0385900984788,
         "y": 5137.699825668976
       }
+    },
+    {
+      "id": "game-a895a24a2f6950b4",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3224.9285,
+        "y": 574.5149
+      }
+    },
+    {
+      "id": "game-e439889a123dbed8",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3613.5007,
+        "y": 870.491
+      }
+    },
+    {
+      "id": "game-98ce0a1f929eeddb",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2545.7763,
+        "y": 925.6855
+      }
+    },
+    {
+      "id": "game-e03d4c803cd4835a",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2992.9954,
+        "y": 1042.8193
+      }
+    },
+    {
+      "id": "game-0e94faf5d5892838",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3432.9233,
+        "y": 1464.7379
+      }
+    },
+    {
+      "id": "game-15cd8cc8feeea562",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2515.4723,
+        "y": 1483.6389
+      }
+    },
+    {
+      "id": "game-1e6191179dc1882c",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3299.9976,
+        "y": 1893.5438
+      }
+    },
+    {
+      "id": "game-ccb327418132fea0",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3044.5472,
+        "y": 2093.9001
+      }
+    },
+    {
+      "id": "game-9459e52ba054b994",
+      "type": "collectible_character",
+      "title": "Copeland - \"Hunting Season\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2659.2797,
+        "y": 1897.0956
+      }
+    },
+    {
+      "id": "game-a529703702e3c2cf",
+      "type": "collectible_character",
+      "title": "Copeland - \"The Right To Bear Arms\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2657.4703,
+        "y": 1896.6724
+      }
+    },
+    {
+      "id": "game-0ad55fb0afcdb3bb",
+      "type": "collectible_character",
+      "title": "Manny - \"Happy Birthday, Stud\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2659.2204,
+        "y": 1891.6462
+      }
+    },
+    {
+      "id": "game-1c7381905f7dbe05",
+      "type": "collectible_character",
+      "title": "Manny - \"Zen and the Art Of Bike Repair\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2656.1785,
+        "y": 1895.9251
+      }
+    },
+    {
+      "id": "game-84b6dd4888e651a1",
+      "type": "collectible_historical",
+      "title": "Caldera Reservoir - \"Bombs in the River\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3267.9838,
+        "y": 1131.2468
+      }
+    },
+    {
+      "id": "game-4916625c74b9f81b",
+      "type": "collectible_historical",
+      "title": "Grotto Caves - \"The Buried Caves\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3587.4306,
+        "y": 624.2153
+      }
+    },
+    {
+      "id": "game-1ea37fa5a079531d",
+      "type": "collectible_historical",
+      "title": "Margaret Alice Miller - \"The Guardian Angel\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3693.6343,
+        "y": 708.2714
+      }
+    },
+    {
+      "id": "game-bf5a42389b145dc1",
+      "type": "collectible_historical",
+      "title": "Peaceful Lake - \"Battle on the Misty Lake\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2645.9313,
+        "y": 2027.9856
+      }
+    },
+    {
+      "id": "game-cfe696990860cf1c",
+      "type": "collectible_historical",
+      "title": "Peter Skene Ogden - \"Fur Trade Warrior\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3634.1606,
+        "y": 728.5308
+      }
+    },
+    {
+      "id": "game-912e973f069ad49d",
+      "type": "collectible_historical",
+      "title": "Rainbow Falls - \"Path of the Spirits\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3337.7953,
+        "y": 809.6623
+      }
+    },
+    {
+      "id": "game-a0cf2a7ffe6ebfda",
+      "type": "collectible_historical",
+      "title": "Teller Cabin - \"The Horror House\"",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2594.9256,
+        "y": 1769.214
+      }
+    },
+    {
+      "id": "game-b315965f00291aa9",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 3843.3941,
+        "y": 710.9106
+      }
+    },
+    {
+      "id": "game-dd64dccab445d2ab",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2815.848,
+        "y": 996.0527
+      }
+    },
+    {
+      "id": "game-292edce91b7394ae",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2867.4309,
+        "y": 2131.2702
+      }
+    },
+    {
+      "id": "game-8aa71979b4768992",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3511.125,
+        "y": 644.3967
+      }
+    },
+    {
+      "id": "game-09d5460f4163030d",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2531.1605,
+        "y": 658.0493
+      }
+    },
+    {
+      "id": "game-4e9ff7e00fb1a616",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3871.7517,
+        "y": 726.8304
+      }
+    },
+    {
+      "id": "game-04dac5337b081081",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2791.6173,
+        "y": 947.4517
+      }
+    },
+    {
+      "id": "game-693c1f12848d3efc",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3418.1253,
+        "y": 1558.8453
+      }
+    },
+    {
+      "id": "game-e9f5627a6d2c5b5d",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2494.3692,
+        "y": 1632.1392
+      }
+    },
+    {
+      "id": "game-950fb22899178f1c",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2861.4345,
+        "y": 2137.3246
+      }
+    },
+    {
+      "id": "game-0fefefa3ca3fae63",
+      "type": "collectible_nero_intel",
+      "title": "Black Box Recording - 1001",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3418.0822,
+        "y": 1561.2265
+      }
+    },
+    {
+      "id": "game-4e71d0cd3d0d570a",
+      "type": "collectible_nero_intel",
+      "title": "Field Recording - 1260",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2794.9986,
+        "y": 950.5681
+      }
+    },
+    {
+      "id": "game-5ed409b889e32783",
+      "type": "collectible_nero_intel",
+      "title": "Flight Data Recording - 2097",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2862.6015,
+        "y": 2135.7559
+      }
+    },
+    {
+      "id": "game-d8ff7947f04ce744",
+      "type": "collectible_nero_intel",
+      "title": "Inspector Field Note - 1376",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2806.4351,
+        "y": 1012.5678
+      }
+    },
+    {
+      "id": "game-8d00c38eb06707d5",
+      "type": "collectible_nero_intel",
+      "title": "Inspector Field Note - 1381",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3090.8813,
+        "y": 1147.4377
+      }
+    },
+    {
+      "id": "game-2634518837759a86",
+      "type": "collectible_nero_intel",
+      "title": "Inspector Field Note - 1674",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2812.875,
+        "y": 522.914
+      }
+    },
+    {
+      "id": "game-84ccd412276fc46f",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 0820",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2496.2632,
+        "y": 1624.6838
+      }
+    },
+    {
+      "id": "game-1da6c969a17bbc7a",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1111",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3867.7804,
+        "y": 732.125
+      }
+    },
+    {
+      "id": "game-47cb38bbfe085709",
+      "type": "collectible_nero_intel",
+      "title": "NERO Evacuation Notice",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3729.9651,
+        "y": 660.0244
+      }
+    },
+    {
+      "id": "game-c05640e0fb1e2948",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 0701",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3510.9862,
+        "y": 645.7092
+      }
+    },
+    {
+      "id": "game-5388e7a62b4dd4b6",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1677",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2529.1789,
+        "y": 662.7239
+      }
+    },
+    {
+      "id": "game-c8cb6ebc1f67a6ee",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2055",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Appears after \"They're Not Sleeping\".",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3633.9708,
+        "y": 624.39
+      }
+    },
+    {
+      "id": "game-8aeae0f724262e4a",
+      "type": "collectible_tourism",
+      "title": "Old Pioneer Cemetery Brochure",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3649.3873,
+        "y": 741.2803
+      }
+    },
+    {
+      "id": "game-growler-03-14",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: White King Mine Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2562.1,
+        "y": 639.35
+      }
+    },
+    {
+      "id": "game-growler-03-18",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Grotto Caves Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3544.02,
+        "y": 687.2
+      }
+    },
+    {
+      "id": "game-growler-04-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Death Train Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2831.3,
+        "y": 948.1
+      }
+    },
+    {
+      "id": "game-growler-04-16",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Horse Lake Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3001.17,
+        "y": 940.12
+      }
+    },
+    {
+      "id": "game-growler-06-16",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: O'Leary Mountain Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2963.66,
+        "y": 1414.17
+      }
+    },
+    {
+      "id": "game-growler-06-18",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Cascade Highway Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3456.46,
+        "y": 1456.59
+      }
+    },
+    {
+      "id": "game-growler-07-14",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Little Bear Lake Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2442.65,
+        "y": 1586.84
+      }
+    },
+    {
+      "id": "game-growler-08-17",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Cascades",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Proxy Falls Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3196.28,
+        "y": 1957.56
+      }
     }
   ],
   "locations": [
@@ -23395,7 +24237,7 @@
     {
       "id": "map-location-1786981001971",
       "title": "Jefferson Rail Tunnel Ambush Camp",
-      "type": "nero_checkpoint",
+      "type": "ambush_camp",
       "note": "",
       "position": {
         "x": 3024.253562751335,
@@ -23419,7 +24261,7 @@
       "id": "map-location-1786987899706",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "Spotted During Night - Specific Spawn Conditions Unknown",
+      "note": "Spotted During Night - Specific Spawn Conditions Unknown\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3572.42533863096,
         "y": 2080.625130846587
@@ -23430,79 +24272,10 @@
       "id": "map-location-1787207064972",
       "title": "2 Survivors",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike",
+      "note": "4 Marauders on Bike\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
         "x": 2745.3551150213125,
         "y": 556.6100475461723
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787586260787",
-      "title": "Marauders",
-      "type": "random_encounter",
-      "note": "Spotted during night",
-      "position": {
-        "x": 845.9991497138985,
-        "y": 4918.7926705328655
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787587744259",
-      "title": "Survivor",
-      "type": "random_encounter",
-      "note": "4 Marauders - Spotted during night",
-      "position": {
-        "x": 966.6658168103356,
-        "y": 4729.476393542546
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787588530849",
-      "title": "Sniper",
-      "type": "random_encounter",
-      "note": "",
-      "position": {
-        "x": 1244.8164752289988,
-        "y": 4755.012971263068
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787681553096",
-      "title": "Snare Trap",
-      "type": "random_encounter",
-      "note": "Spotted during night",
-      "photos": [],
-      "position": {
-        "x": 2471.438359893537,
-        "y": 4695.697030263582
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787682907214",
-      "title": "Sniper Ambush",
-      "type": "random_encounter",
-      "note": "",
-      "photos": [],
-      "position": {
-        "x": 2326.412093101771,
-        "y": 5238.647371625907
-      },
-      "region": "Cascades"
-    },
-    {
-      "id": "map-location-1787683477149",
-      "title": "Snare Trap",
-      "type": "random_encounter",
-      "note": "",
-      "photos": [],
-      "position": {
-        "x": 2466.814136480005,
-        "y": 5200.790764230019
       },
       "region": "Cascades"
     },
@@ -23534,7 +24307,7 @@
       "id": "map-location-1789487485162",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "2x survivors fighting marauders.",
+      "note": "2x survivors fighting marauders.\nSpawn conditions: between 08:00 and 16:00 game time; before clearing the Deerborn Ambush Camp (10% chance after).",
       "photos": [],
       "position": {
         "x": 3676.626294181583,
@@ -23546,11 +24319,210 @@
       "id": "map-location-1790360306614",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 2710.9915165526922,
         "y": 2040.0519350129448
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "game-checkpoint-0820",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 0820 is here.",
+      "position": {
+        "x": 2496.2632,
+        "y": 1624.6838
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "game-horde-c026",
+      "title": "Grotto Caves Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"Lots of Sick People\"; gone again after the mission \"For an Outlaw Biker\" until the job \"There's Nothing You Can Do\" is done. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "position": {
+        "x": 3521.09,
+        "y": 639.49
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 3735.48,
+        "y": 814.45
+      },
+      "water": {
+        "x": 3346.84,
+        "y": 966.36
+      }
+    },
+    {
+      "id": "game-horde-c110",
+      "title": "Cascade Highway Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
+      "position": {
+        "x": 3450.18,
+        "y": 1454.04
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 3314.04,
+        "y": 1518.83
+      },
+      "water": {
+        "x": 3362.98,
+        "y": 1486.31
+      }
+    },
+    {
+      "id": "game-horde-c163",
+      "title": "Proxy Falls Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
+      "position": {
+        "x": 3338,
+        "y": 1994.91
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 3002.55,
+        "y": 2159.52
+      },
+      "water": {
+        "x": 3158.31,
+        "y": 2054.8
+      }
+    },
+    {
+      "id": "game-horde-c252",
+      "title": "Little Bear Lake Horde",
+      "type": "horde",
+      "note": "Size: 30 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\" and the job \"Bugged the Hell Out\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "position": {
+        "x": 2441.03,
+        "y": 1586.03
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 2473.49,
+        "y": 1599.93
+      },
+      "water": {
+        "x": 2465.79,
+        "y": 1587.27
+      }
+    },
+    {
+      "id": "game-horde-c284",
+      "title": "O'Leary Mountain Horde",
+      "type": "horde",
+      "note": "Size: 25 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "position": {
+        "x": 2869.39,
+        "y": 1289.91
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 2726.55,
+        "y": 1200.85
+      },
+      "water": {
+        "x": 2609.5,
+        "y": 1370.65
+      }
+    },
+    {
+      "id": "game-horde-c299",
+      "title": "White King Mine Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "position": {
+        "x": 2538.81,
+        "y": 661.18
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 2769.58,
+        "y": 633.44
+      },
+      "water": {
+        "x": 2631.96,
+        "y": 662.18
+      }
+    },
+    {
+      "id": "game-horde-c301",
+      "title": "Death Train Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "position": {
+        "x": 2812.98,
+        "y": 962.21
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 2775.81,
+        "y": 1056.1
+      },
+      "water": {
+        "x": 2835.33,
+        "y": 911.02
+      }
+    },
+    {
+      "id": "game-horde-c345",
+      "title": "Horse Lake Horde",
+      "type": "horde",
+      "note": "Size: 25 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "position": {
+        "x": 3033.11,
+        "y": 883.09
+      },
+      "region": "Cascades",
+      "feeding": {
+        "x": 3141.2,
+        "y": 1124.29
+      },
+      "water": {
+        "x": 3268.92,
+        "y": 1097.45
+      }
+    },
+    {
+      "id": "old-frog-map-03",
+      "title": "Old Pioneer Cemetery ×3 (approximate)",
+      "type": "frog_jump",
+      "note": "3 jumps around here. Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 3866,
+        "y": 713
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "old-frog-map-04",
+      "title": "West Cascades tower ×2 (approximate)",
+      "type": "frog_jump",
+      "note": "2 jumps around here. Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 2471,
+        "y": 1264
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "old-frog-map-07",
+      "title": "Near Horse Creek ×2 (approximate)",
+      "type": "frog_jump",
+      "note": "2 jumps around here. Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 3224,
+        "y": 1594
       },
       "region": "Cascades"
     }

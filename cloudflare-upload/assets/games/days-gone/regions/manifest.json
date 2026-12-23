@@ -1,48 +1,98 @@
 {
   "version": 1,
-  "generatedAt": "2026-09-27T07:42:37.191Z",
+  "generatedAt": "2026-12-23T15:02:50.423Z",
   "regions": [
     {
       "id": "cascades",
       "label": "Cascades",
       "path": "assets/games/days-gone/regions/cascades.json",
-      "markerCount": 1477,
-      "locationCount": 20
+      "markerCount": 1526,
+      "locationCount": 21
     },
     {
       "id": "belknap",
       "label": "Belknap",
       "path": "assets/games/days-gone/regions/belknap.json",
-      "markerCount": 568,
-      "locationCount": 13
+      "markerCount": 619,
+      "locationCount": 28
     },
     {
       "id": "lost-lake",
       "label": "Lost Lake",
       "path": "assets/games/days-gone/regions/lost-lake.json",
-      "markerCount": 517,
-      "locationCount": 11
+      "markerCount": 564,
+      "locationCount": 20
     },
     {
       "id": "iron-butte",
       "label": "Iron Butte",
       "path": "assets/games/days-gone/regions/iron-butte.json",
-      "markerCount": 280,
-      "locationCount": 8
+      "markerCount": 311,
+      "locationCount": 11
     },
     {
       "id": "crater-lake",
       "label": "Crater Lake",
       "path": "assets/games/days-gone/regions/crater-lake.json",
-      "markerCount": 710,
-      "locationCount": 5
+      "markerCount": 758,
+      "locationCount": 17
     },
     {
       "id": "highway-97",
       "label": "Highway 97",
       "path": "assets/games/days-gone/regions/highway-97.json",
-      "markerCount": 658,
-      "locationCount": 6
+      "markerCount": 706,
+      "locationCount": 23
+    }
+  ],
+  "maps": [
+    {
+      "id": "collectibles",
+      "path": "assets/games/days-gone/regions/maps/collectibles.json",
+      "markerCount": 254,
+      "locationCount": 0
+    },
+    {
+      "id": "hordes",
+      "path": "assets/games/days-gone/regions/maps/hordes.json",
+      "markerCount": 0,
+      "locationCount": 40
+    },
+    {
+      "id": "survivors",
+      "path": "assets/games/days-gone/regions/maps/survivors.json",
+      "markerCount": 0,
+      "locationCount": 20
+    },
+    {
+      "id": "frog-jumps",
+      "path": "assets/games/days-gone/regions/maps/frog-jumps.json",
+      "markerCount": 0,
+      "locationCount": 17
+    },
+    {
+      "id": "crafting",
+      "path": "assets/games/days-gone/regions/maps/crafting.json",
+      "markerCount": 3213,
+      "locationCount": 0
+    },
+    {
+      "id": "herbs",
+      "path": "assets/games/days-gone/regions/maps/herbs.json",
+      "markerCount": 199,
+      "locationCount": 0
+    },
+    {
+      "id": "growler-miniguns",
+      "path": "assets/games/days-gone/regions/maps/growler-miniguns.json",
+      "markerCount": 36,
+      "locationCount": 0
+    },
+    {
+      "id": "animals",
+      "path": "assets/games/days-gone/optional-layers/animals.json",
+      "markerCount": 0,
+      "locationCount": 200
     }
   ]
 }

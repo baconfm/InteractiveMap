@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <!-- Built from readonly/index.html by scripts/build-focused-maps.mjs. Edit that page instead. -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111714" />
+    <meta name="description" content="40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them." />
+    <meta name="keywords" content="Days Gone interactive map, Days Gone loot map, Days Gone loot locations, Days Gone weapons, Days Gone crafting materials, Days Gone Oregon map" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://interactivemap.baconfmspeedruns.workers.dev/maps/hordes/" />
+    <meta property="og:title" content="Days Gone Horde Map" />
+    <meta property="og:description" content="40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://interactivemap.baconfmspeedruns.workers.dev/maps/hordes/" />
+    <meta name="twitter:card" content="summary" />
+    <title>Days Gone Horde Map</title>
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body data-map="hordes">
+    <main class="map-app map-app--public">
+      <header class="top-bar">
+        <a class="brand" href="../../" title="All Days Gone maps">
+          <span class="brand__eyebrow">Interactive Map</span>
+          <span class="brand__title">Days Gone</span>
+        </a>
+        <details id="map-switcher" class="map-switcher">
+          <summary>Full map</summary>
+          <nav aria-label="Choose a map"></nav>
+        </details>
+        <div class="top-bar__status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="map-status">Loading published map</span>
+        </div>
+        <button id="mobile-filters-toggle" class="mobile-top-action" type="button" aria-expanded="false" aria-controls="map-legend">Filters</button>
+        <button id="mobile-menu-toggle" class="mobile-top-action mobile-top-action--menu" type="button" aria-expanded="false" aria-controls="top-bar-links" aria-label="Open menu">☰</button>
+        <div id="top-bar-links" class="top-bar__links">
+          <a class="editor-toggle" href="../../hide-deek/">Hide &amp; Deek</a>
+          <a class="editor-toggle" href="../../news/">News</a>
+          <a class="editor-toggle" href="../../about.html">About</a>
+          <a class="editor-toggle" href="../../privacy.html">Privacy</a>
+          <button id="share-map" class="editor-toggle" type="button">Share view</button>
+          <a class="discord-link" href="https://discord.gg/V8sqdVemgM" target="_blank" rel="noopener noreferrer">Discord support</a>
+          <a class="thanks-link" href="https://www.youtube.com/@bacon-fm/" target="_blank" rel="noopener noreferrer">Subscribe to BaconFM to say thanks</a>
+        </div>
+      </header>
+
+      <section id="map-shell" class="map-shell" aria-label="Days Gone world map">
+        <div id="map-viewport" class="map-viewport" tabindex="0" aria-label="Pan and zoom the map">
+          <div id="map-canvas" class="map-canvas"></div>
+        </div>
+        <div id="map-loading" class="map-loading" role="status">
+          <span>Loading pins…</span>
+          <button type="button" hidden>Try again</button>
+        </div>
+
+        <aside class="map-hud" aria-label="Map information">
+          <div class="map-hud__section map-hud__section--title">
+            <span class="map-hud__label">Oregon, U.S.A.</span>
+            <strong>World Map</strong>
+          </div>
+          <div class="map-hud__section map-hud__section--coordinates">
+            <span class="map-hud__label">Cursor coordinates</span>
+            <output id="coordinate-readout">X 0 · Y 0</output>
+          </div>
+        </aside>
+
+        <aside id="marker-details" class="marker-details" aria-live="polite" hidden>
+          <span id="marker-details-icon" class="marker-details__icon"></span>
+          <div>
+            <span id="marker-details-type" class="map-hud__label"></span>
+            <strong id="marker-details-title"></strong>
+          </div>
+          <button id="marker-details-close" class="marker-details__close" type="button" aria-label="Close details">×</button>
+          <div id="marker-details-actions" class="marker-details__actions" hidden></div>
+          <div id="marker-details-description" class="marker-details__description"></div>
+          <div id="marker-details-photos" class="marker-details__photos" hidden></div>
+        </aside>
+
+        <aside id="map-legend" class="map-legend" aria-label="Map filters">
+          <div class="map-legend__heading">
+            <div>
+              <span id="map-legend-eyebrow" class="map-hud__label">Find loot</span>
+              <strong id="map-legend-title">Filters</strong>
+            </div>
+            <div class="map-legend__buttons">
+              <button id="cluster-settings-toggle" class="map-legend__collapse" type="button" aria-expanded="false" aria-controls="cluster-settings" aria-label="Filter settings" title="Filter settings">⚙</button>
+              <button id="legend-toggle" class="map-legend__collapse" type="button" aria-expanded="true" aria-controls="map-legend-search map-legend-items">Hide</button>
+            </div>
+          </div>
+          <div id="cluster-settings" class="cluster-settings" hidden>
+            <label for="filter-text-size">Item text size <output id="filter-text-size-value">100%</output></label>
+            <input id="filter-text-size" type="range" min="80" max="250" step="10" value="100" />
+            <label for="cluster-zoom">Split item pins at <output id="cluster-zoom-value">95%</output> of maximum zoom</label>
+            <input id="cluster-zoom" type="range" min="15" max="100" step="1" value="95" />
+          </div>
+          <div id="focused-tools" class="focused-tools" hidden></div>
+          <label id="map-legend-search" class="map-legend__search">
+            <input id="legend-search-input" type="search" aria-label="Search items" placeholder="Search items…" autocomplete="off" />
+          </label>
+          <section id="map-legend-location-filters" class="map-legend__group" hidden>
+            <h2 id="map-locations-heading">Map locations</h2>
+            <label class="map-legend__item">
+              <input id="random-encounters-toggle" type="checkbox" checked />
+              <span id="random-encounters-icon" class="map-legend__icon"></span>
+              <span>Random Encounters</span>
+              <span id="random-encounters-count" class="map-legend__count">0</span>
+            </label>
+            <div id="random-encounter-kind-filters"></div>
+          </section>
+          <div class="map-legend__actions">
+            <button id="legend-show-all" type="button">Show all</button>
+            <button id="legend-hide-all" type="button">Hide all</button>
+          </div>
+          <div id="map-legend-items" class="map-legend__items"></div>
+        </aside>
+
+        <nav class="map-controls" aria-label="Map navigation">
+          <button id="zoom-in" class="map-control" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" class="map-control" type="button" aria-label="Zoom out">−</button>
+          <button id="reset-view" class="map-control map-control--reset" type="button" aria-label="Reset map view">⌖</button>
+        </nav>
+
+        <p class="map-hint">Scroll to zoom · Drag to pan</p>
+      </section>
+    </main>
+
+    <script>
+      // Shows "Try again" when the map's scripts can't start. Once they run, loading-note.js takes over.
+      (() => {
+        const note = document.querySelector("#map-loading");
+        const fail = (event) => {
+          if (note.dataset.started || event?.target?.tagName === "IMG") return;
+          note.classList.add("is-failed");
+          document.querySelector("#map-status").textContent = "The map couldn't load";
+          note.querySelector("span").textContent = "The map couldn't load.";
+          const button = note.querySelector("button");
+          button.hidden = false;
+          // Downloads the files again first, in case the browser saved some from an older version.
+          button.onclick = async () => {
+            button.disabled = true;
+            const files = performance.getEntriesByType("resource").map(({ name }) => name).filter((name) => name.startsWith(location.origin) && /\.(js|css)(\?|$)/.test(name));
+            await Promise.allSettled(files.map((file) => fetch(file, { cache: "reload" })));
+            location.reload();
+          };
+        };
+        window.addEventListener("error", fail, true);
+        window.setTimeout(fail, 15000);
+      })();
+    </script>
+    <script type="module" src="../../src/public-map.js"></script>
+  </body>
+</html>

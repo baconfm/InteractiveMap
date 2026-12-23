@@ -490,7 +490,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -506,7 +506,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -522,7 +522,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -538,7 +538,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -570,7 +570,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -586,7 +586,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -602,7 +602,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -682,7 +682,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -746,7 +746,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -858,7 +858,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -922,7 +922,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -954,7 +954,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Water Hemlock",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1133,7 +1133,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2764.7035027560482,
         "y": 5703.369150277846
@@ -1309,7 +1309,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2731.8701694227148,
         "y": 5609.702483611179
@@ -1692,13 +1692,14 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2773.9535027560482,
         "y": 5560.452483611179
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788072169279",
@@ -2188,7 +2189,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -2512,7 +2513,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3082,
         "y": 5109
@@ -2642,7 +2643,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3065,
         "y": 5098
@@ -2764,7 +2765,7 @@
     {
       "id": "manual-loot-1788073566407",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Highway 97",
       "grid": "Manual",
@@ -3212,7 +3213,7 @@
     {
       "id": "manual-loot-1788074221633",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Highway 97",
       "grid": "Manual",
@@ -3251,7 +3252,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2915.7719166710153,
         "y": 5150.949821993862
@@ -3844,7 +3845,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3860,7 +3861,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4084,7 +4085,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bitterroot",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4452,7 +4453,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4468,7 +4469,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4676,14 +4677,15 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 4,
       "oneTimeSpawn": true,
       "position": {
         "x": 3192,
         "y": 5071
       },
-      "photos": []
+      "photos": [],
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788076110657",
@@ -4917,14 +4919,14 @@
     {
       "id": "manual-loot-1788076314306",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Primary Suppressor",
       "location": "Manual placement",
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3198.6749635788233,
         "y": 5132.631522405877
@@ -4972,7 +4974,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3189.265090465882,
         "y": 5137.859229690845
@@ -5347,7 +5349,8 @@
         "x": 3192,
         "y": 4761
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077776723",
@@ -5364,7 +5367,8 @@
         "x": 3198,
         "y": 4765
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077782401",
@@ -5381,7 +5385,8 @@
         "x": 3200,
         "y": 4765
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077787181",
@@ -5398,7 +5403,8 @@
         "x": 3204,
         "y": 4767
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077799276",
@@ -5431,7 +5437,8 @@
         "x": 3201,
         "y": 4769
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077812342",
@@ -5448,7 +5455,8 @@
         "x": 3199,
         "y": 4771
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077823420",
@@ -5465,7 +5473,8 @@
         "x": 3195,
         "y": 4762
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077826267",
@@ -5482,7 +5491,8 @@
         "x": 3195,
         "y": 4759
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788077855545",
@@ -7079,7 +7089,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8711,13 +8721,14 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2889.5963035889145,
         "y": 4531.4200292574715
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1788082484254",
@@ -10462,7 +10473,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "inaccessible": false,
       "oneTimeSpawn": false,
@@ -10589,6 +10600,810 @@
         "x": 3206.8310389285593,
         "y": 4508.365150011131
       }
+    },
+    {
+      "id": "game-45ab3d330c41abfb",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2684.2812,
+        "y": 3974.8643
+      }
+    },
+    {
+      "id": "game-e1740b6f68e35a84",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2636.263,
+        "y": 4013.0306
+      }
+    },
+    {
+      "id": "game-56efcc17384c3759",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2709.4966,
+        "y": 4036.0754
+      }
+    },
+    {
+      "id": "game-379f573976089360",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2755.2136,
+        "y": 4051.4228
+      }
+    },
+    {
+      "id": "game-46a8a3b5106c38e6",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2849.0113,
+        "y": 4057.9613
+      }
+    },
+    {
+      "id": "game-6f8a9002faa79f97",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3032.9532,
+        "y": 4234.4027
+      }
+    },
+    {
+      "id": "game-188b041482634df8",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3217.8487,
+        "y": 4307.7245
+      }
+    },
+    {
+      "id": "game-e402f760690dfb9f",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2967.7838,
+        "y": 5236.9943
+      }
+    },
+    {
+      "id": "game-02138530b9a98f95",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2741.4587,
+        "y": 5384.9821
+      }
+    },
+    {
+      "id": "game-85ee75c092f3c57e",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2377.6289,
+        "y": 5884.1341
+      }
+    },
+    {
+      "id": "game-15a354ac1b761d48",
+      "type": "collectible_historical",
+      "title": "Bill \"the Grey Fox\" Miner - \"Oregon's Worst Bandit\"",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3248.5529,
+        "y": 4765.7372
+      }
+    },
+    {
+      "id": "game-4cd5a9ce5072c8ca",
+      "type": "collectible_historical",
+      "title": "Gentleman Bandit Memorial - \"Poetic Justice\"",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2946.8807,
+        "y": 5231.9386
+      }
+    },
+    {
+      "id": "game-f670334a5424e49a",
+      "type": "collectible_historical",
+      "title": "Japanese Balloon Bomb - \"The Casualties of War\"",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2798.2361,
+        "y": 5537.9038
+      }
+    },
+    {
+      "id": "game-9d06e818892bf010",
+      "type": "collectible_historical",
+      "title": "The Stagecoach Legend - \"Rushing for Gold\"",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3168.5296,
+        "y": 4761.6671
+      }
+    },
+    {
+      "id": "game-a831dfeb5c72a032",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2934.7898,
+        "y": 5141.8842
+      }
+    },
+    {
+      "id": "game-6abb0a99f8873215",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 3131.3538,
+        "y": 5460.8082
+      }
+    },
+    {
+      "id": "game-da6e3673bdb8e8fe",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2167.8296,
+        "y": 5708.294
+      }
+    },
+    {
+      "id": "game-1b41da778cdb96ec",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3082.5251,
+        "y": 4625.9455
+      }
+    },
+    {
+      "id": "game-3207b3afa465c8fe",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2647.4891,
+        "y": 4723.4532
+      }
+    },
+    {
+      "id": "game-471f3d7fe25e2d0e",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2898.8983,
+        "y": 5027.5904
+      }
+    },
+    {
+      "id": "game-b6ce28564bad81bb",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3131.3165,
+        "y": 5463.8843
+      }
+    },
+    {
+      "id": "game-219c7d5c760c57f1",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2186.7956,
+        "y": 5620.0983
+      }
+    },
+    {
+      "id": "game-9c50c7dff87de2de",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2478.0993,
+        "y": 5933.1827
+      }
+    },
+    {
+      "id": "game-125d969d847257e6",
+      "type": "collectible_nero_intel",
+      "title": "Field Recording - 2011",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2647.1035,
+        "y": 4724.9638
+      }
+    },
+    {
+      "id": "game-62d7e1ddebdd68ff",
+      "type": "collectible_nero_intel",
+      "title": "Flight Data Recording - 1377",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3124.2768,
+        "y": 5454.5475
+      }
+    },
+    {
+      "id": "game-1aad6ccde8d329d4",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 0805",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2907.7118,
+        "y": 5048.6682
+      }
+    },
+    {
+      "id": "game-2f4e37a4dab9a768",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1685",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2190.7411,
+        "y": 5624.8567
+      }
+    },
+    {
+      "id": "game-c42dbf4eee1ad32b",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1005",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2475.5911,
+        "y": 5932.3412
+      }
+    },
+    {
+      "id": "game-c182400b1e100768",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2020",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3081.7514,
+        "y": 4627.6472
+      }
+    },
+    {
+      "id": "game-d623a9aacecdc2a7",
+      "type": "collectible_tourism",
+      "title": "Balloons Over Chemult",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3265.0668,
+        "y": 4772.3816
+      }
+    },
+    {
+      "id": "game-c84ed96f7b25288c",
+      "type": "collectible_tourism",
+      "title": "Chemult Community College Green Week Poster",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2737.5191,
+        "y": 5181.7167
+      }
+    },
+    {
+      "id": "game-6d24359699a7b199",
+      "type": "collectible_tourism",
+      "title": "Chemult Ski Resort Brochure",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3246.2123,
+        "y": 4051.8478
+      }
+    },
+    {
+      "id": "game-28ea173ae1036602",
+      "type": "collectible_tourism",
+      "title": "Chemult Suds-Fest",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3117.3874,
+        "y": 4720.6157
+      }
+    },
+    {
+      "id": "game-77153bbc273ecc1a",
+      "type": "collectible_tourism",
+      "title": "Klamath Marsh Wetlands Preservation Flyer",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2855.7996,
+        "y": 5800.2869
+      }
+    },
+    {
+      "id": "game-c675a500668cbc07",
+      "type": "collectible_tourism",
+      "title": "Pet Parade",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3167.7088,
+        "y": 4704.5315
+      }
+    },
+    {
+      "id": "game-3f53eb11676b3dec",
+      "type": "collectible_tourism",
+      "title": "Take Out & Tunes",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3156.1478,
+        "y": 4782.0631
+      }
+    },
+    {
+      "id": "game-growler-17-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Beaver Marsh Rest Stop Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2734.28,
+        "y": 4104.68
+      }
+    },
+    {
+      "id": "game-growler-17-16",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Mt. Scott Ski Resort Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3015.79,
+        "y": 4100.45
+      }
+    },
+    {
+      "id": "game-growler-17-18",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Sagebrush Point Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3473.11,
+        "y": 4256.68
+      }
+    },
+    {
+      "id": "game-growler-18-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Solomon Hill Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2668.92,
+        "y": 4344.22
+      }
+    },
+    {
+      "id": "game-growler-19-16",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Cascade Lakes Rail Line Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2970.74,
+        "y": 4702.35
+      }
+    },
+    {
+      "id": "game-growler-20-17",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Chemult Station Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3205.69,
+        "y": 4829.96
+      }
+    },
+    {
+      "id": "game-growler-21-16",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Groose Gardens Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3081.9,
+        "y": 5196.98
+      }
+    },
+    {
+      "id": "game-growler-21-17",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Groose Gardens Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3184.05,
+        "y": 5059.41
+      }
+    },
+    {
+      "id": "game-growler-22-14",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Juniper Ridge Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2449.14,
+        "y": 5330.46
+      }
+    },
+    {
+      "id": "game-growler-22-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Friendship Ridge Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2718.85,
+        "y": 5486.76
+      }
+    },
+    {
+      "id": "game-growler-23-13",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Lobert Draw Ridge Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2233.33,
+        "y": 5712.05
+      }
+    },
+    {
+      "id": "game-growler-23-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Highway 97",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Friendship Ridge Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2746.84,
+        "y": 5636.82
+      }
     }
   ],
   "locations": [
@@ -10596,7 +11411,7 @@
       "id": "map-location-1788001664008",
       "title": "Marauders n Freaks",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 2648.8032511807364,
@@ -10608,7 +11423,7 @@
       "id": "map-location-1788079409951",
       "title": "Snare Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 3510.9771811758833,
@@ -10620,7 +11435,7 @@
       "id": "map-location-1788081103311",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Aspen Butte Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [
         "https://youtube.com/shorts/Id5ou1SyndQ"
       ],
@@ -10634,7 +11449,7 @@
       "id": "map-location-1788087568709",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Bare Bay Ambush Camp (10% chance after); after killing the Friendship Ridge Horde.\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2993.0589967388164,
@@ -10646,7 +11461,7 @@
       "id": "map-location-1788711223939",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 2841.203732447629,
@@ -10658,11 +11473,299 @@
       "id": "map-location-1790494953390",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2930.177104346594,
         "y": 4656.215779841142
+      },
+      "region": "Highway 97"
+    },
+    {
+      "id": "game-checkpoint-0805",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 0805 is here.",
+      "position": {
+        "x": 2907.7118,
+        "y": 5048.6682
+      },
+      "region": "Highway 97"
+    },
+    {
+      "id": "game-checkpoint-1685",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1685 is here.",
+      "position": {
+        "x": 2190.7411,
+        "y": 5624.8567
+      },
+      "region": "Highway 97"
+    },
+    {
+      "id": "game-horde-h012",
+      "title": "Mt. Scott Ski Resort Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"For an Outlaw Biker\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3010.32,
+        "y": 4115.46
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 3007.72,
+        "y": 4284.11
+      },
+      "water": {
+        "x": 3052.36,
+        "y": 4290.99
+      }
+    },
+    {
+      "id": "game-horde-h039",
+      "title": "Sagebrush Point Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"For an Outlaw Biker\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3406.43,
+        "y": 4239.16
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 3284.77,
+        "y": 4176.13
+      },
+      "water": {
+        "x": 3197.02,
+        "y": 4423.63
+      }
+    },
+    {
+      "id": "game-horde-h040",
+      "title": "Cascade Lakes Rail Line Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"Ascending From the Underworld\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3086.63,
+        "y": 4622.86
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2959.14,
+        "y": 4804.69
+      },
+      "water": {
+        "x": 3008.31,
+        "y": 4741.27
+      }
+    },
+    {
+      "id": "game-horde-h047",
+      "title": "Beasley Lake Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"Ascending From the Underworld\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3606.64,
+        "y": 4262.34
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 3490.02,
+        "y": 4440.9
+      },
+      "water": {
+        "x": 3535.92,
+        "y": 4298.79
+      }
+    },
+    {
+      "id": "game-horde-h086",
+      "title": "Chemult Station Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Highway 97 opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3221.17,
+        "y": 4857.43
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 3215.33,
+        "y": 4852.61
+      },
+      "water": {
+        "x": 3179.81,
+        "y": 4901.49
+      }
+    },
+    {
+      "id": "game-horde-h120",
+      "title": "Groose Gardens Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Highway 97 opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 3173.99,
+        "y": 5073.36
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 3087.46,
+        "y": 5205.79
+      },
+      "water": {
+        "x": 3121.81,
+        "y": 5344.83
+      }
+    },
+    {
+      "id": "game-horde-h180",
+      "title": "Chemult Community College Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Highway 97 opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding spot and here.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 2890.87,
+        "y": 5059.49
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2887,
+        "y": 5030.37
+      }
+    },
+    {
+      "id": "game-horde-h195",
+      "title": "Friendship Ridge Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"For an Outlaw Biker\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bare Bay Ambush Camp.",
+      "position": {
+        "x": 2748.6,
+        "y": 5636.54
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2834.55,
+        "y": 5611.83
+      },
+      "water": {
+        "x": 2975.37,
+        "y": 5527.38
+      }
+    },
+    {
+      "id": "game-horde-h204",
+      "title": "Lobert Draw Ridge Horde",
+      "type": "horde",
+      "note": "Size: 300 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Highway 97 opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bare Bay Ambush Camp.",
+      "position": {
+        "x": 2154.68,
+        "y": 5704.24
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2233.13,
+        "y": 5719.3
+      },
+      "water": {
+        "x": 2247.84,
+        "y": 5702.64
+      }
+    },
+    {
+      "id": "game-horde-h210",
+      "title": "Rum Rye Gulch Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"For an Outlaw Biker\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bare Bay Ambush Camp.",
+      "position": {
+        "x": 2611.02,
+        "y": 5346.83
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2743.46,
+        "y": 5399.71
+      },
+      "water": {
+        "x": 2823.58,
+        "y": 5366.55
+      }
+    },
+    {
+      "id": "game-horde-h224",
+      "title": "Juniper Ridge Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"Ascending From the Underworld\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bare Bay Ambush Camp.",
+      "position": {
+        "x": 2444.36,
+        "y": 5336.24
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2457.95,
+        "y": 5658.51
+      },
+      "water": {
+        "x": 2550.77,
+        "y": 5681.19
+      }
+    },
+    {
+      "id": "game-horde-h345",
+      "title": "Solomon Hill Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"For an Outlaw Biker\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 2673.35,
+        "y": 4335.78
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2965.62,
+        "y": 4432.66
+      },
+      "water": {
+        "x": 3097.65,
+        "y": 4352.42
+      }
+    },
+    {
+      "id": "game-horde-h352",
+      "title": "Beaver Marsh Rest Stop Horde",
+      "type": "horde",
+      "note": "Size: 125 Freakers.\nSpawn conditions: after the mission \"Ascending From the Underworld\" and the job \"Just Doing My Job\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Aspen Butte Ambush Camp.",
+      "position": {
+        "x": 2709.13,
+        "y": 4090.68
+      },
+      "region": "Highway 97",
+      "feeding": {
+        "x": 2718.44,
+        "y": 4069.91
+      },
+      "water": {
+        "x": 2824.18,
+        "y": 4081.51
+      }
+    },
+    {
+      "id": "game-horde-chemult-station-story",
+      "title": "Chemult Station Story Horde",
+      "type": "horde",
+      "note": "Size: up to 500 Freakers in the game files, about 300 in player guides.\nSpawn conditions: only exists during the mission \"You Alone I Have Seen\". A separate roaming horde lives at Chemult Station the rest of the time.",
+      "position": {
+        "x": 3228.8,
+        "y": 4770.8
+      },
+      "region": "Highway 97"
+    },
+    {
+      "id": "old-frog-map-12",
+      "title": "South Highway 97 (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 2498,
+        "y": 5603
       },
       "region": "Highway 97"
     }

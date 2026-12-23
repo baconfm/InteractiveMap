@@ -63,7 +63,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Stonecrop",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -79,7 +79,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Desert Hackberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -223,7 +223,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Stonecrop",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1627,7 +1627,7 @@
     {
       "id": "manual-loot-1786871833227",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Primary Suppressor",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
@@ -1827,7 +1827,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Arrowhead",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -2435,7 +2435,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -2483,7 +2483,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Crowberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3188,7 +3188,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3222,7 +3222,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1365.0267038010284,
         "y": 616.6327489103952
@@ -3399,7 +3399,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1399.3060279772615,
         "y": 569.7598979215884
@@ -3429,7 +3429,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3687,7 +3687,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 2184.478045314478,
         "y": 624.858966538377
@@ -4631,7 +4631,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1989.385634533815,
         "y": 722.5152535045524
@@ -4647,7 +4647,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1991.9787126775805,
         "y": 732.6620964915303
@@ -5127,7 +5127,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1939.586886414307,
         "y": 679.1726301217085
@@ -5543,7 +5543,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1872.991015146691,
         "y": 737.5161060044528
@@ -6773,13 +6773,14 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2036.1794735675685,
         "y": 1408.1904230900393
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787590705140",
@@ -6821,13 +6822,14 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2020.4658466807775,
         "y": 1411.5410373612729
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787590769442",
@@ -6854,13 +6856,14 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2001.640096965608,
         "y": 1414.7228509192155
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787590800510",
@@ -7329,7 +7332,7 @@
     {
       "id": "manual-loot-1787591276568",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Sidearm Suppressor",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
@@ -9155,7 +9158,7 @@
       "note": "Added manually",
       "quantity": 1,
       "inaccessible": false,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1939.2245510732612,
         "y": 1569.2578733384862
@@ -9178,6 +9181,866 @@
         "y": 765
       },
       "photos": []
+    },
+    {
+      "id": "game-378b1421e83f8bdb",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2249.1703,
+        "y": 343.1716
+      }
+    },
+    {
+      "id": "game-5f330e0a8f00a1fb",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1540.4812,
+        "y": 737.7765
+      }
+    },
+    {
+      "id": "game-dcc6a996d3f2e192",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 720.2157,
+        "y": 1076.8571
+      }
+    },
+    {
+      "id": "game-901266c160e209e5",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1726.6156,
+        "y": 1123.6331
+      }
+    },
+    {
+      "id": "game-03de801e18cd197c",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2017.3764,
+        "y": 1159.7672
+      }
+    },
+    {
+      "id": "game-fb5e10240ab909b1",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1001.6126,
+        "y": 1415.856
+      }
+    },
+    {
+      "id": "game-a9985ec2d522ed02",
+      "type": "collectible_character",
+      "title": "Alkai - \"A Portrait Of Salome\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1137.8795,
+        "y": 1254.6099
+      }
+    },
+    {
+      "id": "game-02ec1f89032d7320",
+      "type": "collectible_character",
+      "title": "Lisa - \"Have a Good Day\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1852.0119,
+        "y": 724.3087
+      }
+    },
+    {
+      "id": "game-45c5b4e5c67dd5c2",
+      "type": "collectible_character",
+      "title": "Tucker - \"I Can't Go On\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1865.1821,
+        "y": 762.9433
+      }
+    },
+    {
+      "id": "game-5301ca53d191e8f3",
+      "type": "collectible_character",
+      "title": "Tucker - \"Trust No One\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1161.677,
+        "y": 1240.354
+      }
+    },
+    {
+      "id": "game-444968bd4be22a94",
+      "type": "collectible_historical",
+      "title": "Belknap Caves - \"The Lava River Caves\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1999.3155,
+        "y": 1274.6177
+      }
+    },
+    {
+      "id": "game-34ede724e9f65f4b",
+      "type": "collectible_historical",
+      "title": "Belknap Crater - \"Belknap's Volcano\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2093.7454,
+        "y": 1082.3032
+      }
+    },
+    {
+      "id": "game-b0345b9f85b72e2a",
+      "type": "collectible_historical",
+      "title": "Captain Jack - \"The Modoc Warrior\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1898.1365,
+        "y": 1164.3974
+      }
+    },
+    {
+      "id": "game-20178a0ba83129e6",
+      "type": "collectible_historical",
+      "title": "Indigenous Petroglyphs - \"Stories in Stone\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2195.9426,
+        "y": 334.7898
+      }
+    },
+    {
+      "id": "game-089716461f8ef4c1",
+      "type": "collectible_historical",
+      "title": "McKenzie Pass - \"Robber's Pass\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1775.7394,
+        "y": 1650.5152
+      }
+    },
+    {
+      "id": "game-2ad6e9a90fc0b210",
+      "type": "collectible_historical",
+      "title": "Memorial of the Unknown Mailman - \"Pioneer Mailman\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 930.4474,
+        "y": 1445.4957
+      }
+    },
+    {
+      "id": "game-3ade2d37e0323b8a",
+      "type": "collectible_historical",
+      "title": "Outlaw Memorial - \"The Oregon Legend\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1940.5354,
+        "y": 662.7973
+      }
+    },
+    {
+      "id": "game-84094bd05009b7d9",
+      "type": "collectible_historical",
+      "title": "Salome Hot Springs - \"The Salt Springs\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1065.3601,
+        "y": 1136.8417
+      }
+    },
+    {
+      "id": "game-cea424025ff6e7aa",
+      "type": "collectible_historical",
+      "title": "The Lava Arch - \"Lava River Cave\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1744.7385,
+        "y": 1140.0999
+      }
+    },
+    {
+      "id": "game-2079bb0fa0314865",
+      "type": "collectible_historical",
+      "title": "Three Fingered Jack Viewpoint - \"Old Hot Fingers\"",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1479.3039,
+        "y": 875.7412
+      }
+    },
+    {
+      "id": "game-51857a7e035f4b69",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2329.3409,
+        "y": 775.2209
+      }
+    },
+    {
+      "id": "game-3d9592435d134d9b",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 727.0025,
+        "y": 1110.8952
+      }
+    },
+    {
+      "id": "game-9708e17e2f7c8cd7",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 1363.981,
+        "y": 1726.1111
+      }
+    },
+    {
+      "id": "game-a3a757c7a583ce84",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2321.145,
+        "y": 803.7155
+      }
+    },
+    {
+      "id": "game-c830258c95f86bd2",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 829.4146,
+        "y": 933.473
+      }
+    },
+    {
+      "id": "game-c17c0f3eb020b61e",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 735.8629,
+        "y": 1116.7093
+      }
+    },
+    {
+      "id": "game-23eb4c5107f5455a",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 1378.6518,
+        "y": 1688.1426
+      }
+    },
+    {
+      "id": "game-ec4f3ec483d3c6f0",
+      "type": "collectible_nero_intel",
+      "title": "Field Recording - 1577",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 829.2592,
+        "y": 930.3649
+      }
+    },
+    {
+      "id": "game-bc758f8ad9bcf306",
+      "type": "collectible_nero_intel",
+      "title": "Flight Data Recording - 2041",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 731.3144,
+        "y": 1121.6591
+      }
+    },
+    {
+      "id": "game-d489e957cd73a5e7",
+      "type": "collectible_nero_intel",
+      "title": "Inspector Field Note - 1375",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1846.7839,
+        "y": 524.5624
+      }
+    },
+    {
+      "id": "game-89fbfb6bd8a883e9",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 0817",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 927.0631,
+        "y": 570.7905
+      }
+    },
+    {
+      "id": "game-ceb993e741e2c05c",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 0980",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2317.0478,
+        "y": 804.6727
+      }
+    },
+    {
+      "id": "game-cb4214bb4d8e053d",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1788",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1377.1471,
+        "y": 1696.3179
+      }
+    },
+    {
+      "id": "game-b47adcb2954a737d",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1735",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1996.8085,
+        "y": 1681.5685
+      }
+    },
+    {
+      "id": "game-9113b33297b384a1",
+      "type": "collectible_sermon",
+      "title": "Don't Run",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2184.6,
+        "y": 1649.7
+      }
+    },
+    {
+      "id": "game-962f3884fec5ef8f",
+      "type": "collectible_tourism",
+      "title": "Bears? Where?! Black Bear Awareness Poster",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1205.0915,
+        "y": 781.8522
+      }
+    },
+    {
+      "id": "game-e623de0d5b95f011",
+      "type": "collectible_tourism",
+      "title": "Belknap Fire Season Warning Sign",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1572.6356,
+        "y": 784.292
+      }
+    },
+    {
+      "id": "game-c7d54b3d890a953b",
+      "type": "collectible_tourism",
+      "title": "Frontier Motel Brochures",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1989.6404,
+        "y": 1578.7245
+      }
+    },
+    {
+      "id": "game-6fd30bb7c0bcecbb",
+      "type": "collectible_tourism",
+      "title": "Hungry Jim's Menu",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2019.4822,
+        "y": 733.5616
+      }
+    },
+    {
+      "id": "game-eb50962749f8c9e4",
+      "type": "collectible_tourism",
+      "title": "Marion Forks Bumper Stickers",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1911.6913,
+        "y": 727.4336
+      }
+    },
+    {
+      "id": "game-b207513aad628458",
+      "type": "collectible_tourism",
+      "title": "Marion Forks Postcards",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1916.5668,
+        "y": 721.7564
+      }
+    },
+    {
+      "id": "game-d0e7dc00e59768bc",
+      "type": "collectible_tourism",
+      "title": "Salome Hot Springs Guestbook",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1061.6089,
+        "y": 1096.527
+      }
+    },
+    {
+      "id": "game-eaac84c11d20dcd3",
+      "type": "collectible_tourism",
+      "title": "Seeking Gorgeous Man",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1923.3761,
+        "y": 1591.9357
+      }
+    },
+    {
+      "id": "game-dc31586cbfb87f5a",
+      "type": "collectible_tourism",
+      "title": "The Benefits Of Bear Creek Hot Springs",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1400.7705,
+        "y": 572.1484
+      }
+    },
+    {
+      "id": "game-growler-02-13",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Shadow Lake Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2182.93,
+        "y": 303.99
+      }
+    },
+    {
+      "id": "game-growler-03-09",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Bear Creek Hot Springs Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 1126.56,
+        "y": 583.65
+      }
+    },
+    {
+      "id": "game-growler-04-08",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Patjens Lakes Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 954.22,
+        "y": 921.47
+      }
+    },
+    {
+      "id": "game-growler-04-12",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Marion Forks Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2033.39,
+        "y": 734.35
+      }
+    },
+    {
+      "id": "game-growler-05-11",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Lava Arch Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 1798.04,
+        "y": 1116.03
+      }
+    },
+    {
+      "id": "game-growler-05-13",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Belknap Crater Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2128.21,
+        "y": 1150.21
+      }
+    },
+    {
+      "id": "game-growler-08-13",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Belknap",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Twin Craters Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2197.85,
+        "y": 1926.73
+      }
     }
   ],
   "locations": [
@@ -9185,7 +10048,7 @@
       "id": "map-location-1786994077344",
       "title": "Survivor(s)",
       "type": "random_encounter",
-      "note": "Generally dead",
+      "note": "Generally dead\nSpawn conditions: unknown.",
       "position": {
         "x": 2224.932594468124,
         "y": 632.2074493061178
@@ -9196,7 +10059,7 @@
       "id": "map-location-1786997004540",
       "title": "2 Survivors",
       "type": "random_encounter",
-      "note": "4 Marauders on Bike\nSpotted during night",
+      "note": "4 Marauders on Bike\nSpotted during night\nSpawn conditions: unknown.",
       "position": {
         "x": 1943.8711037943362,
         "y": 663.2759076759174
@@ -9208,7 +10071,7 @@
       "id": "map-location-1787586149247",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "position": {
         "x": 1945.1695149665927,
         "y": 677.0946696906034
@@ -9219,7 +10082,7 @@
       "id": "map-location-1787586185872",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 2012.2461683578356,
         "y": 709.4221468447721
@@ -9230,7 +10093,7 @@
       "id": "map-location-1787589848467",
       "title": "Bike Crash",
       "type": "random_encounter",
-      "note": "Driving optional, Gas Canister, Bandage and a Body",
+      "note": "Driving optional, Gas Canister, Bandage and a Body\nSpawn conditions: unknown.",
       "position": {
         "x": 2189.372366201122,
         "y": 1145.9773210206574
@@ -9241,7 +10104,7 @@
       "id": "map-location-1787594034610",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "In a car",
+      "note": "In a car\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1664.7314061241052,
         "y": 1022.5379180888433
@@ -9255,7 +10118,7 @@
       "id": "map-location-1787596326293",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.",
+      "note": "1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1486.942500468484,
@@ -9267,7 +10130,7 @@
       "id": "map-location-1787598839045",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "1 during night time, up to two during day time.",
+      "note": "1 during night time, up to two during day time.\nSpawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 1411.226339259761,
@@ -9279,7 +10142,7 @@
       "id": "map-location-1788088548472",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Black Crater Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1290.6653056727716,
@@ -9291,7 +10154,7 @@
       "id": "map-location-1788088555134",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1247.0819723394384,
@@ -9303,7 +10166,7 @@
       "id": "map-location-1789208594059",
       "title": "Marauders and Freaks",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1656.3620888276475,
@@ -9315,7 +10178,7 @@
       "id": "map-location-1790360426875",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Belknap Caves Ambush Camp (10% chance after); after clearing the Crazy Willie's Infestation.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1945.3544785485904,
@@ -9327,11 +10190,237 @@
       "id": "map-location-1790360498896",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 1459.403389545264,
         "y": 1600.1122649466333
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "game-checkpoint-0817",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 0817 is here.",
+      "position": {
+        "x": 927.0631,
+        "y": 570.7905
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "game-checkpoint-0980",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 0980 is here.",
+      "position": {
+        "x": 2317.0478,
+        "y": 804.6727
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "game-checkpoint-1788",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1788 is here.",
+      "position": {
+        "x": 1377.1471,
+        "y": 1696.3179
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "game-horde-b045",
+      "title": "Shadow Lake Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "position": {
+        "x": 2181.73,
+        "y": 304.92
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 1879.4,
+        "y": 544.56
+      },
+      "water": {
+        "x": 2170.01,
+        "y": 464.82
+      }
+    },
+    {
+      "id": "game-horde-b072",
+      "title": "Marion Forks Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "position": {
+        "x": 2024.5,
+        "y": 902.23
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 1905.82,
+        "y": 900.99
+      },
+      "water": {
+        "x": 1998.52,
+        "y": 813.7
+      }
+    },
+    {
+      "id": "game-horde-b090",
+      "title": "Lava Arch Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "position": {
+        "x": 1690.4,
+        "y": 1132.54
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 1915.25,
+        "y": 1432.42
+      },
+      "water": {
+        "x": 1899.5,
+        "y": 1374.88
+      }
+    },
+    {
+      "id": "game-horde-b098",
+      "title": "Belknap Crater Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "position": {
+        "x": 2125.24,
+        "y": 1150.22
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 2192.5,
+        "y": 1074.11
+      },
+      "water": {
+        "x": 2010.52,
+        "y": 1063.01
+      }
+    },
+    {
+      "id": "game-horde-b138",
+      "title": "Twin Craters Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "position": {
+        "x": 2196.63,
+        "y": 1922.07
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 2155.92,
+        "y": 1694.81
+      },
+      "water": {
+        "x": 2031.66,
+        "y": 1802.77
+      }
+    },
+    {
+      "id": "game-horde-b290",
+      "title": "Patjens Lakes Horde",
+      "type": "horde",
+      "note": "Size: 100 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "position": {
+        "x": 842.8,
+        "y": 926.66
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 908.78,
+        "y": 623.02
+      },
+      "water": {
+        "x": 967.71,
+        "y": 805.84
+      }
+    },
+    {
+      "id": "game-horde-b328",
+      "title": "Bear Creek Hot Springs Horde",
+      "type": "horde",
+      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "position": {
+        "x": 1204.57,
+        "y": 576.64
+      },
+      "region": "Belknap",
+      "feeding": {
+        "x": 1285.06,
+        "y": 685.68
+      },
+      "water": {
+        "x": 1125.49,
+        "y": 656.62
+      }
+    },
+    {
+      "id": "old-frog-map-01",
+      "title": "Northwest Belknap (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 1010,
+        "y": 525
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "old-frog-map-02",
+      "title": "Northeast Belknap (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 2195,
+        "y": 630
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "old-frog-map-05",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 2041,
+        "y": 1348
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "old-frog-map-06",
+      "title": "Southwest Belknap (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 1095,
+        "y": 1502
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "old-frog-map-08",
+      "title": "South Belknap ×2 (approximate)",
+      "type": "frog_jump",
+      "note": "2 jumps around here. Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 1917,
+        "y": 1595
       },
       "region": "Belknap"
     }

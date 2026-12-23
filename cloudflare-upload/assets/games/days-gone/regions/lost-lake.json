@@ -668,7 +668,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -748,7 +748,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -828,7 +828,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1821,7 +1821,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1917,7 +1917,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -2504,7 +2504,7 @@
     {
       "id": "manual-loot-1787932378491",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Lost Lake",
       "grid": "Manual",
@@ -2525,13 +2525,14 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2087.793640241183,
         "y": 2996.3961233972254
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787932416447",
@@ -2927,14 +2928,15 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2706,
         "y": 3201
       },
-      "photos": []
+      "photos": [],
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787933733893",
@@ -2944,13 +2946,14 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 3052.6589888328494,
         "y": 3352.336837371739
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787933746381",
@@ -3033,22 +3036,6 @@
       }
     },
     {
-      "id": "manual-loot-1787933819141",
-      "type": "loot_item",
-      "title": "Polystyrene",
-      "location": "Manual placement",
-      "region": "Lost Lake",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 3098.71958657048,
-        "y": 3308.397442738764
-      }
-    },
-    {
       "id": "manual-loot-1787933821704",
       "type": "loot_item",
       "title": "Polystyrene",
@@ -3057,11 +3044,11 @@
       "grid": "Manual",
       "category": "Manual placement",
       "note": "Added manually",
-      "quantity": 1,
+      "quantity": 2,
       "oneTimeSpawn": false,
       "position": {
-        "x": 3099.022626121261,
-        "y": 3308.1701707050725
+        "x": 3098.7527,
+        "y": 3306.5688
       }
     },
     {
@@ -3707,7 +3694,7 @@
     {
       "id": "manual-loot-1787934395194",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Lost Lake",
       "grid": "Manual",
@@ -4576,7 +4563,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4705,7 +4692,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bearberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -5476,7 +5463,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Cave",
+      "note": "Cave\nSpecies: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -5540,13 +5527,14 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 3564.8144518886506,
         "y": 2870.4587669934895
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787936978871",
@@ -6680,7 +6668,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3406.488753267192,
         "y": 2521.2584076954636
@@ -6792,7 +6780,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 3471.83176546237,
         "y": 2475.0960878535757
@@ -7800,7 +7788,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7983,7 +7971,8 @@
         "x": 3441,
         "y": 2579
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1788597807709",
@@ -8000,7 +7989,8 @@
         "x": 3444,
         "y": 2578
       },
-      "photos": []
+      "photos": [],
+      "inaccessible": true
     },
     {
       "id": "manual-loot-1789207945764",
@@ -8164,7 +8154,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mica Cap",
       "quantity": 1,
       "inaccessible": false,
       "oneTimeSpawn": false,
@@ -8309,6 +8299,815 @@
         "y": 2365
       },
       "photos": []
+    },
+    {
+      "id": "game-0419aa72ea6ddbd0",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3176.1037,
+        "y": 2489.2823
+      }
+    },
+    {
+      "id": "game-7679e474a3192598",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1870.0519,
+        "y": 2648.6522
+      }
+    },
+    {
+      "id": "game-598a1a297c5bd97f",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3747.6818,
+        "y": 2724.9153
+      }
+    },
+    {
+      "id": "game-a572c0d546cf0268",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 3260.9609,
+        "y": 2891.9338
+      }
+    },
+    {
+      "id": "game-3c048e0dd30d93ef",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2475.49,
+        "y": 3045.4074
+      }
+    },
+    {
+      "id": "game-31c574623521a7b3",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2428.7035,
+        "y": 3239.9812
+      }
+    },
+    {
+      "id": "game-e606df20570eeeac",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 2904.2144,
+        "y": 3509.6556
+      }
+    },
+    {
+      "id": "game-62affd3720041cde",
+      "type": "collectible_character",
+      "title": "Addy - \"Straying from the Path of God\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2877.092,
+        "y": 2898.3439
+      }
+    },
+    {
+      "id": "game-3c49656a3ebe9818",
+      "type": "collectible_character",
+      "title": "Addy - \"The Old Generator\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2888.0459,
+        "y": 2898.7842
+      }
+    },
+    {
+      "id": "game-9b455408734cf796",
+      "type": "collectible_character",
+      "title": "Boozer - \"My Beautiful Wife\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2904.7671,
+        "y": 2823.9755
+      }
+    },
+    {
+      "id": "game-0c0bfa5cf324a5be",
+      "type": "collectible_character",
+      "title": "Boozer - \"Our Only Guest\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2910.0056,
+        "y": 2821.7249
+      }
+    },
+    {
+      "id": "game-29e79bbe3eac866a",
+      "type": "collectible_character",
+      "title": "Iron Mike - \"I'll Always Be With You\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2832.5154,
+        "y": 2827.6854
+      }
+    },
+    {
+      "id": "game-ea8a3fd564617b45",
+      "type": "collectible_character",
+      "title": "Iron Mike - \"Let There Be Peace\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2840.5552,
+        "y": 2815.1081
+      }
+    },
+    {
+      "id": "game-fcc94671c8bda086",
+      "type": "collectible_character",
+      "title": "Rikki - \"Wrench In Hand\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2844.2099,
+        "y": 2929.2433
+      }
+    },
+    {
+      "id": "game-888b05803fef6245",
+      "type": "collectible_character",
+      "title": "Rikki - \"Your Lamp In the Sky\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2840.7282,
+        "y": 2926.0988
+      }
+    },
+    {
+      "id": "game-96f73cc3002750c4",
+      "type": "collectible_character",
+      "title": "Skizzo - \"The Shit List\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2761.0164,
+        "y": 2848.0132
+      }
+    },
+    {
+      "id": "game-5191dfc0a0ff5789",
+      "type": "collectible_character",
+      "title": "Skizzo - \"With Honors\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2760.7064,
+        "y": 2842.6373
+      }
+    },
+    {
+      "id": "game-7754f03454b6fd27",
+      "type": "collectible_historical",
+      "title": "Architectural Memorial - \"The Community Builder\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3433.2033,
+        "y": 2563.0762
+      }
+    },
+    {
+      "id": "game-cc646c060f0d4fca",
+      "type": "collectible_historical",
+      "title": "Berley Lake - \"The Moon Country\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2582.7484,
+        "y": 3559.5319
+      }
+    },
+    {
+      "id": "game-118efc20c9feecc7",
+      "type": "collectible_historical",
+      "title": "Camp Pioneer - \"The Grand Campsite\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2066.5449,
+        "y": 2599.2244
+      }
+    },
+    {
+      "id": "game-2eebe965e5c6260d",
+      "type": "collectible_historical",
+      "title": "Lucky Lad Mine - \"The Gold Rush Mine\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3599.6327,
+        "y": 2867.1242
+      }
+    },
+    {
+      "id": "game-4c1dee84c79dea93",
+      "type": "collectible_historical",
+      "title": "Metolius Lava Cave - \"Distillery Cave\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2788.8761,
+        "y": 2458.7811
+      }
+    },
+    {
+      "id": "game-9af86f9f107d38fa",
+      "type": "collectible_historical",
+      "title": "Moon Trees - \"Grown from Outer Space\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2844.7796,
+        "y": 2874.6275
+      }
+    },
+    {
+      "id": "game-12b485dcc0802c98",
+      "type": "collectible_historical",
+      "title": "The 45th Parallel - \"The Halfway Point\"",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3192.9908,
+        "y": 2619.6364
+      }
+    },
+    {
+      "id": "game-d7f763f685d90f50",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 3512.4189,
+        "y": 3291.792
+      }
+    },
+    {
+      "id": "game-a63f21096aa0b8fa",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 3095.7223,
+        "y": 3336.5524
+      }
+    },
+    {
+      "id": "game-cbd5bb47da8a4f5b",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 2755.6243,
+        "y": 3654.6449
+      }
+    },
+    {
+      "id": "game-348347db02170ad1",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3826.9055,
+        "y": 2130.6683
+      }
+    },
+    {
+      "id": "game-21b0de947ed3ae41",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3513.1466,
+        "y": 3277.8445
+      }
+    },
+    {
+      "id": "game-bcf9705cd3f827b1",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 3144.3513,
+        "y": 3326.8411
+      }
+    },
+    {
+      "id": "game-4cfb4b15a450c0c5",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 2725.3444,
+        "y": 3641.1824
+      }
+    },
+    {
+      "id": "game-c0b22c6b0881f0f7",
+      "type": "collectible_nero_intel",
+      "title": "Flight Data Recording - 2044",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3515.8371,
+        "y": 3294.9829
+      }
+    },
+    {
+      "id": "game-4bed6919202dc295",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1231",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2727.5484,
+        "y": 3636.8539
+      }
+    },
+    {
+      "id": "game-39d6199f5de031de",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Unit Recording - 1301",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3134.7149,
+        "y": 3303.9434
+      }
+    },
+    {
+      "id": "game-6d024d683a88f314",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 0988",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2836.7786,
+        "y": 2428.603
+      }
+    },
+    {
+      "id": "game-e2264ed571560384",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 1960",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3824.4446,
+        "y": 2129.4339
+      }
+    },
+    {
+      "id": "game-cff0a5334de6bb8e",
+      "type": "collectible_nero_intel",
+      "title": "Researcher Field Note - 2073",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3694.7911,
+        "y": 2850.0891
+      }
+    },
+    {
+      "id": "game-8dc5ea271f724be7",
+      "type": "collectible_tourism",
+      "title": "Adam Finch Stout Label",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2662.0145,
+        "y": 3370.0706
+      }
+    },
+    {
+      "id": "game-058fe227dc41e987",
+      "type": "collectible_tourism",
+      "title": "Meet the Campfire Cadets",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2053.656,
+        "y": 2620.9287
+      }
+    },
+    {
+      "id": "game-9ae394a9bb39dd9d",
+      "type": "collectible_tourism",
+      "title": "Rogue Camp Whiskey Menu",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 2030.5425,
+        "y": 2984.3445
+      }
+    },
+    {
+      "id": "game-821e4348de5b786d",
+      "type": "collectible_tourism",
+      "title": "Sherman's Camp Farmer's Market Poster",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 3519.7761,
+        "y": 2086.3247
+      }
+    },
+    {
+      "id": "game-growler-09-19",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: River Flow Farms Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3823.55,
+        "y": 2129.22
+      }
+    },
+    {
+      "id": "game-growler-10-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Metolius Lava Cave Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2808.93,
+        "y": 2457.7
+      }
+    },
+    {
+      "id": "game-growler-10-18",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Sherman's Camp Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3536.46,
+        "y": 2425.63
+      }
+    },
+    {
+      "id": "game-growler-11-13",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Westfir Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2267.9,
+        "y": 2667.5
+      }
+    },
+    {
+      "id": "game-growler-13-14",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Wapinitia Road Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2437.19,
+        "y": 3124.71
+      }
+    },
+    {
+      "id": "game-growler-13-17",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Old Sawmill Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 3170.5,
+        "y": 3219.63
+      }
+    },
+    {
+      "id": "game-growler-15-15",
+      "type": "loot_item",
+      "title": "Growler Minigun",
+      "location": "Game data",
+      "region": "Lost Lake",
+      "grid": "Game data",
+      "category": "Game data",
+      "note": "Spawn conditions: New Game Plus only. In a normal playthrough it can't be picked up. Only in the newest release of the game, not in 1.07.\nAmmo: 989 rounds.\nNearest horde: Berley Lake Horde.",
+      "quantity": 1,
+      "newGamePlusOnly": true,
+      "position": {
+        "x": 2717.75,
+        "y": 3630.66
+      }
     }
   ],
   "locations": [
@@ -8316,7 +9115,7 @@
       "id": "map-location-1787222239602",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "Generally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.",
+      "note": "Generally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3180.9533162011635,
         "y": 2588.098232102413
@@ -8327,7 +9126,7 @@
       "id": "map-location-1787843560576",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "Guarded by - 3 Rippers\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.",
+      "note": "Guarded by - 3 Rippers\nConfirmed spotted during night(by Bacon FM), but can also spawn during day time.\nSpawn conditions: none confirmed for this spot.",
       "photos": [],
       "position": {
         "x": 1798.7163539911537,
@@ -8339,7 +9138,7 @@
       "id": "map-location-1787931291432",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "2x Marauder",
+      "note": "2x Marauder\nSpawn conditions: before clearing the Berley Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2042.3213315037403,
@@ -8351,7 +9150,7 @@
       "id": "map-location-1787937391239",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: before clearing the Deerborn Ambush Camp (10% chance after); after clearing the Sherman's Camp Infestation; after killing the Sherman's Camp Horde.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike; after clearing the Freaker nests in this area.",
       "photos": [],
       "position": {
         "x": 3448.7256711020186,
@@ -8363,7 +9162,7 @@
       "id": "map-location-1788597345358",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3214.4371936018224,
@@ -8375,7 +9174,7 @@
       "id": "map-location-1788597361859",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 3212.8686598258305,
@@ -8442,6 +9241,157 @@
         "y": 3334.640675923656
       },
       "region": "Lost Lake"
+    },
+    {
+      "id": "game-checkpoint-1231",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1231 is here.",
+      "position": {
+        "x": 2727.5484,
+        "y": 3636.8539
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "game-checkpoint-1301",
+      "title": "NERO Checkpoint",
+      "type": "nero_checkpoint",
+      "note": "Mobile Medical Unit Recording - 1301 is here.",
+      "position": {
+        "x": 3134.7149,
+        "y": 3303.9434
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "game-horde-ll054",
+      "title": "River Flow Farms Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"You Could Have Done More\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
+      "position": {
+        "x": 3861.86,
+        "y": 2142.26
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 3828.84,
+        "y": 2341.16
+      },
+      "water": {
+        "x": 3760.88,
+        "y": 2242.29
+      }
+    },
+    {
+      "id": "game-horde-ll058",
+      "title": "Sherman's Camp Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"You Could Have Done More\"; not during the job \"On Tonight's Menu\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
+      "position": {
+        "x": 3492.66,
+        "y": 2473.3
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 3476.81,
+        "y": 2517.59
+      },
+      "water": {
+        "x": 3475.07,
+        "y": 2434.04
+      }
+    },
+    {
+      "id": "game-horde-ll180",
+      "title": "Berley Lake Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "position": {
+        "x": 2929.53,
+        "y": 3557.24
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 2684.8,
+        "y": 3615.87
+      },
+      "water": {
+        "x": 2662.91,
+        "y": 3511.16
+      }
+    },
+    {
+      "id": "game-horde-ll232",
+      "title": "Wapinitia Road Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "position": {
+        "x": 2433.31,
+        "y": 3261.91
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 2129.38,
+        "y": 3051.5
+      },
+      "water": {
+        "x": 2277.38,
+        "y": 2850.74
+      }
+    },
+    {
+      "id": "game-horde-ll296",
+      "title": "Westfir Horde",
+      "type": "horde",
+      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game; not while the mission \"Don't Get Caught\" is waiting to be started. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "position": {
+        "x": 2295.66,
+        "y": 2651.15
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 1917.4,
+        "y": 2883.4
+      },
+      "water": {
+        "x": 1968.96,
+        "y": 2704
+      }
+    },
+    {
+      "id": "game-horde-ll350",
+      "title": "Metolius Lava Cave Horde",
+      "type": "horde",
+      "note": "Size: 150 Freakers.\nSpawn conditions: after the mission \"Flow Like Buried Rivers\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "position": {
+        "x": 2836.04,
+        "y": 2454.72
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 2546.32,
+        "y": 2660.81
+      },
+      "water": {
+        "x": 2612.91,
+        "y": 2665.13
+      }
+    },
+    {
+      "id": "game-horde-sawmill",
+      "title": "Old Sawmill Horde",
+      "type": "horde",
+      "note": "Size: 500 Freakers.\nSpawn conditions: none, it is there from the start of the game.\nAccess: the story keeps the area closed off until Lost Lake opens.\nAny you kill early count toward the job \"I'll Save Some for You\", where you wipe it out.\nThat job opens after the jobs \"Another Militia Attack\", \"Kill Every One of the Bastards\", \"The Last of 'Em\" and \"Nose Down, They Feed Ya\".\nAbout 300 are out at once, and the rest come in as you kill them.",
+      "position": {
+        "x": 3100.9,
+        "y": 3211.4
+      },
+      "region": "Lost Lake",
+      "feeding": {
+        "x": 3136.1,
+        "y": 3222
+      }
     }
   ]
 }

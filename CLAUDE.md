@@ -25,7 +25,7 @@ node scripts/local-map-server.mjs
 | Resource planner | [Planner](http://localhost:8173/WIP/interactivewip.html) | [src/wip-map.js](src/wip-map.js) |
 | Speedrun Mode | [Mission editor](http://localhost:8173/WIP/speedrun.html) | [src/speedrun-mode.js](src/speedrun-mode.js) |
 
-The Node server binds to `127.0.0.1` on port 8173 unless `PORT` overrides it. On this server `/` opens the editor and `/readonly/` returns 404. Use explicit filenames. The public site's [index.html](index.html) redirects to `readonly/`. The optional `start-local-map-editor.bat` starts Node and opens the editor. `start-local-map.bat` uses Python on port 8000 and only serves static files. Uploads and Speedrun Mode require Node.
+The Node server binds to `127.0.0.1` on port 8173 unless `PORT` overrides it. On this server `/` opens the editor and `/readonly/` returns 404. Use explicit filenames. The public site's [index.html](index.html) is the start page with one card per map. The Node server serves `index.html` for a path that ends in `/`, except `/` itself. The optional `start-local-map-editor.bat` starts Node and opens the editor. `start-local-map.bat` opens the start page. It runs [serve-local-map.py](scripts/serve-local-map.py) on `localhost:8000`, which only serves static files and stops browsers from saving them. Do not use a plain `python -m http.server`: browsers then mix saved scripts from an older version with the new ones, and the map stays on "Loading published map". Uploads and Speedrun Mode require Node.
 
 For a 403, check that the Host is `localhost:<port>` or `127.0.0.1:<port>`. If the browser sends an Origin, it must match the HTTP hostname and port exactly. Do not mix the two addresses. Malformed percent escapes in static paths return 400.
 
@@ -60,9 +60,31 @@ git check-ignore -v editor-local.html src/main.js start-local-map-editor.bat pub
 1. [published-markers.js](src/public/published-markers.js) reads [published-map-source.js](src/data/games/days-gone/published-map-source.js). A configured `PUBLISHED_MAP_DATA_URL` supplies a single snapshot. With the current empty setting, the loader requests [regions/manifest.json](assets/games/days-gone/regions/manifest.json) and fetches the listed regions in parallel. Each supplies `markers` and `locations`.
 2. A non-OK manifest response selects the fallback `assets/games/days-gone/published-map.json` using `publishedLootMarkers` and `mapLocations`. A failed region request after a valid manifest fails the load. If “Loading the map…” becomes “Map data couldn't load”, inspect the console, manifest and individual region requests. A late background image must leave the error visible.
 3. The loader normalizes loot names and keeps the first record with each valid ID separately for loot and locations. [LootLegend.js](src/public/LootLegend.js) groups loot and sends the selected records to `MapApplication.js`. The public entry enables random encounters, camps, ambush camps, NERO checkpoints and frog jumps, each with a filter. Fast-travel arrivals, route markers and drawn lines do not appear on the public page.
-4. [MapMarkerLayer.js](src/map/MapMarkerLayer.js) builds the display markers. At overview zoom it groups by a fixed 740-unit grid and ignores saved regions. Closer in, nearby pickups form area clusters. Above the split threshold, nearby `loot_item` records with matching titles can still stack until maximum zoom. [MarkerDetails.js](src/public/MarkerDetails.js) renders the selected pin or area summary.
+4. [MapMarkerLayer.js](src/map/MapMarkerLayer.js) builds the display markers. Below the split threshold every pin is drawn alone or counted in exactly one group. Groups start from a screen-sized grid that tightens while zooming in, join until none overlap, and sit at the middle of their pins. Camps, hordes and other places keep their own pin unless they would cover a group. Above the split threshold, nearby `loot_item` records with matching titles can still stack until maximum zoom. [MarkerDetails.js](src/public/MarkerDetails.js) renders the selected pin or area summary.
 
 The browser fetches the manifest with `cache: "no-store"`. A changed version adds `?v=` to region requests. [safe-storage.js](src/public/safe-storage.js) wraps `days-gone-map-data-version` and the three preferences below. With site storage blocked, reads return `null` and writes are skipped. The viewer should remain usable. Editor autosave contains user work and needs separate handling.
+
+### Start page and focused maps
+
+- [focused-maps.js](src/data/games/days-gone/focused-maps.js) defines every focused map: Collectibles, Hordes, Survivors, Frog jumps, Crafting, Herbs, Growler miniguns and Animals. Each is a filtered view of the same pins at `maps/<id>/`. `matches` decides which pins belong. A pin is edited once, in the editor, and changes on every map after a publish.
+- [build-focused-maps.mjs](scripts/build-focused-maps.mjs) writes `maps/<id>/index.html` from `readonly/index.html`, the cards in `index.html`, and `assets/games/days-gone/regions/maps/<id>.json`. **Never edit the pages under `maps/` by hand.** Run the script after changing `focused-maps.js` or `readonly/index.html`. The regional build also writes the data files, and full sync runs both parts. The data sits under `regions/` because **Publish to GitHub** stages that folder.
+- A focused page loads only its own data file. If the manifest has no `maps` entry for it, the loader picks its pins from the region files.
+- [FocusedTools.js](src/public/FocusedTools.js) draws the pin list, recipe picker and found counter. [recipe-spots.js](src/public/recipe-spots.js) finds the best gathering spots within 130 map units and skips one-time and inaccessible loot.
+- **Mark as found** exists only for pins of a map with `trackFound`, for things that never respawn. The full map shows the same ticks and button for those pins. `foundWord` changes the word, so the Hordes map says **Mark as killed**. The IDs are kept in this browser under `days-gone-found-pins-v1`. Keep pin IDs stable or people lose their ticks. Do not add it to loot.
+- The Animals map shows the optional `animals` layer file, set by `layer` in `focused-maps.js`. Those pins are not in the snapshot or the editor. Its `areas` file holds a likelihood grid per animal, which [area-layer.js](src/public/area-layer.js) shades under the pins. The levels compare places for one animal, not animals with each other. `?area=Wolf` opens one of them.
+- [loading-note.js](src/public/loading-note.js) shows "Loading pins…" over the map on phones only. A failed or very slow download shows a message with **Try again** on every screen size. A small script in `readonly/index.html` does the same when the scripts themselves can't start.
+- `?pin=<id>` opens one pin and `?recipe=<id>` opens a recipe. Focused maps with a `splitZoom` ignore **Split item pins at**.
+- To add a map, add an entry to `FOCUSED_MAPS`, run the script and add its address to `sitemap.xml`.
+
+### Collectibles and extra pins
+
+- Named collectibles are loot records with a `collectible_*` type. `legendNameFor()` in [loot-legend.js](src/data/games/days-gone/loot-legend.js) gives each kind one legend row and one cluster chip. Shared links use that row name.
+- `LOOT_LEGEND_GROUPS` in [loot-legend.js](src/data/games/days-gone/loot-legend.js) defines the filter sections and their drop-downs. Each item name belongs to one group. An unlisted name shows under **Miscellaneous**. The first item supplies the group icon. A group with a single item is a plain row.
+- [LootLegend.js](src/public/LootLegend.js) keeps the selection as "everything except these names" or "only these names". Shared links use the shorter form: `selection=except&item=...` or `selection=custom&item=...`. **Hide all** and **Show all** also cover the Map locations rows.
+- Herbs are grouped as plants, mushrooms and berries by `HERB_KINDS` in [loot-legend.js](src/data/games/days-gone/loot-legend.js), following the game's Herbology text. `herbFor()` reads the species from a `Species: ...` note line, or from the title in the optional layer; anything else becomes "Unknown plant" or "Unknown mushroom". The species name is the legend row, cluster chip and shared-link name. Older links with `Collectible Plant` or `Mushroom` still work. Species badges are drawn in [herb-icons.js](src/data/games/days-gone/herb-icons.js). A species without a drawing falls back to the plant, mushroom or berry badge.
+- **Extra pins** come from the game files and are listed in [optional-layers.js](src/data/games/days-gone/optional-layers.js). Files with `merged: true` load after the published map and join the filter rows, counts and clusters without any label, because Olev does not want visitors to see which pins are unconfirmed. In code they carry `optional: true`. A focused map lists the files it uses in `extraLayers`. **Animals** keep their own row, which starts off. The files stay out of the snapshot and the editor. Extra loot carries `oneTimeSpawn: true` when the pickup sits inside a searchable container (car hood, trunk, ambulance, box, safe) in the game files, or is an Ammo Tin; loose pickups respawn. The files have no respawn flag, so this rule comes from Olev's own markings, which match it on almost every pin. `playerNote()` in [loot-rules.js](src/data/games/days-gone/loot-rules.js) hides note lines that only say something is unknown; the data keeps them.
+- Encounter pins carry their spawn conditions in `note`. "Spawn conditions" comes from the marker's active `UseConditions` list. "Also listed, may not apply" comes from older condition-object fields; night sightings of survivors contradict those. After an ambush camp is cleared, its condition still passes on a 10% roll each time the game checks it. Keep the two lines separate and mark unmatched pins as unknown. `playerNote()` shows them as "Can spawn after … and before …" and "May also depend on: …". The time limit is left out where Olev saw the encounter at night.
+- Full sync copies the optional layer files to `cloudflare-upload/`. The regional build leaves them alone, and the publish actions do not stage them.
 
 ### Which list or control does the user mean?
 
@@ -72,7 +94,7 @@ The browser fetches the manifest with `cache: "no-store"`. A changed version add
 | **Gold cluster → Area summary → Item list settings** | `MarkerDetails.js` and `--summary-text-scale`. Scales Nearby loot, Craftable here and Random encounters chips. The panel scrolls. Stored in `days-gone-summary-text-size-v1`. |
 | **Split item pins at** | `MapApplication.js` stores a fraction in `days-gone-public-cluster-split-percent-v3`. The saved value is used as is. The default is 50%. |
 
-Both text sliders run from 80% to 250% in 10% steps, default to 100% and are independent of map zoom. For a phone report, establish whether the user tapped **Filters** or a **gold cluster**. Mobile layout starts at 640 CSS pixels and below.
+Both text sliders run from 80% to 250% in 10% steps, default to 100% and are independent of map zoom. For a phone report, establish whether the user tapped **Filters** or a **gold cluster**. Mobile layout starts at 640 CSS pixels and below. There the filters and details open as panels from the bottom. Public-only layout rules are scoped to `.map-app--public`, because the editor and Hide & Deek share styles.css.
 
 - Search narrows the rows in the legend. Checkboxes determine visible loot. **Hide all** clears loot selections while random encounters have their own master checkbox and subfilters.
 - **Share view** stores the center and zoom as `x`, `y`, `z`, optionally `selection=custom` and repeated `item` parameters, plus a non-default `spawn`. An empty custom selection hides all loot. Search text, encounter choices and size preferences stay out of the link.
@@ -85,13 +107,18 @@ Both text sliders run from 80% to 250% in 10% steps, default to 100% and are ind
 
 `initializeLootMarkers()` in `src/main.js` fetches `assets/games/days-gone/published-map.json`, preferring `allLootMarkers` and falling back to `publishedLootMarkers`. [MapMarkerOverrides.js](src/map/MapMarkerOverrides.js) combines that baseline with manual items, keeps the last record for a duplicate ID, applies overrides by ID and filters hidden records. A manual item or an old patch can therefore mask a disk edit.
 
-**Locations, route markers and lines come from browser storage once it holds a saved copy.** If a storage key is absent, `seed()` shows the disk copy until the first edit saves it. An older saved copy still wins over newer disk data. `POST /api/publish` returns 409 before writing if a list would lose all its records, or more than 5 records and 5%. The editor then asks for confirmation.
+**Locations, route markers and lines come from browser storage once it holds a saved copy.** If a storage key is absent, `seed()` shows the disk copy until the first edit saves it. For route markers and lines, an older saved copy still wins over newer disk data.
+
+Locations are merged on every load by [disk-updates.js](src/map/disk-updates.js). It compares the browser's copy with the disk copy that this browser saw last, adds pins that are new in the project files, and applies changed fields that the editor has not touched. The editor's own edits and deletions win. On the first run there is no last-seen copy, so a missing pin whose ID came from this editor counts as deleted, and only text appended to a note counts as a change. The editor shows how many locations it took over. Give pins added to the files an ID that does not start with `map-location-`.
+
+`POST /api/publish` returns 409 before writing if a list would lose all its records, or more than 5 records and 5%. The editor then asks for confirmation.
 
 | Browser storage key | Contents |
 | --- | --- |
 | `days-gone-loot-item-overrides-v2` | Object keyed by loot ID, including position changes and hidden flags |
 | `days-gone-loot-item-overrides-v2:manual` | Array of manually added loot |
 | `days-gone-map-locations-v1` | Locations, encounters and linked fast-travel arrivals |
+| `days-gone-map-locations-v1:disk`, `days-gone-map-locations-v1:before-update` | The disk copy this browser saw last, and the locations as they were before the latest merge |
 | `days-gone-route-markers-v1` | Generic route markers from **Place route stops** |
 | `days-gone-route-markers-v1:migration:days-gone-xl-map-v1` | Records whether the old coordinate conversion has run. Preserve this alongside migrated markers to avoid rescaling them. |
 | `days-gone-map-lines-v1` | Saved line records with ordered points |
@@ -112,7 +139,7 @@ If clicks go to the wrong tool, inspect `onMapClick` in `src/main.js`. An active
 | Action | Result |
 | --- | --- |
 | Autosave | Writes the current browser stores when the relevant store changes. Pending form text and unfinished lines can still be lost. |
-| **Save map** | Downloads a version 2 `days-gone-map-save.json` via `getMapSnapshot()`. Includes `savedAt`, `routeMarkers`, `mapLocations`, `mapLines`, `publishedLootMarkers`, `lootMarkers` and `allLootMarkers`. |
+| **Save map** | Downloads a version 2 `days-gone-map-save.json` via `getMapSnapshot()`. Includes `savedAt`, `routeMarkers`, `mapLocations`, `mapLines`, `publishedLootMarkers`, `lootMarkers` and `allLootMarkers`, plus `diskLocations` for the location merge. |
 | **Export JSON** in a tool | Downloads just loot (`days-gone-loot-item-markers.json`) or just generic route pins (`days-gone-route-markers.json`). |
 | **Save route changes** in Speedrun Mode | Writes `assets/games/days-gone/speedrun-route-overrides.json` through the local server. This file is separate from the map download. |
 | **Publish to GitHub** | Sends the current map snapshot to the server and can commit and push. See [Publishing](#publishing). |
@@ -148,8 +175,10 @@ Get-Content -Raw -Encoding UTF8 -LiteralPath 'assets/games/days-gone/published-m
 1. Start with [loot-item-icons.js](src/data/games/days-gone/loot-item-icons.js). `ITEM_BADGES` supplies `LOOT_ITEM_NAMES` to the editor. Check [marker-icons.js](src/data/games/days-gone/marker-icons.js) for rendering and badges, [overlay-icons.js](src/data/games/days-gone/overlay-icons.js) and `assets/icons/` for artwork. Preserve original drawings and avoid embedding large raster images into SVGs.
 2. Check [loot-legend.js](src/data/games/days-gone/loot-legend.js) for the public category and `toolboxGroupFor()` and `manualMarkerType()` in `src/main.js` for editor placement. The two sets of groups differ. New crafting resources also need the correct aliases in [crafting-recipes.js](src/data/games/days-gone/crafting-recipes.js).
 3. Keep IDs stable. Preserve `type`, `title`, `position`, `region`, `quantity`, `note`, `photos`, `grid`, `location`, `category`, flags and unknown metadata. Use `canonicalLootItemName()` so Beer Bottle and Bottle count together. Prefer the saved region. Both the editor and regional builder have coordinate fallback logic.
-4. [loot-rules.js](src/data/games/days-gone/loot-rules.js) uses an explicit boolean `oneTimeSpawn` before title defaults. Ammo Tin defaults to one-time. The 1× badge describes respawn behavior, independent of quantity. A one-time generic Suppressor uses the split Suppressor / Scrap icon for an uncertain car drop. Keep one record and the original title. Primary, Sidearm and Special Suppressor are distinct items.
+4. [loot-rules.js](src/data/games/days-gone/loot-rules.js) uses an explicit boolean `oneTimeSpawn` before title defaults. Ammo Tin defaults to one-time. The 1× badge describes respawn behavior, independent of quantity. A one-time generic Suppressor uses the split Suppressor / Scrap icon for an uncertain car drop. Keep one record and the original title. Primary, Sidearm and Special Suppressor are distinct items. The game files name every pickup tagged `Item.CraftComponent.Filter.Oil` a Sidearm Suppressor, so use plain Suppressor only when the type is not known.
 5. `inaccessible: true` puts a red **!** on the original pickup. Never infer it from prose. **All items** includes flagged records. **Inaccessible loot** isolates them. **Respawnable** and **One-time only** exclude them. They bypass clusters and stacks, keeping them out of cluster crafting totals. Growler Minigun is New Game+ only and distinct from the Growler crafting material.
+
+Hordes are map locations with `type: "horde"`. The pin is the daytime den. Optional `feeding` and `water` positions on the same record are drawn only while that horde is selected. Size and spawn conditions are in the note.
 
 Keep encounters as `type: "random_encounter"`. Their titles determine the category. Editor options include Sniper, Survivor, Clothesline Trap, Marauders and Freaks, Snare Trap and Other. The [public classifier](src/data/games/days-gone/random-encounters.js) has Survivor, Hostage, Sniper Ambush, Exploding Car Ambush, Traps, Marauders & Freaks and Other. For example, `2 Survivors` maps to Survivor and `Snare Trap` maps to Traps. Preserve existing titles. `frog_jump` is a separate location type.
 
@@ -162,10 +191,10 @@ Keep encounters as `type: "random_encounter"`. Their titles determine the catego
 | Operation | Files affected |
 | --- | --- |
 | [Regional build](scripts/build-regional-published-map.mjs) | Rewrites the source snapshot, six region files and manifest. Prefers `allLootMarkers`, deduplicates by ID and normally respects saved regions. Use `--reclassify-regions` only for an intentional reassignment. |
-| [Full sync](scripts/sync-cloudflare-published-map.mjs) | Runs the build, replaces deployment `src/`, `readonly/` and `news/`, and copies selected pages, styles, data, icons and photos. It can overwrite deployment-only edits and copies even the ignored editor module to tracked `cloudflare-upload/src/main.js`. |
+| [Full sync](scripts/sync-cloudflare-published-map.mjs) | Runs the build, replaces deployment `src/`, `readonly/`, `maps/` and `news/`, writes the start page, and copies selected pages, styles, data, icons and photos. It can overwrite deployment-only edits and copies even the ignored editor module to tracked `cloudflare-upload/src/main.js`. |
 | Local `publish-days-gone-map-data.bat` | Overwrites both snapshot files. Leaves regional files and Git alone. |
 
-Full sync leaves the root redirect, map tiles, `_headers`, `robots.txt`, Hide & Deek HTML and WIP pages alone. It leaves stale photos and icons in place. Check those paths explicitly when relevant.
+Full sync leaves map tiles, `_headers`, `robots.txt`, Hide & Deek HTML and WIP pages alone. It leaves stale photos and icons in place. Check those paths explicitly when relevant.
 
 ### Before an authorized publication
 
@@ -190,6 +219,8 @@ Never use publishing, a regional rebuild or full sync as a test. Keep commits, p
 The [resource planner](WIP/interactivewip.html) is another WIP page. [PlannerPanel.js](src/wip/PlannerPanel.js) and [ResourcePlanner.js](src/planner/ResourcePlanner.js) use the full published dataset. Suggestions use straight-line distances and can include inaccessible loot. Check this caller when changing shared loot rules.
 
 ## Verification
+
+Before a release, run `node scripts/check-release.mjs`. It only reads. It compares `cloudflare-upload/` with the source, checks the map data and photos, lists ungrouped item names and pins on the same spot, and warns when a size reaches 70% of its limit. It exits 1 when something must be fixed.
 
 Run focused checks from the root. Substitute every changed JavaScript file, including its deployment copy. Check `src/main.js` directly for local editor changes because Git skips it.
 

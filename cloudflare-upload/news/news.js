@@ -20,7 +20,7 @@ fetch("posts.json", { cache: "no-store" }).then((response) => response.json()).t
 }).catch(() => { list.textContent = "News posts could not be loaded."; });
 
 fetch("project-status.json", { cache: "no-store" }).then((response) => response.json()).then(({ date, regions }) => {
-  statusUpdated.textContent = `Last updated ${formatDate(date)}`;
+  statusUpdated.textContent = `Status from ${formatDate(date)}`;
   Object.entries(regions).forEach(([region, value]) => {
     const entry = document.createElement("div");
     entry.append(Object.assign(document.createElement("span"), { textContent: region }), Object.assign(document.createElement("strong"), { textContent: value }));

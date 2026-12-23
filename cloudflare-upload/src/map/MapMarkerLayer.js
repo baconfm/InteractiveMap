@@ -1,24 +1,69 @@
 import { craftableRecipesForItems } from "../data/games/days-gone/crafting-recipes.js";
+import { hasLegendRow, herbFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 import { playerNote } from "../data/games/days-gone/loot-rules.js";
 
 // Screen pixels drawn beyond the viewport, and how much of that must remain before redrawing.
 const VIEW_BUFFER = 240;
 const VIEW_MARGIN = 120;
-// Map units per group when fully zoomed out.
-const OVERVIEW_CELL_SIZE = 740;
+// Regroup once the zoom has changed by about this share (0.15 is roughly 16%).
+const RELAYOUT_ZOOM_STEP = 0.15;
+// Screen pixels. Groups are wide when zoomed out and tighten until only pins that would overlap share one.
+const WIDE_GROUP = { zoom: 0.2, size: 76 };
+const TIGHT_GROUP = { zoom: 1.5, size: 44 };
+// Two circles, or a circle and a loot pin, stay at least this far apart.
+const GROUP_DISTANCE = 42;
+// A camp, horde or other place this close to a circle or to another place joins it instead of covering it.
+const PLACE_DISTANCE = 29;
+
+// Loot, collectibles and random encounters form the groups. Places keep their own pin where there is room for it.
+const isGroupable = (marker) => marker.inaccessible !== true && (hasLegendRow(marker) || marker.type === "random_encounter");
+
+function groupSizeAt(zoom) {
+  const share = Math.log(zoom / WIDE_GROUP.zoom) / Math.log(TIGHT_GROUP.zoom / WIDE_GROUP.zoom);
+  return WIDE_GROUP.size + (TIGHT_GROUP.size - WIDE_GROUP.size) * Math.min(1, Math.max(0, share));
+}
+
+// Finds the group that a new one would overlap, without comparing every pair.
+class GroupGrid {
+  constructor(zoom) {
+    this.reach = GROUP_DISTANCE / zoom;
+    this.placeReach = PLACE_DISTANCE / zoom;
+    this.cells = new Map();
+  }
+  add(group) {
+    const key = this.key(group.x, group.y);
+    if (!this.cells.has(key)) this.cells.set(key, []);
+    this.cells.get(key).push(group);
+  }
+  key(x, y) { return `${Math.floor(x / this.reach)},${Math.floor(y / this.reach)}`; }
+  overlapping({ x, y, place }) {
+    let best;
+    let bestDistance = Infinity;
+    for (let row = -1; row <= 1; row += 1) for (let column = -1; column <= 1; column += 1) {
+      for (const group of this.cells.get(this.key(x + column * this.reach, y + row * this.reach)) ?? []) {
+        const distance = Math.hypot(group.x - x, group.y - y);
+        if (distance < bestDistance && distance < (place || group.place ? this.placeReach : this.reach)) { best = group; bestDistance = distance; }
+      }
+    }
+    return best;
+  }
+}
+
+function groupOf(members) {
+  const total = members.reduce((sum, { position }) => ({ x: sum.x + position.x, y: sum.y + position.y }), { x: 0, y: 0 });
+  return { members, x: total.x / members.length, y: total.y / members.length };
+}
 
 export class MapMarkerLayer {
-  constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, clusterRadius = 52, combineMatchingBelowZoom, combineMatchingRadius = 34, clusterSingletons = false } = {}) {
+  constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, combineMatchingBelowZoom, combineMatchingRadius = 34 } = {}) {
     this.element = element;
     this.mapSize = mapSize;
     this.renderIcon = renderIcon;
     this.onMarkerPointerDown = onMarkerPointerDown;
     this.onMarkerClick = onMarkerClick;
     this.clusterBelowZoom = clusterBelowZoom;
-    this.clusterRadius = clusterRadius;
     this.combineMatchingBelowZoom = combineMatchingBelowZoom;
     this.combineMatchingRadius = combineMatchingRadius;
-    this.clusterSingletons = clusterSingletons;
     this.zoom = 1;
     this.layoutZoom = 1;
     this.viewBounds = null;
@@ -30,7 +75,7 @@ export class MapMarkerLayer {
   render(markers) {
     this.markers = markers;
     this.layoutZoom = this.zoom;
-    this.laidOutMarkers = this.layoutMarkers(this.displayMarkers(markers));
+    this.laidOutMarkers = this.displayMarkers(markers);
     this.renderVisible();
   }
 
@@ -46,7 +91,7 @@ export class MapMarkerLayer {
     const previousZoom = this.zoom;
     this.zoom = zoom;
     this.element.style.setProperty("--map-marker-scale", String(1 / zoom));
-    const shouldRelayout = Math.abs(zoom - this.layoutZoom) > 0.3 || this.displayMode(zoom) !== this.displayMode(previousZoom);
+    const shouldRelayout = Math.abs(Math.log(zoom / this.layoutZoom)) > RELAYOUT_ZOOM_STEP || this.displayMode(zoom) !== this.displayMode(previousZoom);
     if (!shouldRelayout || !this.markers?.length) return false;
     this.render(this.markers);
     return true;
@@ -88,12 +133,11 @@ export class MapMarkerLayer {
   }
 
   displayMarkers(markers) {
-    const inaccessible = markers.filter((marker) => marker.inaccessible === true);
-    if (inaccessible.length) return [...this.displayMarkers(markers.filter((marker) => marker.inaccessible !== true)), ...this.visibleMarkers(inaccessible)];
-    if (this.isClustering(this.zoom)) return this.clusterSingletons ? this.overviewClusters(markers) : this.clusterMarkers(markers);
+    if (this.isClustering(this.zoom)) return this.groupMarkers(markers);
     const visible = this.visibleMarkers(markers);
-    if (this.isCombiningMatching(this.zoom)) return this.combineMatchingMarkers(visible);
-    return visible;
+    if (!this.isCombiningMatching(this.zoom)) return visible;
+    const inaccessible = visible.filter((marker) => marker.inaccessible === true);
+    return [...this.combineMatchingMarkers(visible.filter((marker) => marker.inaccessible !== true)), ...inaccessible];
   }
 
   visibleMarkers(markers) {
@@ -102,60 +146,77 @@ export class MapMarkerLayer {
     return markers.filter(({ position }) => position.x >= left && position.x <= right && position.y >= top && position.y <= bottom);
   }
 
-  clusterMarkers(markers) {
-    if (!this.isClustering(this.zoom)) return markers;
-    const radiusInMapUnits = this.clusterRadius / this.zoom;
-    return this.clustersFromGroups(this.nearbyGroups(markers, radiusInMapUnits));
-  }
-
-  // Groups by position, not saved region, so every area with loot has a marker near it.
-  overviewClusters(markers) {
+  // Every marker ends up in exactly one group, and each group sits at the middle of its own pins.
+  // The selected pin stays out, so that it is always visible.
+  groupMarkers(markers) {
+    const cellSize = groupSizeAt(this.zoom) / this.zoom;
     const cells = new Map();
+    const places = [];
+    let selected;
     markers.forEach((marker) => {
-      const key = `${Math.floor(marker.position.x / OVERVIEW_CELL_SIZE)},${Math.floor(marker.position.y / OVERVIEW_CELL_SIZE)}`;
+      if (marker.id === this.selectedId) return selected = marker;
+      if (!isGroupable(marker)) return places.push(marker);
+      const key = `${Math.floor(marker.position.x / cellSize)},${Math.floor(marker.position.y / cellSize)}`;
       if (!cells.has(key)) cells.set(key, []);
       cells.get(key).push(marker);
     });
-    return this.clustersFromGroups([...cells.values()]);
+    let groups = [...cells.values()].map(groupOf);
+    places.forEach((marker) => groups.push(Object.assign(groupOf([marker]), { place: true })));
+    // Joins neighbours that would overlap. Joining moves the middle, so it repeats until nothing changes.
+    for (let count = Infinity; groups.length < count;) {
+      count = groups.length;
+      const grid = new GroupGrid(this.zoom);
+      groups.sort((a, b) => b.members.length - a.members.length).forEach((group) => {
+        const near = grid.overlapping(group);
+        if (near) near.joined.push(...group.members);
+        else grid.add(Object.assign(group, { joined: [] }));
+      });
+      groups = groups.filter(({ joined }) => joined).map((group) => (group.joined.length ? groupOf([...group.members, ...group.joined]) : Object.assign(group, { joined: undefined })));
+    }
+    const drawn = groups.map((group) => (group.members.length === 1 ? group.members[0] : this.clusterFor(group)));
+    return selected ? [...drawn, selected] : drawn;
   }
 
-  clustersFromGroups(groups) {
-    const clusters = [];
-    [...groups].forEach((members) => {
-      const seed = members[0];
-      if (members.length === 1 && !this.clusterSingletons) {
-        clusters.push(seed);
-        return;
-      }
+  // The first zoom from here on where the marker has its own pin instead of sitting in a group.
+  zoomForOwnPin(target, zoom) {
+    const { x, y } = target.position;
+    const { zoom: currentZoom, selectedId } = this;
+    this.selectedId = null;
+    const reach = 400 / zoom;
+    const near = (this.markers ?? []).filter(({ position }) => Math.abs(position.x - x) < reach && Math.abs(position.y - y) < reach);
+    const standsAlone = (nextZoom) => { this.zoom = nextZoom; return this.groupMarkers(near).includes(target); };
+    let next = zoom;
+    // The drawn groups can be from a slightly lower zoom, so that one has to work too.
+    while (next < this.clusterBelowZoom && !(standsAlone(next) && standsAlone(next * (1 - RELAYOUT_ZOOM_STEP)))) next *= 1.2;
+    this.zoom = currentZoom;
+    this.selectedId = selectedId;
+    return next;
+  }
 
-      const position = members.reduce((total, marker) => ({
-        x: total.x + marker.position.x / members.length,
-        y: total.y + marker.position.y / members.length,
-      }), { x: 0, y: 0 });
-      const pickups = members.filter((marker) => marker.type !== "random_encounter");
-      const randomEncounters = members.length - pickups.length;
-      if (!pickups.length) {
-        clusters.push(...members);
-        return;
-      }
-      const items = Object.entries(pickups.reduce((counts, marker) => {
-        counts[marker.title] = (counts[marker.title] ?? 0) + (Number(marker.quantity) || 1);
-        return counts;
-      }, {}))
-        .sort(([firstTitle, firstCount], [secondTitle, secondCount]) => secondCount - firstCount || firstTitle.localeCompare(secondTitle))
-        .map(([title, count]) => ({ title, count }));
-      clusters.push({
-        id: `loot-cluster-${members.map((marker) => marker.id).sort().join("-")}`,
-        title: `${pickups.length} nearby pickups`,
-        items,
-        craftable: craftableRecipesForItems(items).map(({ name }) => name),
-        randomEncounters,
-        position,
-        type: "loot_cluster",
-        clusterCount: pickups.length,
-      });
-    });
-    return clusters;
+  clusterFor({ members, x, y }) {
+    const countNames = (entries, nameFor = legendNameFor) => Object.entries(entries.reduce((counts, marker) => {
+      const name = nameFor(marker);
+      counts[name] = (counts[name] ?? 0) + (Number(marker.quantity) || 1);
+      return counts;
+    }, {}))
+      .sort(([firstTitle, firstCount], [secondTitle, secondCount]) => secondCount - firstCount || firstTitle.localeCompare(secondTitle))
+      .map(([title, count]) => ({ title, count }));
+    const pickups = members.filter(hasLegendRow);
+    const randomEncounters = members.filter((marker) => marker.type === "random_encounter").length;
+    const xs = members.map(({ position }) => position.x);
+    const ys = members.map(({ position }) => position.y);
+    return {
+      id: `loot-cluster-${members.map((marker) => marker.id).sort().join("-")}`,
+      title: `${members.length} pins here`,
+      items: countNames(pickups),
+      places: countNames(members.filter((marker) => !hasLegendRow(marker) && marker.type !== "random_encounter"), ({ type }) => type),
+      craftable: craftableRecipesForItems(pickups.map((marker) => ({ title: herbFor(marker)?.kind.resource ?? marker.title, count: Number(marker.quantity) || 1 }))).map(({ name }) => name),
+      randomEncounters,
+      position: { x, y },
+      bounds: { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) },
+      type: "loot_cluster",
+      clusterCount: members.length,
+    };
   }
 
   combineMatchingMarkers(markers) {
@@ -185,7 +246,7 @@ export class MapMarkerLayer {
     return stacks;
   }
 
-  nearbyGroups(markers, radius, matches = () => true) {
+  nearbyGroups(markers, radius, matches) {
     const radiusSquared = radius * radius;
     const cellKey = (marker) => `${Math.floor(marker.position.x / radius)},${Math.floor(marker.position.y / radius)}`;
     const cells = new Map();
@@ -225,42 +286,12 @@ export class MapMarkerLayer {
     return groups;
   }
 
-  layoutMarkers(markers) {
-    if (this.clusterSingletons) return markers.map((marker) => ({ ...marker, layoutOffset: { x: 0, y: 0 } }));
-    const minimumSpacing = this.clusterSingletons ? 44 : Math.round(Math.max(50, 100 - 50 * Math.min(1, this.zoom)));
-    const minimumSpacingSquared = minimumSpacing * minimumSpacing;
-    const placed = [];
-    const clusters = markers.filter((marker) => marker.type === "loot_cluster");
-    const offsets = new Map();
-
-    clusters.sort((first, second) => first.id.localeCompare(second.id)).forEach((marker) => {
-      const origin = { x: marker.position.x * this.zoom, y: marker.position.y * this.zoom };
-      let offset = { x: 0, y: 0 };
-
-      for (let attempt = 0; attempt < 32; attempt += 1) {
-        const candidate = { x: origin.x + offset.x, y: origin.y + offset.y };
-        const overlaps = placed.some((point) => {
-          const xDistance = point.x - candidate.x;
-          const yDistance = point.y - candidate.y;
-          return xDistance * xDistance + yDistance * yDistance < minimumSpacingSquared;
-        });
-        if (!overlaps) break;
-        const ring = Math.floor(attempt / 7) + 1;
-        const angle = attempt * 2.4;
-        const radius = Math.min(ring * minimumSpacing, minimumSpacing * 2);
-        offset = { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
-      }
-
-      placed.push({ x: origin.x + offset.x, y: origin.y + offset.y });
-      offsets.set(marker.id, offset);
-    });
-    return markers.map((marker) => ({ ...marker, layoutOffset: offsets.get(marker.id) ?? { x: 0, y: 0 } }));
-  }
-
   select(markerId) {
     this.selectedId = markerId ?? null;
     this.element.querySelectorAll(".map-marker--selected").forEach((element) => element.classList.remove("map-marker--selected"));
     if (this.selectedId === null) return;
+    // Takes a pin that was counted in a group back out of it.
+    if (this.isClustering(this.zoom) && !this.laidOutMarkers.some(({ id }) => id === this.selectedId) && this.markers?.some(({ id }) => id === this.selectedId)) this.render(this.markers);
     this.element.querySelector(`[data-marker-id="${CSS.escape(this.selectedId)}"]`)?.classList.add("map-marker--selected");
   }
 
@@ -278,12 +309,8 @@ export class MapMarkerLayer {
     ].filter(Boolean).join("\n");
     element.setAttribute("aria-label", marker.title);
     element.dataset.markerId = marker.id;
-    element.dataset.layoutOffsetX = String(marker.layoutOffset?.x ?? 0);
-    element.dataset.layoutOffsetY = String(marker.layoutOffset?.y ?? 0);
     if (marker.type === "loot_cluster") element.classList.add("map-marker--cluster");
     if (marker.type === "loot_stack") element.classList.add("map-marker--stack");
-    element.style.setProperty("--map-marker-offset-x", `${marker.layoutOffset?.x ?? 0}px`);
-    element.style.setProperty("--map-marker-offset-y", `${marker.layoutOffset?.y ?? 0}px`);
     if (this.renderIcon) element.innerHTML = this.renderIcon(marker);
     if (this.onMarkerPointerDown) {
       element.classList.add("map-marker--editable");

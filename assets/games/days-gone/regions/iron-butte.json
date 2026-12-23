@@ -107,7 +107,7 @@
     {
       "id": "manual-loot-1786878700948",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
@@ -313,7 +313,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -330,7 +330,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -401,7 +401,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1399.589388890292,
         "y": 1800.9756791596612
@@ -415,7 +415,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -431,7 +431,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -815,7 +815,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -927,7 +927,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Scaly Hedgehog",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1050,7 +1050,7 @@
     {
       "id": "manual-loot-1787843818604",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Sidearm Suppressor",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
@@ -1151,7 +1151,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Desert Hackberry",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -1217,7 +1217,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1403.177483218896,
         "y": 2702.4603363164233
@@ -2032,7 +2032,7 @@
     {
       "id": "manual-loot-1787846216937",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Sidearm Suppressor",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
@@ -2567,7 +2567,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 885.0316136900583,
         "y": 2565.232322324168
@@ -3157,7 +3157,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Indian Pipe",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3254,7 +3254,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3382,7 +3382,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Ink Cap",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3510,7 +3510,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Bristly Manzanita",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -3577,7 +3577,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1509.1633640292205,
         "y": 2833.6575334196077
@@ -3945,7 +3945,7 @@
       "category": "Manual placement",
       "note": "Added manually",
       "quantity": 1,
-      "oneTimeSpawn": false,
+      "oneTimeSpawn": true,
       "position": {
         "x": 1526.8251589089969,
         "y": 3035.5990840034247
@@ -4008,13 +4008,14 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "May spawn as a suppressor.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1652.2193500102694,
         "y": 3124.43631115958
-      }
+      },
+      "icon": "suppressor-scrap"
     },
     {
       "id": "manual-loot-1787851460158",
@@ -4035,7 +4036,7 @@
     {
       "id": "manual-loot-1787851557677",
       "type": "loot_item",
-      "title": "Random",
+      "title": "Searchable Body",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
@@ -4168,7 +4169,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mayweed",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4248,7 +4249,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Species: Mountain Sorrel",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -4529,6 +4530,533 @@
         "y": 3012
       },
       "photos": []
+    },
+    {
+      "id": "game-2e4e94ba00cb4bc3",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1686.4705,
+        "y": 2474.6353
+      }
+    },
+    {
+      "id": "game-076d21ca9238d464",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1772.2643,
+        "y": 2586.0848
+      }
+    },
+    {
+      "id": "game-c2bf85864c16f745",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1507.0348,
+        "y": 2896.5232
+      }
+    },
+    {
+      "id": "game-a6bb57689e98d5ae",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "cairn",
+      "position": {
+        "x": 1780.9625,
+        "y": 3028.0334
+      }
+    },
+    {
+      "id": "game-827b6144c3a15240",
+      "type": "collectible_character",
+      "title": "Jim - \"Advisory Warning\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1575.3262,
+        "y": 3049.2271
+      }
+    },
+    {
+      "id": "game-36a788b2b61137a5",
+      "type": "collectible_character",
+      "title": "Sarah - \"My Old Lady\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1459.8444,
+        "y": 3077.6102
+      }
+    },
+    {
+      "id": "game-77b7db30fb5b7af0",
+      "type": "collectible_historical",
+      "title": "Devil's Lake - \"View of the Cascades\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1648.2244,
+        "y": 2306.3974
+      }
+    },
+    {
+      "id": "game-39fd53d20f68ec8a",
+      "type": "collectible_historical",
+      "title": "Iron Butte - \"The Iron Mountain\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1776.0298,
+        "y": 2549.77
+      }
+    },
+    {
+      "id": "game-90782eed2265cce7",
+      "type": "collectible_historical",
+      "title": "Iron Butte Meteorite - \"Gift from the Sky\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1840.8519,
+        "y": 2044.9897
+      }
+    },
+    {
+      "id": "game-531c00ed1bd5b2e4",
+      "type": "collectible_historical",
+      "title": "Iron Butte Ranch - \"The Summer Marsh\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1087.8471,
+        "y": 2880.3235
+      }
+    },
+    {
+      "id": "game-5e6e66ad87f01313",
+      "type": "collectible_historical",
+      "title": "Snowbrush Ranch - \"The First Alpaca Farm\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1695.891,
+        "y": 2607.1036
+      }
+    },
+    {
+      "id": "game-756c68f07253b69f",
+      "type": "collectible_historical",
+      "title": "Waldo Lake - \"The Oregon Conservationist\"",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1035.1819,
+        "y": 3048.4534
+      }
+    },
+    {
+      "id": "game-edb93373dfa5ebbb",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 1644.7115,
+        "y": 2886.8828
+      }
+    },
+    {
+      "id": "game-857495459e9d518b",
+      "type": "collectible_ipca",
+      "title": "IPCA Tech",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "ipca",
+      "position": {
+        "x": 1124.9631,
+        "y": 3165.8466
+      }
+    },
+    {
+      "id": "game-450795bd5ac3b1a5",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 1685.7164,
+        "y": 2845.1169
+      }
+    },
+    {
+      "id": "game-e4aa3242a29f3593",
+      "type": "collectible_injector",
+      "title": "NERO Injector",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "injector",
+      "position": {
+        "x": 1130.2232,
+        "y": 3162.0114
+      }
+    },
+    {
+      "id": "game-cfaf1c2c344e1d67",
+      "type": "collectible_nero_intel",
+      "title": "Mobile Medical Site Order - TS-27-760GDQ",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1673.477,
+        "y": 2858.7753
+      }
+    },
+    {
+      "id": "game-d2ac18d7dcc5ce3b",
+      "type": "collectible_nero_intel",
+      "title": "NERO Site Order - TS-03-900SQM",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1121.9918,
+        "y": 3137.3452
+      }
+    },
+    {
+      "id": "game-eff0d53abf9a5d13",
+      "type": "collectible_sermon",
+      "title": "Fear the Rising",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1806.9,
+        "y": 2072.7
+      }
+    },
+    {
+      "id": "game-26bb2ba26db64a2f",
+      "type": "collectible_sermon",
+      "title": "Founder's Tale",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1795.9,
+        "y": 1945.6
+      }
+    },
+    {
+      "id": "game-0fb80717fea29034",
+      "type": "collectible_sermon",
+      "title": "Join or Die",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 646.1,
+        "y": 2590.1
+      }
+    },
+    {
+      "id": "game-a5c86c8f547150f8",
+      "type": "collectible_sermon",
+      "title": "One Mind",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1400.8,
+        "y": 1779.8
+      }
+    },
+    {
+      "id": "game-c33c3dbd69eecdd6",
+      "type": "collectible_sermon",
+      "title": "Rest in Peace",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1811.5,
+        "y": 2421
+      }
+    },
+    {
+      "id": "game-d59cc0cb9c6bcea6",
+      "type": "collectible_sermon",
+      "title": "Sacrifice for Freedom",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1526.8,
+        "y": 2683.4
+      }
+    },
+    {
+      "id": "game-6246da7d49044166",
+      "type": "collectible_sermon",
+      "title": "Set You Free",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1660.2,
+        "y": 3153
+      }
+    },
+    {
+      "id": "game-4c435e3f8ad7362e",
+      "type": "collectible_sermon",
+      "title": "The Free",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1011.5,
+        "y": 3087.8
+      }
+    },
+    {
+      "id": "game-abdaa8492220abcf",
+      "type": "collectible_sermon",
+      "title": "The Rising is Coming",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1563,
+        "y": 2825.4
+      }
+    },
+    {
+      "id": "game-ee87693252aac79b",
+      "type": "collectible_sermon",
+      "title": "The Ultimate Goal",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1580,
+        "y": 2360.4
+      }
+    },
+    {
+      "id": "game-a47523e5d9bb5124",
+      "type": "collectible_tourism",
+      "title": "Classified Virus Research",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1481.2346,
+        "y": 3107.3614
+      }
+    },
+    {
+      "id": "game-5650993969d7e82d",
+      "type": "collectible_tourism",
+      "title": "Iron Butte Ranch Masters Tournament",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1535.6352,
+        "y": 2823.8662
+      }
+    },
+    {
+      "id": "game-2fe29c206501b025",
+      "type": "collectible_tourism",
+      "title": "Snowbrush Ranch Alpaca Farm",
+      "location": "Game data",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "icon": "collectibles",
+      "position": {
+        "x": 1687.9716,
+        "y": 2620.0738
+      }
     }
   ],
   "locations": [
@@ -4536,7 +5064,7 @@
       "id": "map-location-1787222374984",
       "title": "Survivor",
       "type": "random_encounter",
-      "note": "Spawn conditions unknown.",
+      "note": "Spawn conditions unknown.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
         "x": 2486.1814456828624,
         "y": 2914.5317487762823
@@ -4547,7 +5075,7 @@
       "id": "map-location-1787843412040",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "Spotted during night - Rippers",
+      "note": "Spotted during night - Rippers\nSpawn conditions: before clearing the Wagon Road Ambush Camp (10% chance after).\nAlso listed, may not apply: riding the bike.",
       "photos": [],
       "position": {
         "x": 1764.4446744507961,
@@ -4559,7 +5087,7 @@
       "id": "map-location-1787843977671",
       "title": "Exploding Car Ambush",
       "type": "random_encounter",
-      "note": "5 Rippers",
+      "note": "5 Rippers\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1396.4050857129535,
@@ -4571,7 +5099,7 @@
       "id": "map-location-1787845668804",
       "title": "Sniper Ambus",
       "type": "random_encounter",
-      "note": "+3 Rippers",
+      "note": "+3 Rippers\nSpawn conditions: after the job \"I'll Save Some for You\".\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1181.090293702817,
@@ -4583,7 +5111,7 @@
       "id": "map-location-1787845808989",
       "title": "Random Encounter",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: unknown.",
       "photos": [],
       "position": {
         "x": 666.7771336867296,
@@ -4595,7 +5123,7 @@
       "id": "map-location-1787848943164",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "",
+      "note": "Spawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1130.5115623883203,
@@ -4607,7 +5135,7 @@
       "id": "map-location-1787849643846",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.",
+      "note": "In a car, with some freakers hopping.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1022.7847698342031,
@@ -4619,11 +5147,46 @@
       "id": "map-location-1787850339968",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "In a car, with some freakers hopping.",
+      "note": "In a car, with some freakers hopping.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1258.6045951237081,
         "y": 2959.5105123337985
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "game-horde-iron-butte-resort",
+      "title": "Iron Butte Resort Horde",
+      "type": "horde",
+      "note": "Size: 300 Freakers.\nSpawn conditions: none, it is there from the start of the game.\nAccess: the story keeps the area closed off until Iron Butte opens.\nIt stays in this spot day and night.\nAny you kill early count toward the job \"Keep Them Safe\", where you wipe it out.\nThat job opens after the mission \"Ascending From the Underworld\".",
+      "position": {
+        "x": 923.8,
+        "y": 2518.7
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "old-frog-map-09",
+      "title": "West Iron Butte (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 671,
+        "y": 2683
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "old-frog-map-10",
+      "title": "Near Iron Butte Ranch (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "photos": [],
+      "position": {
+        "x": 1248,
+        "y": 2958
       },
       "region": "Iron Butte"
     }
