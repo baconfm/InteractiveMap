@@ -24,7 +24,7 @@ export const RAMP_GRADIENT = `linear-gradient(90deg, ${RAMP.map(css).join(", ")}
 
 // Units that only come from set spots, not from the roaming spawns.
 const SPOT_UNITS = [
-  { name: "Crow", group: "Infected animals" },
+  { name: "Crow", group: "Animals" },
   { name: "Crier", group: "Infected animals" },
   { name: "Horde", group: "Freakers" },
   { name: "Marauder", group: "Humans" },
@@ -50,7 +50,8 @@ export function spawnSpots({ encounters, unitsByPin, places, hordes, animals }) 
     ...hordes.flatMap((marker) => [["day", marker.position, "sleeps here by day"], ["night", marker.feeding, "eats here at night"], ["night", marker.water, "drinks here at night"]]
       .filter(([, position]) => position)
       .map(([time, position, does]) => ({ marker, source: "hordes", title: `${marker.title}, ${does}`, position, time, units: [{ name: "Horde" }] }))),
-    ...animals.map((marker) => ({ marker, source: "animals", title: marker.title, position: marker.position, units: [{ name: marker.animal }] })),
+    // The flocks that circle above infestations are only scenery.
+    ...animals.filter(({ title }) => title !== "Circling Crows").map((marker) => ({ marker, source: "animals", time: /Spawn conditions: daytime only/.test(marker.note) ? "day" : undefined, title: marker.title, position: marker.position, units: [{ name: marker.animal }] })),
   ];
 }
 
