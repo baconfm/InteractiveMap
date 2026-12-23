@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T15:02:50.423Z",
+  "generatedAt": "2026-12-23T15:25:47.778Z",
   "regions": [
     {
       "id": "cascades",
@@ -63,6 +63,12 @@
       "path": "assets/games/days-gone/regions/maps/survivors.json",
       "markerCount": 0,
       "locationCount": 20
+    },
+    {
+      "id": "random-encounters",
+      "path": "assets/games/days-gone/regions/maps/random-encounters.json",
+      "markerCount": 0,
+      "locationCount": 48
     },
     {
       "id": "frog-jumps",

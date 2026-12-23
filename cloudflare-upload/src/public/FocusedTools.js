@@ -94,7 +94,7 @@ function createAreaPicker({ initialArea, onArea }) {
 }
 
 // One checkbox per kind, such as one per animal.
-function createKindFilter({ property, onKinds }) {
+function createKindFilter({ kindOf, onKinds }) {
   const root = create("section", "focused-tool");
   const hidden = new Set();
   let latest = [];
@@ -103,15 +103,22 @@ function createKindFilter({ property, onKinds }) {
     // Shows the pins of one kind, or of every kind without one.
     showOnly(kind) {
       hidden.clear();
-      if (kind) latest.map((marker) => marker[property]).filter((name) => name !== kind).forEach((name) => hidden.add(name));
+      if (kind) latest.map(kindOf).filter((name) => name !== kind).forEach((name) => hidden.add(name));
       this.update(latest);
       onKinds(new Set(hidden));
     },
     update(markers) {
       latest = markers;
       const kinds = new Map();
-      markers.forEach((marker) => kinds.set(marker[property], [...(kinds.get(marker[property]) ?? []), marker]));
-      root.replaceChildren(...[...kinds].sort(([, a], [, b]) => b.length - a.length).map(([kind, members]) => {
+      markers.forEach((marker) => kinds.set(kindOf(marker), [...(kinds.get(kindOf(marker)) ?? []), marker]));
+      const setAll = (shown) => { hidden.clear(); if (!shown) [...kinds.keys()].forEach((kind) => hidden.add(kind)); this.update(latest); onKinds(new Set(hidden)); };
+      const actions = create("div", "map-legend__actions");
+      actions.append(...[["Show all", true], ["Hide all", false]].map(([textContent, shown]) => {
+        const button = create("button", "", { type: "button", textContent });
+        button.addEventListener("click", () => setAll(shown));
+        return button;
+      }));
+      root.replaceChildren(actions, ...[...kinds].sort(([, a], [, b]) => b.length - a.length).map(([kind, members]) => {
         const label = create("label", "map-legend__item");
         const checkbox = create("input", "", { type: "checkbox", checked: !hidden.has(kind) });
         checkbox.addEventListener("change", () => { if (checkbox.checked) hidden.delete(kind); else hidden.add(kind); onKinds(new Set(hidden)); });
@@ -165,7 +172,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const progress = map.trackFound && createProgress({ found, word: map.foundWord ?? "found", onHideFound });
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
   const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
-  const kinds = map.kindFilter && createKindFilter({ property: map.kindFilter, onKinds });
+  const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const tools = [intro, progress, recipes, areas, kinds, pins].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));

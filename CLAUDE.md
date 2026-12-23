@@ -66,7 +66,7 @@ The browser fetches the manifest with `cache: "no-store"`. A changed version add
 
 ### Start page and focused maps
 
-- [focused-maps.js](src/data/games/days-gone/focused-maps.js) defines every focused map: Collectibles, Hordes, Survivors, Frog jumps, Crafting, Herbs, Growler miniguns and Animals. Each is a filtered view of the same pins at `maps/<id>/`. `matches` decides which pins belong. A pin is edited once, in the editor, and changes on every map after a publish.
+- [focused-maps.js](src/data/games/days-gone/focused-maps.js) defines every focused map: Collectibles, Hordes, Survivors, Random encounters, Frog jumps, Crafting, Herbs, Growler miniguns and Animals. Each is a filtered view of the same pins at `maps/<id>/`. `matches` decides which pins belong. A pin is edited once, in the editor, and changes on every map after a publish.
 - [build-focused-maps.mjs](scripts/build-focused-maps.mjs) writes `maps/<id>/index.html` from `readonly/index.html`, the cards in `index.html`, and `assets/games/days-gone/regions/maps/<id>.json`. **Never edit the pages under `maps/` by hand.** Run the script after changing `focused-maps.js` or `readonly/index.html`. The regional build also writes the data files, and full sync runs both parts. The data sits under `regions/` because **Publish to GitHub** stages that folder.
 - A focused page loads only its own data file. If the manifest has no `maps` entry for it, the loader picks its pins from the region files.
 - [FocusedTools.js](src/public/FocusedTools.js) draws the pin list, recipe picker and found counter. [recipe-spots.js](src/public/recipe-spots.js) finds the best gathering spots within 130 map units and skips one-time and inaccessible loot.
@@ -180,7 +180,7 @@ Get-Content -Raw -Encoding UTF8 -LiteralPath 'assets/games/days-gone/published-m
 
 Hordes are map locations with `type: "horde"`. The pin is the daytime den. Optional `feeding` and `water` positions on the same record are drawn only while that horde is selected. Size and spawn conditions are in the note.
 
-Keep encounters as `type: "random_encounter"`. Their titles determine the category. Editor options include Sniper, Survivor, Clothesline Trap, Marauders and Freaks, Snare Trap and Other. The [public classifier](src/data/games/days-gone/random-encounters.js) has Survivor, Hostage, Sniper Ambush, Exploding Car Ambush, Traps, Marauders & Freaks and Other. For example, `2 Survivors` maps to Survivor and `Snare Trap` maps to Traps. Preserve existing titles. `frog_jump` is a separate location type.
+Keep encounters as `type: "random_encounter"`. Their titles determine the category. Editor options include Sniper, Survivor, Clothesline Trap, Marauders and Freaks, Snare Trap and Other. The [public classifier](src/data/games/days-gone/random-encounters.js) gives each kind of ambush and trap its own filter row and icon. It checks the kinds in order, so put a more specific one first. For example, `2 Survivors` maps to Survivor. The Random encounters map has every kind; Survivors is the short list of survivors and hostages. Preserve existing titles. `frog_jump` is a separate location type.
 
 ## Publishing
 

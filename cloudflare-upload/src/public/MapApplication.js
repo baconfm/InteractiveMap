@@ -325,11 +325,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     },
   });
   const isEncounterShown = (marker) => showRandomEncounters && randomEncountersToggle?.checked && visibleEncounterKinds.has(randomEncounterKind(marker));
+  const isKindShown = (marker) => !hiddenKinds.has(focusedMap?.kindFilter?.(marker));
   const isPinShown = (marker) => {
     if (hideFound && isFound(marker)) return false;
-    if (marker.type === "random_encounter") return isEncounterShown(marker);
+    if (marker.type === "random_encounter") return isEncounterShown(marker) && isKindShown(marker);
     if (hasLegendRow(marker)) return true;
-    return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && !hiddenKinds.has(marker[focusedMap?.kindFilter]);
+    return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && isKindShown(marker);
   };
   const renderPins = () => {
     const animals = showAnimals ? animalMarkers : [];
@@ -542,7 +543,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (focusedMap?.areas) showAreas();
     if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe());
     const randomEncounters = locationMarkers.filter((marker) => marker.type === "random_encounter");
-    const hasEncounters = showRandomEncounters && randomEncounters.length > 0;
+    const hasEncounters = showRandomEncounters && !focusedMap?.kindFilter && randomEncounters.length > 0;
     const hasLocations = hasEncounters || (!focusedMap && locationMarkers.length > 0);
     if (randomEncountersFilter) randomEncountersFilter.hidden = !hasLocations;
     document.querySelector("#map-locations-heading").hidden = !hasLocations;

@@ -3,10 +3,11 @@
     "date": "2026-12-23",
     "title": "Christmas update",
     "body": [
-      "There's a new start page. The full map is still the main thing, and below it are smaller maps for when you only need one thing: collectibles, hordes, survivors, frog jumps, crafting, herbs, Growler miniguns and animals.",
+      "There's a new start page. The full map is still the main thing, and below it are smaller maps for when you only need one thing: collectibles, hordes, survivors, random encounters, frog jumps, crafting, herbs, Growler miniguns and animals.",
       "Hordes: 40 hordes with their size, den, feeding and water spots, and when they appear. Tick off the ones you've killed.",
       "Collectibles: NERO Intel, injectors, IPCA Tech, historical markers, characters, tourism, sermons and more. Tick them off as you find them.",
       "Crafting: pick a recipe and see the best spots to gather for it.",
+      "Random encounters: ambushes, traps, survivors and more, with a filter for each type and what is known about when they can spawn.",
       "Growler miniguns: 36 pickup spots. They are New Game+ only.",
       "Animals: exact spots for crows, Criers, deer crossings and hunts, plus shaded areas where each animal is likely to roam.",
       "Every icon is redrawn, so you can tell what a pin is without tapping it. The filters are sorted into groups, and each herb species has its own icon. About half of the pins come straight from the game files, including most herbs, the animals and the miniguns, and I haven't checked them all in the game yet. Some frog jumps come from an old map and are approximate. If something is off, tell me on Discord.",

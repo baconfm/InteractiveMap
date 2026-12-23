@@ -1,6 +1,6 @@
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
-import { randomEncounterKind } from "./random-encounters.js";
+import { randomEncounterKind, randomEncounterLabel } from "./random-encounters.js";
 
 export function resourceIdFor(marker) {
   if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
@@ -22,7 +22,7 @@ const isRescue = (marker) => marker.type === "random_encounter" && ["survivor", 
 //   pinList         lists every pin in the panel, for maps with few pins
 //   pinLabel        the name of a pin in that list. The default is its title.
 //   layer           shows an optional layer's file instead of published pins
-//   kindFilter      the pin property that gets one checkbox per value
+//   kindFilter      returns the kind of a pin. Each kind gets one checkbox.
 //   areas           a file with likelihood areas per kind, for the kind picker
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
@@ -67,6 +67,19 @@ export const FOCUSED_MAPS = [
     matches: isRescue,
     extraLayers: ["encounters"],
     pinList: true,
+    splitZoom: 6,
+  },
+  {
+    id: "random-encounters",
+    label: "Random encounters",
+    tagline: "Ambushes, traps, survivors and more.",
+    title: "Days Gone Random Encounters Map",
+    description: "Days Gone random encounters by type: ambushes, snipers, bear traps, snares, freakers in cars, survivors and hostages, with the spawn conditions known for each spot.",
+    icon: { type: "random_encounter", title: "Exploding Car Ambush" },
+    matches: (marker) => marker.type === "random_encounter",
+    extraLayers: ["encounters"],
+    kindFilter: randomEncounterLabel,
+    intro: "Spots where an encounter can happen. Not every spot is active each time you pass.",
     splitZoom: 6,
   },
   {
@@ -125,7 +138,7 @@ export const FOCUSED_MAPS = [
     icon: { type: "animal_spawn", animal: "Deer" },
     matches: (marker) => marker.type === "animal_spawn",
     layer: "animals",
-    kindFilter: "animal",
+    kindFilter: (marker) => marker.animal,
     areas: "animal-areas",
     intro: "Pins are exact spots. Pick an animal to shade the areas where it can roam.",
     splitZoom: 6,
