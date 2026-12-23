@@ -1,3 +1,5 @@
+import { matchRank, searchTerm } from "../../../core/search-text.js";
+
 // Named places, from the game's own place names and map markers.
 //   level        0 regions, 1 camps and big towns, 2 checkpoints, ambush camps and main landmarks, 3 smaller places, 4 minor ones
 //   aliases      other names that the search finds
@@ -157,19 +159,11 @@ export function nearestPlace({ x, y }) {
   return nearest;
 }
 
-const plain = (text) => text.toLocaleLowerCase("en").replace(/[^a-z0-9]+/g, " ").replace(/ s\b/g, "s").trim();
-
-// The best matches first: names that start with the text, then names with a word that does, then the rest.
+// The best matches first.
 export function findPlaces(text, limit = 6) {
-  const term = plain(text);
+  const term = searchTerm(text);
   if (term.length < 2) return [];
-  const rank = (name) => {
-    const words = plain(name);
-    if (words.startsWith(term)) return 0;
-    if (words.includes(` ${term}`)) return 1;
-    return words.includes(term) ? 2 : Infinity;
-  };
-  return PLACES.map((place) => ({ place, score: Math.min(rank(place.name), ...(place.aliases ?? []).map(rank)) }))
+  return PLACES.map((place) => ({ place, score: Math.min(...[place.name, ...(place.aliases ?? [])].map((name) => matchRank(name, term))) }))
     .filter(({ score }) => score < Infinity)
     .sort((a, b) => a.score - b.score || a.place.level - b.place.level || a.place.name.localeCompare(b.place.name))
     .slice(0, limit)

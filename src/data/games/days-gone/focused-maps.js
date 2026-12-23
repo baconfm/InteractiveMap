@@ -36,7 +36,7 @@ export const FOCUSED_MAPS = [
   {
     id: "collectibles",
     label: "Collectibles",
-    tagline: "Tick them off as you find them.",
+    tagline: "Tick off what you've found and see what's left.",
     title: "Days Gone Collectibles Map",
     description: "Every Days Gone collectible on one map: historical markers, NERO Intel, injectors, IPCA Tech, characters, tourism, sermons and cairns. Tick them off as you go.",
     icon: { type: "collectible_injector", title: "NERO Injector" },
@@ -47,7 +47,7 @@ export const FOCUSED_MAPS = [
   {
     id: "hordes",
     label: "Hordes",
-    tagline: "Dens, feeding and water spots. Tick off your kills.",
+    tagline: "When each one appears, its size, and where it sleeps, eats and drinks.",
     title: "Days Gone Horde Map",
     description: "40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them.",
     icon: { type: "horde", title: "Horde" },
@@ -60,7 +60,7 @@ export const FOCUSED_MAPS = [
   {
     id: "survivors",
     label: "Survivors",
-    tagline: "Survivors and hostages to rescue.",
+    tagline: "Everyone you can rescue, and when they can show up.",
     title: "Days Gone Survivors Map",
     description: "Where to find survivors and hostages in Days Gone, with the spawn conditions known for each spot.",
     icon: { type: "random_encounter", title: "Survivor" },
@@ -72,7 +72,7 @@ export const FOCUSED_MAPS = [
   {
     id: "random-encounters",
     label: "Random encounters",
-    tagline: "Ambushes, traps, survivors and more.",
+    tagline: "Ambushes, traps and rescues, and when they can happen.",
     title: "Days Gone Random Encounters Map",
     description: "Days Gone random encounters by type: ambushes, snipers, bear traps, snares, freakers in cars, survivors and hostages, with the spawn conditions known for each spot.",
     icon: { type: "random_encounter", title: "Exploding Car Ambush" },
@@ -96,7 +96,7 @@ export const FOCUSED_MAPS = [
   {
     id: "crafting",
     label: "Crafting",
-    tagline: "Pick a recipe, see only its ingredients.",
+    tagline: "Pick a recipe and see the best places to gather for it.",
     title: "Days Gone Crafting Materials Map",
     description: "Pick a Days Gone recipe, such as a Molotov or Pipe Bomb, and see where its ingredients are and the best spots to gather them all.",
     icon: { type: "loot_item", title: "Molotov" },
@@ -108,7 +108,7 @@ export const FOCUSED_MAPS = [
   {
     id: "herbs",
     label: "Herbs",
-    tagline: "Plants, mushrooms, berries and saplings.",
+    tagline: "Plants, mushrooms and berries, sorted by species.",
     title: "Days Gone Herbs Map",
     description: "Days Gone plants, mushrooms, berries and cedar saplings by species.",
     icon: { type: "collectible_plant", title: "Plant", kindIcon: true },
@@ -132,7 +132,7 @@ export const FOCUSED_MAPS = [
   {
     id: "animals",
     label: "Animals",
-    tagline: "Deer, wolves, bears, cougars and crows.",
+    tagline: "Exact spots, how many can spawn, and where each animal roams.",
     title: "Days Gone Animals Map",
     description: "Where to find animals in Days Gone: likely areas for deer, wolves, bears, cougars and Runners, and exact spots for crows, Criers, deer crossings and hunts, with their spawn conditions.",
     icon: { type: "animal_spawn", animal: "Deer" },

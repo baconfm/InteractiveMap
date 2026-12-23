@@ -68,9 +68,9 @@ function extraPinCount(map) {
 
 // The full map leads the page. The focused maps are small links below it.
 export function startPage(html) {
-  const cards = FOCUSED_MAPS.map((map) => `          <a class="map-card" href="${map.path}" data-map-card="${map.id}" title="${escapeHtml(map.tagline)}">
+  const cards = FOCUSED_MAPS.map((map) => `          <a class="map-card" href="${map.path}" data-map-card="${map.id}">
             ${cardIcon(map)}
-            <strong>${escapeHtml(map.label)}</strong>
+            <span class="map-card__text"><strong>${escapeHtml(map.label)}</strong><small>${escapeHtml(map.tagline)}</small></span>
             ${cardCount(map)}
           </a>`).join("\n");
   return replaceOnce(html, /<!-- maps:start -->[\s\S]*<!-- maps:end -->/, `<!-- maps:start -->
