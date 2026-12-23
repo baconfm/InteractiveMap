@@ -9244,7 +9244,7 @@
     },
     {
       "id": "game-checkpoint-1231",
-      "title": "NERO Checkpoint",
+      "title": "Santiam Tunnel NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1231 is here.",
       "position": {
@@ -9255,7 +9255,7 @@
     },
     {
       "id": "game-checkpoint-1301",
-      "title": "NERO Checkpoint",
+      "title": "Old Sawmill NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1301 is here.",
       "position": {

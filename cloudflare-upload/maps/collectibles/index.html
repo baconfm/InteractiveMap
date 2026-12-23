@@ -85,7 +85,7 @@
             </div>
             <div class="map-legend__buttons">
               <button id="cluster-settings-toggle" class="map-legend__collapse" type="button" aria-expanded="false" aria-controls="cluster-settings" aria-label="Filter settings" title="Filter settings">⚙</button>
-              <button id="legend-toggle" class="map-legend__collapse" type="button" aria-expanded="true" aria-controls="map-legend-search map-legend-items">Hide</button>
+              <button id="legend-toggle" class="map-legend__collapse" type="button" aria-expanded="true" aria-controls="map-legend">Hide</button>
             </div>
           </div>
           <div id="cluster-settings" class="cluster-settings" hidden>
@@ -94,10 +94,15 @@
             <label for="cluster-zoom">Split item pins at <output id="cluster-zoom-value">95%</output> of maximum zoom</label>
             <input id="cluster-zoom" type="range" min="15" max="100" step="1" value="95" />
           </div>
-          <div id="focused-tools" class="focused-tools" hidden></div>
           <label id="map-legend-search" class="map-legend__search">
-            <input id="legend-search-input" type="search" aria-label="Search items" placeholder="Search items…" autocomplete="off" />
+            <input id="legend-search-input" type="search" aria-label="Search items or places" placeholder="Search items or places…" autocomplete="off" />
           </label>
+          <div id="place-results" class="place-results" aria-label="Places" role="group" hidden></div>
+          <label class="map-legend__item map-legend__names">
+            <input id="place-names-toggle" type="checkbox" checked />
+            <span>Show location names</span>
+          </label>
+          <div id="focused-tools" class="focused-tools" hidden></div>
           <section id="map-legend-location-filters" class="map-legend__group" hidden>
             <h2 id="map-locations-heading">Map locations</h2>
             <label class="map-legend__item">

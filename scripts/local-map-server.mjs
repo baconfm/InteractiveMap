@@ -79,6 +79,8 @@ async function largeRemovals(dataPath, snapshot) {
   });
 }
 
+const readVersion = async (dataPath) => JSON.parse(await readFile(dataPath, "utf8").catch(() => "{}")).generatedAt;
+
 async function publish(request, response, allowRemovals) {
   let raw = "";
   for await (const chunk of request) {
@@ -86,7 +88,7 @@ async function publish(request, response, allowRemovals) {
     if (raw.length > 15_000_000) return send(response, 413, JSON.stringify({ error: "Map data is too large to publish." }));
   }
   try {
-    const snapshot = JSON.parse(raw);
+    const { loadedVersion, ...snapshot } = JSON.parse(raw);
     if (["publishedLootMarkers", "allLootMarkers", "mapLocations", "mapLines", "routeMarkers"].some((name) => !Array.isArray(snapshot[name]))) {
       throw new Error("The editor did not provide valid map data.");
     }
@@ -98,6 +100,8 @@ async function publish(request, response, allowRemovals) {
       lootMarkers: publishedLootMarkers,
     };
     const dataPath = join(projectRoot, "assets/games/days-gone/published-map.json");
+    const currentVersion = await readVersion(dataPath);
+    if (currentVersion && loadedVersion !== currentVersion) return send(response, 409, JSON.stringify({ error: "The map files changed after this editor was opened. Reload the page, then publish again. Nothing was published." }));
     const removals = allowRemovals ? [] : await largeRemovals(dataPath, cleanedSnapshot);
     if (removals.length) return send(response, 409, JSON.stringify({ error: `This publish would delete ${removals.join(", ")}. Nothing was published.`, removals }));
     await mkdir(dirname(dataPath), { recursive: true });
@@ -111,7 +115,7 @@ async function publish(request, response, allowRemovals) {
       run("git", ["commit", "-m", "Update Days Gone regional map data"]);
       run("git", ["push", "origin", "main"]);
     }
-    send(response, 200, JSON.stringify({ markerCount: publishedLootMarkers.length }));
+    send(response, 200, JSON.stringify({ markerCount: publishedLootMarkers.length, version: await readVersion(dataPath) }));
   } catch (error) {
     send(response, 500, JSON.stringify({ error: error.stderr?.trim() || error.message || "Could not publish map data." }));
   }

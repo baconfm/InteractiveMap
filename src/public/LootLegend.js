@@ -24,8 +24,6 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   const toggle = document.querySelector("#legend-toggle");
   const showAll = document.querySelector("#legend-show-all");
   const hideAll = document.querySelector("#legend-hide-all");
-  const actions = document.querySelector(".map-legend__actions");
-  const search = document.querySelector("#map-legend-search");
   const locationFilters = document.querySelector("#map-legend-location-filters");
   const searchInput = document.querySelector("#legend-search-input");
   let markers = [];
@@ -155,10 +153,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   toggle?.addEventListener("click", () => {
     // On phones the panel covers the map, so MapApplication closes it instead.
     if (window.matchMedia("(max-width: 640px)").matches) return;
-    const collapse = !itemsRoot.hidden;
-    itemsRoot.hidden = collapse;
-    search.hidden = collapse;
-    actions.hidden = collapse;
+    const collapse = document.querySelector("#map-legend").classList.toggle("is-collapsed");
     toggle.setAttribute("aria-expanded", String(!collapse));
     toggle.textContent = collapse ? "Show" : "Hide";
   });

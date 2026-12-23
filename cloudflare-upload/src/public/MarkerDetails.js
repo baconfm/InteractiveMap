@@ -2,6 +2,7 @@ import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
 import { hasLegendRow, herbFor, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { nearestPlace } from "../data/games/days-gone/places.js";
 
 function isYouTubeUrl(value) {
   try {
@@ -10,6 +11,13 @@ function isYouTubeUrl(value) {
   } catch {
     return false;
   }
+}
+
+// Says where the pin is when nothing else does. Camps and checkpoints already carry the name of their place.
+function nearHint(marker, note) {
+  if (["camp", "ambush_camp", "nero_checkpoint"].includes(marker.type) || (note && marker.type !== "random_encounter")) return "";
+  const place = nearestPlace(marker.position);
+  return place ? `Near ${place.name}.` : "";
 }
 
 export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIcon, getActions, onSelect }) {
@@ -102,7 +110,8 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
         if (marker.randomEncounters) description.append(summarySection("Random encounters", [`Random encounter ×${marker.randomEncounters}`], "marker-details__chips--encounters"));
         if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => `${locationLabels[type] ?? type} ×${count}`)));
       } else {
-        description.textContent = [place && `${place[0].toUpperCase()}${place.slice(1)}.`, herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker)].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
+        const note = herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker);
+        description.textContent = [place ? `${place[0].toUpperCase()}${place.slice(1)}.` : nearHint(marker, note), note].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
       }
       const attachments = Array.isArray(marker.photos) ? marker.photos : [];
       photos.replaceChildren(...attachments.map((url, index) => {

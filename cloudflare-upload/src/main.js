@@ -372,22 +372,27 @@ function moveLootMarker(marker, event) {
   window.addEventListener("pointerup", finish, { once: true });
 }
 
+// The version of published-map.json this editor started from. The server refuses a publish over a newer one.
+let loadedVersion;
+
 async function initializeLootMarkers() {
   try {
     const response = await fetch(new URL("../assets/games/days-gone/published-map.json", import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Clean loot baseline could not be loaded.");
     const snapshot = await response.json();
+    loadedVersion = snapshot.generatedAt;
+    const history = await fetch(new URL("./data/games/days-gone/replaced-values.json", import.meta.url), { cache: "no-store" }).then((result) => result.json());
     const markers = (Array.isArray(snapshot.allLootMarkers)
       ? snapshot.allLootMarkers
       : snapshot.publishedLootMarkers)?.map((marker) => ({ ...marker, title: canonicalLootItemName(marker.title) }));
     if (!Array.isArray(markers)) throw new Error("Clean loot baseline is invalid.");
     // A browser without saved locations or lines starts from the copy on disk instead of empty.
     markerStore.seed(snapshot.routeMarkers);
-    const fromDisk = mapLocationStore.syncWithDisk(snapshot.mapLocations);
+    const fromDisk = mapLocationStore.syncWithDisk(snapshot.mapLocations, history.locations);
     mapLineStore.seed(snapshot.mapLines);
     mapLineLayer.render(mapLineStore.getAll());
     saveState.textContent = "Autosave on";
-    lootStore = new MapMarkerOverrides("days-gone-loot-item-overrides-v2", markers);
+    lootStore = new MapMarkerOverrides("days-gone-loot-item-overrides-v2", markers, { replaced: history.loot, removed: history.removedLoot });
     lootStore.subscribe((markers, change) => {
       renderLootMarkers();
       if (change !== "move") renderToolbox();
@@ -401,7 +406,11 @@ async function initializeLootMarkers() {
     renderToolbox();
     lootEditor.export.disabled = false;
     document.querySelector("#map-status").textContent = `Clean loot baseline loaded · ${markers.length} markers`;
-    if (fromDisk.added || fromDisk.updated) saveState.textContent = `From the project files: ${fromDisk.added} new and ${fromDisk.updated} updated locations`;
+    const news = [
+      (fromDisk.added || fromDisk.updated) && `${fromDisk.added} new and ${fromDisk.updated} updated locations`,
+      lootStore.updatedFromDisk && `${lootStore.updatedFromDisk} updated loot pins`,
+    ].filter(Boolean);
+    if (news.length) saveState.textContent = `From the project files: ${news.join(", ")}`;
   } catch (error) {
     lootEditor.count.value = "Loot data unavailable";
     document.querySelector("#map-status").textContent = "Clean loot baseline failed to load";
@@ -617,7 +626,7 @@ async function restoreMapBackup(file) {
   if (!window.confirm(`Replace the map in this editor with the backup?\n\nNow: ${summary(current)}\nBackup: ${summary(backup)}\n\nThe current map is downloaded first.`)) return;
   saveMapBackup();
   const lootKey = lootStore.storageKey;
-  const keys = [lootKey, `${lootKey}:manual`, mapLocationStore.storageKey, markerStore.storageKey, mapLineStore.storageKey];
+  const keys = [lootKey, `${lootKey}:manual`, `${lootKey}:bases`, mapLocationStore.storageKey, markerStore.storageKey, mapLineStore.storageKey];
   const previous = keys.map((key) => [key, localStorage.getItem(key)]);
   try {
     lootStore.replaceAll(backup.allLootMarkers);
@@ -714,7 +723,7 @@ publishMapButton.addEventListener("click", async () => {
   saveState.textContent = "Publishing to GitHub…";
   try {
     const snapshot = getMapSnapshot();
-    const body = JSON.stringify(snapshot);
+    const body = JSON.stringify({ ...snapshot, loadedVersion });
     const send = (path) => fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body });
     let response = await send("/api/publish");
     let result = await response.json();
@@ -726,7 +735,9 @@ publishMapButton.addEventListener("click", async () => {
       result = await response.json();
     }
     if (!response.ok) throw new Error(result.error || "Publish failed.");
+    loadedVersion = result.version;
     mapLocationStore.rememberDisk(snapshot.mapLocations);
+    lootStore.markPublished(snapshot.publishedLootMarkers);
     saveState.textContent = `Published ${result.markerCount} markers`;
   } catch (error) {
     saveState.textContent = error.message;

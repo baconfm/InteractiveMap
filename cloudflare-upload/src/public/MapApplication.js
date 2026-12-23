@@ -15,6 +15,8 @@ import { createMapSwitcher } from "./MapSwitcher.js";
 import { createMarkerDetails } from "./MarkerDetails.js";
 import { createLoadingNote } from "./loading-note.js";
 import { createAreaLayer } from "./area-layer.js";
+import { createPlaceNames } from "./place-names.js";
+import { createPlaceSearch } from "./place-search.js";
 import { loadAreas, loadOptionalLayer, loadPublishedMap } from "./published-markers.js";
 import { OPTIONAL_LAYERS } from "../data/games/days-gone/optional-layers.js";
 import { recipeResources } from "./recipe-spots.js";
@@ -25,6 +27,8 @@ const tileTemplateUrl = (template) => assetUrl(template.replace("{x}", "tile-col
 
 // Share of the maximum zoom where area clusters open into item pins.
 const DEFAULT_SPLIT_PERCENT = 0.5;
+
+const PLACE_NAMES_SETTING = "days-gone-place-names-v1";
 
 const LOCATION_FILTERS = [
   ["camp", "Camps"],
@@ -163,7 +167,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   };
   mobileFiltersToggle?.addEventListener("click", () => setFiltersOpen(!mapLegend.classList.contains("is-mobile-open")));
   const legendToggle = document.querySelector("#legend-toggle");
-  const updateLegendToggle = () => { legendToggle.textContent = phoneLayout.matches ? "Show map" : document.querySelector("#map-legend-items").hidden ? "Show" : "Hide"; };
+  const updateLegendToggle = () => { legendToggle.textContent = phoneLayout.matches ? "Show map" : mapLegend.classList.contains("is-collapsed") ? "Show" : "Hide"; };
   updateLegendToggle();
   phoneLayout.addEventListener("change", updateLegendToggle);
   legendToggle.addEventListener("click", () => { if (phoneLayout.matches) setFiltersOpen(false); });
@@ -186,6 +190,25 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     },
   });
   if (isMobile) engine.onPointerMove = undefined;
+
+  const placeNames = createPlaceNames(engine.layers.register({ id: "place-names", zIndex: 5 }), map.size);
+  const placeNamesToggle = document.querySelector("#place-names-toggle");
+  placeNamesToggle.checked = readSetting(PLACE_NAMES_SETTING) !== "off";
+  placeNames.setShown(placeNamesToggle.checked);
+  placeNamesToggle.addEventListener("change", () => {
+    placeNames.choose();
+    placeNames.setShown(placeNamesToggle.checked);
+    writeSetting(PLACE_NAMES_SETTING, placeNamesToggle.checked ? "on" : "off");
+  });
+  createPlaceSearch({
+    onSelect: (place) => {
+      setFiltersOpen(false);
+      details.hide();
+      placeNames.choose(place);
+      engine.centerOn(place, place.level === 0 ? 0.4 : Math.max(engine.camera.zoom, 1.5), { insets: coveredArea() });
+    },
+    onClear: () => placeNames.choose(),
+  });
 
   const lootLayer = new MapMarkerLayer(engine.layers.get("annotations"), map.size, {
     renderIcon,
@@ -324,6 +347,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       renderPins();
     },
   });
+  const updatePlaceNames = () => placeNames.update(engine.camera.zoom, lootLayer.laidOutMarkers);
   const isEncounterShown = (marker) => showRandomEncounters && randomEncountersToggle?.checked && visibleEncounterKinds.has(randomEncounterKind(marker));
   const isKindShown = (marker) => !hiddenKinds.has(focusedMap?.kindFilter?.(marker));
   const isPinShown = (marker) => {
@@ -340,6 +364,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       ...animals,
     ];
     lootLayer.render(pins);
+    updatePlaceNames();
     if (!dataLoaded) return;
     const total = publishedMarkers.length + locationMarkers.filter(({ type }) => type !== "fast_travel_arrival").length + animals.length;
     const { spawn } = legend.getState();
@@ -470,6 +495,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     clusterZoomValue.textContent = `${clusterZoomInput.value}%`;
     writeSetting("days-gone-public-cluster-split-percent-v3", String(percent));
     lootLayer.setClusterBelowZoom(APP_CONFIG.camera.maxZoom * percent);
+    updatePlaceNames();
   });
   // Opens the pin, the pins or the tools this link or map is about.
   const openStartView = () => {
@@ -484,7 +510,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   if (focusedMap) {
     document.querySelector("#map-legend-eyebrow").hidden = true;
     document.querySelector("#map-legend-title").textContent = focusedMap.label;
-    document.querySelector("#map-legend-search").hidden = !hasLootRows;
+    if (!hasLootRows) Object.assign(document.querySelector("#legend-search-input"), { placeholder: "Search places…", ariaLabel: "Search places" });
     document.querySelector(".map-legend__actions").hidden = !hasLootRows;
     if (mobileFiltersToggle) mobileFiltersToggle.textContent = focusedMap.pinList ? "List" : focusedMap.recipes ? "Recipes" : "Filters";
     if (focusedMap.splitZoom) [clusterZoomInput, document.querySelector('label[for="cluster-zoom"]')].forEach((element) => { element.hidden = true; });
@@ -508,6 +534,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     locationLayer.setZoom(camera.zoom);
     overlayLayer.setZoom(camera.zoom);
     lootLayer.setView(camera, engine.getViewportSize());
+    updatePlaceNames();
   };
   bindControls(engine);
   engine.mount();

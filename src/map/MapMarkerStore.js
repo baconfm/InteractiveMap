@@ -23,12 +23,12 @@ export class MapMarkerStore {
   }
 
   // Brings in pins and changes that were made in the project files. Returns how many.
-  syncWithDisk(disk) {
+  syncWithDisk(disk, replaced) {
     if (!Array.isArray(disk)) return { added: 0, updated: 0 };
     this.seed(disk);
     let result = { added: 0, updated: 0 };
     if (this.hasSavedData) {
-      const { markers, added, updated } = mergeDiskUpdates({ saved: this.markers, disk, base: this.readDiskCopy() });
+      const { markers, added, updated } = mergeDiskUpdates({ saved: this.markers, disk, base: this.readDiskCopy(), replaced });
       result = { added, updated };
       if (added || updated) {
         localStorage.setItem(`${this.storageKey}:before-update`, JSON.stringify(this.markers));

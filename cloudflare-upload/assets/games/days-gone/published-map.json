@@ -761,7 +761,7 @@
     },
     {
       "id": "game-checkpoint-0980",
-      "title": "NERO Checkpoint",
+      "title": "Marion Forks Tunnel NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 0980 is here.",
       "position": {
@@ -772,7 +772,7 @@
     },
     {
       "id": "game-checkpoint-1788",
-      "title": "NERO Checkpoint",
+      "title": "Iron Butte Pass NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1788 is here.",
       "position": {
@@ -783,7 +783,7 @@
     },
     {
       "id": "game-checkpoint-0820",
-      "title": "NERO Checkpoint",
+      "title": "Little Bear Lake NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 0820 is here.",
       "position": {
@@ -794,7 +794,7 @@
     },
     {
       "id": "game-checkpoint-1682",
-      "title": "NERO Checkpoint",
+      "title": "Volcanic Legacy Scenic Byway NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1682 is here.",
       "position": {
@@ -805,7 +805,7 @@
     },
     {
       "id": "game-checkpoint-1683",
-      "title": "NERO Checkpoint",
+      "title": "Spruce Lake NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1683 is here.",
       "position": {
@@ -816,7 +816,7 @@
     },
     {
       "id": "game-checkpoint-0805",
-      "title": "NERO Checkpoint",
+      "title": "Chemult Community College NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 0805 is here.",
       "position": {
@@ -827,7 +827,7 @@
     },
     {
       "id": "game-checkpoint-1685",
-      "title": "NERO Checkpoint",
+      "title": "Pillette Bridge NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1685 is here.",
       "position": {
@@ -838,7 +838,7 @@
     },
     {
       "id": "game-checkpoint-1231",
-      "title": "NERO Checkpoint",
+      "title": "Santiam Tunnel NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1231 is here.",
       "position": {
@@ -849,7 +849,7 @@
     },
     {
       "id": "game-checkpoint-1301",
-      "title": "NERO Checkpoint",
+      "title": "Old Sawmill NERO Checkpoint",
       "type": "nero_checkpoint",
       "note": "Mobile Medical Unit Recording - 1301 is here.",
       "position": {
@@ -219539,5 +219539,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-23T15:25:47.778Z"
+  "generatedAt": "2026-12-23T15:41:34.690Z"
 }
