@@ -434,25 +434,26 @@ button, output { font: inherit; }
 }
 
 /* Start page */
-.start-page { min-height: 100vh; margin: 0; color: #edf0e9; background: linear-gradient(rgb(11 16 14 / 72%), #0b100e 92%), url("assets/games/days-gone/map/days-gone-world-map-overview.webp") center 22% / cover no-repeat #0b100e; }
-.start-page__content { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: clamp(36px, 9vh, 96px) 0 40px; }
-.start-page h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.05; }
-.start-page__header p { margin: 10px 0 26px; color: #dce2d7; font-size: 1.1rem; }
-.full-map-card { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; min-height: 250px; padding: 24px; color: #fff; background: linear-gradient(rgb(11 16 14 / 5%) 25%, rgb(11 16 14 / 88%)), url("assets/games/days-gone/map/days-gone-world-map-overview.webp") 46% 46% / 135% auto no-repeat #18231b; border: 2px solid #e3b746; border-radius: 8px; box-sizing: border-box; text-decoration: none; }
+.start-page { min-height: 100vh; margin: 0; color: #edf0e9; background: radial-gradient(120% 70% at 50% 0, #24332a, #0f1512 75%) no-repeat #0f1512; }
+.start-page__content { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: clamp(28px, 6vh, 72px) 0 32px; }
+.start-page h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
+.start-page__header p { margin: 8px 0 20px; color: #dce2d7; font-size: 1.1rem; }
+.full-map-card { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; min-height: 250px; padding: 24px; color: #fff; background: linear-gradient(rgb(11 16 14 / 0%) 25%, rgb(11 16 14 / 90%) 62%, rgb(11 16 14 / 97%)), url("assets/photos/full-map-preview.webp") center / cover no-repeat #18231b; border: 2px solid #e3b746; border-radius: 8px; box-sizing: border-box; text-decoration: none; }
 .full-map-card:hover, .full-map-card:focus-visible { outline: 3px solid #f3d375; outline-offset: 2px; }
 .full-map-card__text { display: grid; gap: 4px; text-shadow: 0 1px 4px #000; }
 .full-map-card__text strong { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; }
 .full-map-card__text .map-card__count { color: #f3d375; font-size: 0.95rem; }
 .full-map-card__button { flex: none; padding: 14px 24px; color: #182018; background: #e3b746; border-radius: 5px; font-size: 1.05rem; font-weight: 800; }
 .full-map-card:hover .full-map-card__button { background: #f1c85e; }
-.map-cards__heading { margin: 26px 0 10px; color: #dce2d7; font-size: 1rem; }
-.map-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.map-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 9px; min-height: 48px; padding: 6px 11px; color: #edf0e9; background: rgb(16 24 18 / 90%); border: 1px solid #3d4a3e; border-radius: 5px; box-sizing: border-box; text-decoration: none; }
+.map-cards__heading { margin: 0 0 2px; color: #f3d375; font-size: 1rem; }
+.map-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.map-cards__group { display: grid; grid-template-rows: auto; grid-auto-rows: 1fr; gap: 7px; }
+.map-card { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 54px; padding: 6px 14px; color: #edf0e9; background: rgb(16 24 18 / 90%); border: 1px solid #3d4a3e; border-radius: 5px; box-sizing: border-box; text-decoration: none; }
 .map-card:hover, .map-card:focus-visible { background: #223025; border-color: #e3b746; outline: none; }
-.map-card__icon { display: grid; width: 28px; height: 28px; place-items: center; }
-.map-card__icon svg, .map-card__icon img { width: 28px; height: 28px; object-fit: contain; }
+.map-card__icon { display: grid; width: 32px; height: 32px; place-items: center; }
+.map-card__icon svg, .map-card__icon img { width: 32px; height: 32px; object-fit: contain; }
 .map-card__text { display: grid; gap: 2px; }
-.map-card strong { font-size: 0.88rem; line-height: 1.2; }
+.map-card strong { font-size: 0.95rem; line-height: 1.2; }
 .map-card small { color: #b9c3b4; font-size: 0.76rem; line-height: 1.3; }
 .map-card__count { color: #c4cdc0; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
 .start-page__links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 28px; }
@@ -482,6 +483,40 @@ button, output { font: inherit; }
 .area-scale__item { display: inline-flex; align-items: center; gap: 6px; }
 .area-scale__swatch { width: 14px; height: 14px; border: 1px solid #182018; border-radius: 3px; }
 .area-layer { display: block; }
+.spawn-cell { position: absolute; box-sizing: border-box; border: var(--line, 4px) solid #fff; box-shadow: 0 0 0 var(--line, 4px) #161d18; }
+.spawn-cell[hidden] { display: none; }
+.spawn-times button[aria-pressed="true"] { color: #182018; background: #e3b746; border-color: #f3d375; font-weight: 800; }
+.spawn-scale__bar { height: 12px; border: 1px solid #182018; border-radius: 3px; }
+.spawn-scale__ends { display: flex; justify-content: space-between; margin-top: -2px; color: #edf0de; font-size: 0.74rem; }
+.spawn-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-top: 1px solid rgb(237 240 222 / 14%); }
+.spawn-row .map-legend__icon { width: 28px; height: 28px; }
+.spawn-row b { font-size: 0.86rem; }
+.spawn-row small { display: block; margin-top: 2px; color: #c8d0c1; font-size: 0.74rem; line-height: 1.35; }
+.spawn-row__scale { margin-left: 9px; color: #c8d0c1; font-size: 0.72rem; }
+.spawn-row__bar { position: relative; display: inline-block; width: 84px; height: 8px; border: 1px solid #182018; border-radius: 3px; vertical-align: middle; }
+.spawn-row__bar::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: clamp(0px, calc(var(--heat) - 2px), 80px); width: 4px; box-sizing: border-box; background: #fff; border: 1px solid #182018; border-radius: 2px; }
+.spawn-row b.is-chosen { color: #f5d77f; }
+.spawn-row--spot { width: 100%; padding-inline: 0; color: inherit; background: none; border-width: 1px 0 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer; }
+.spawn-row--spot:hover b, .spawn-row--spot:focus-visible b { text-decoration: underline; }
+.spawn-section { margin: 10px 0 5px; color: #aeb8a8; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.spawn-heading { display: flex; align-items: center; justify-content: space-between; min-height: 30px; font-size: 0.86rem; }
+.spawn-clear { min-height: 30px; padding: 0 10px; color: #edf0de; background: #202b22; border: 1px solid #55644f; border-radius: 3px; font: inherit; font-size: 0.76rem; cursor: pointer; }
+.spawn-units { display: grid; gap: 8px; }
+.spawn-units__group { display: flex; flex-wrap: wrap; gap: 5px; }
+.focused-tool .spawn-units__group h2 { flex-basis: 100%; margin: 0; }
+.spawn-unit { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 2px 9px 2px 5px; color: #edf0de; background: #202b22; border: 1px solid #3d4a3e; border-radius: 16px; font: inherit; font-size: 0.76rem; cursor: pointer; }
+.spawn-unit .map-legend__icon { width: 24px; height: 24px; }
+.spawn-unit:hover { border-color: #e3b746; }
+.spawn-unit[aria-pressed="true"] { color: #182018; background: #e3b746; border-color: #f3d375; font-weight: 700; }
+.spawn-check { display: flex; align-items: center; gap: 9px; min-height: 32px; font-size: 0.8rem; cursor: pointer; }
+.spawn-check[hidden] { display: none; }
+.spawn-check input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #d4a83e; }
+.map-legend .spawn-times { margin-top: 0; padding-top: 0; border-top: 0; }
+.spawn-strength { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 34px; font-size: 0.8rem; }
+.spawn-strength input { width: 100%; accent-color: #d4a83e; }
+.spawn-sources summary { min-height: 30px; font-size: 0.8rem; font-weight: 700; line-height: 30px; cursor: pointer; }
+.map-legend > .focused-tools:has(.spawn-units) { flex-shrink: 1; min-height: 0; overflow-y: auto; }
+.spawn-note { margin: 6px 0 0; color: #b9c3b3; font-size: 0.74rem; }
 .focused-tool__note { margin: 0; color: #b9c3b3; font-size: 0.74rem; line-height: 1.4; }
 .focused-progress__text { font-size: 0.95rem; }
 .focused-progress__bar { width: 100%; height: 8px; accent-color: #83b977; }
@@ -539,11 +574,9 @@ button, output { font: inherit; }
 @media (max-width: 640px) {
   .start-page__content { padding-top: 24px; }
   .start-page__header p { margin: 6px 0 16px; font-size: 1rem; }
-  .full-map-card { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 14px; min-height: 270px; padding: 18px; background-size: auto, 175% auto; }
+  .full-map-card { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 14px; min-height: 310px; padding: 18px; }
   .full-map-card__button { padding: 15px; text-align: center; }
-  .map-cards__heading { margin: 20px 0 8px; }
-  .map-cards { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .map-card strong { font-size: 0.95rem; }
+  .map-cards { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .map-card small { font-size: 0.82rem; }
 
   .map-app--public .top-bar { gap: 8px; padding: 0 12px; }
@@ -570,6 +603,10 @@ button, output { font: inherit; }
   .map-app--public .marker-details__actions button { min-height: 44px; font-size: 0.92rem; }
   .map-app--public .map-legend__collapse, .map-app--public .map-legend__actions button { min-height: 44px; padding: 0 14px; font-size: 0.88rem; }
   .map-app--public .map-legend__search input { min-height: 44px; font-size: 1rem; }
+  .map-app--public .map-legend:has(.spawn-units) .map-legend__heading { position: sticky; z-index: 2; top: -14px; margin: -14px -16px 0; padding: 14px 16px 8px; background: #0a0f0c; }
+  .map-app--public .spawn-check, .map-app--public .spawn-sources summary { min-height: 40px; line-height: 40px; font-size: 0.92rem; }
+  .map-app--public .spawn-check { line-height: 1.3; }
+  .map-app--public .spawn-unit { min-height: 38px; font-size: 0.84rem; }
   .map-app--public .map-legend__heading strong { font-size: 1.1rem; }
   .map-app--public .map-legend__item { grid-template-columns: 20px 28px 1fr auto; min-height: 44px; gap: 10px; }
   .map-app--public .map-legend__item.map-legend__names { grid-template-columns: 20px 1fr; }

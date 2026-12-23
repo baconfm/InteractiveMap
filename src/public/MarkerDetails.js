@@ -2,6 +2,7 @@ import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
 import { hasLegendRow, herbFor, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { spawnRows } from "./spawn-details.js";
 import { nearestPlace } from "../data/games/days-gone/places.js";
 
 function isYouTubeUrl(value) {
@@ -55,6 +56,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
     horde_feeding: "Horde feeding spot",
     horde_water: "Horde water spot",
     random_encounter: "Random encounter",
+    spawn_area: "What can spawn here",
   };
 
   const hide = () => { panel.hidden = true; current = null; layer.select(null); onSelect?.(null); };
@@ -103,7 +105,8 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       type.textContent = label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
       title.textContent = herb?.name ?? marker.title;
       description.replaceChildren();
-      if (marker.type === "loot_cluster") {
+      if (marker.type === "spawn_area") description.append(...spawnRows(marker));
+      else if (marker.type === "loot_cluster") {
         description.append(listSettings);
         if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
         if (marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
@@ -147,6 +150,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       renderActions();
     },
     isOpen: () => !panel.hidden,
+    current: () => current,
     hide,
   };
 }

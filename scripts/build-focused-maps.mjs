@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { FOCUSED_MAPS, FULL_MAP } from "../src/data/games/days-gone/focused-maps.js";
+import { FOCUSED_MAPS, FULL_MAP, MAP_GROUPS } from "../src/data/games/days-gone/focused-maps.js";
 import { OPTIONAL_LAYERS } from "../src/data/games/days-gone/optional-layers.js";
 import { renderDaysGoneMarkerIcon } from "../src/data/games/days-gone/marker-icons.js";
 
@@ -58,7 +58,7 @@ export function focusedMapPage(template, map) {
 
 const cardIcon = (map) => `<span class="map-card__icon">${renderDaysGoneMarkerIcon(map.icon).replaceAll('src="/', 'src="')}</span>`;
 // The page adds the published pins to this number, so the card shows as many pins as the map.
-const cardCount = (map) => `<span class="map-card__count" data-map-count data-extra-pins="${extraPinCount(map)}"></span>`;
+const cardCount = (map) => map.countText ? `<span class="map-card__count">${escapeHtml(map.countText)}</span>` : `<span class="map-card__count" data-map-count data-extra-pins="${extraPinCount(map)}"></span>`;
 
 function extraPinCount(map) {
   return OPTIONAL_LAYERS.filter(({ id, merged }) => merged && (map === FULL_MAP || map.extraLayers?.includes(id)))
@@ -68,19 +68,22 @@ function extraPinCount(map) {
 
 // The full map leads the page. The focused maps are small links below it.
 export function startPage(html) {
-  const cards = FOCUSED_MAPS.map((map) => `          <a class="map-card" href="${map.path}" data-map-card="${map.id}">
-            ${cardIcon(map)}
-            <span class="map-card__text"><strong>${escapeHtml(map.label)}</strong><small>${escapeHtml(map.tagline)}</small></span>
-            ${cardCount(map)}
-          </a>`).join("\n");
+  const card = (map) => `            <a class="map-card" href="${map.path}" data-map-card="${map.id}">
+              ${cardIcon(map)}
+              <span class="map-card__text"><strong>${escapeHtml(map.label)}</strong><small>${escapeHtml(map.tagline)}</small></span>
+              ${cardCount(map)}
+            </a>`;
+  const groups = MAP_GROUPS.map(([id, label]) => `          <section class="map-cards__group">
+            <h2 class="map-cards__heading">${escapeHtml(label)}</h2>
+${FOCUSED_MAPS.filter(({ group }) => group === id).map(card).join("\n")}
+          </section>`).join("\n");
   return replaceOnce(html, /<!-- maps:start -->[\s\S]*<!-- maps:end -->/, `<!-- maps:start -->
         <a class="full-map-card" href="${FULL_MAP.path}" data-map-card="${FULL_MAP.id}">
           <span class="full-map-card__text"><strong>${escapeHtml(FULL_MAP.label)}</strong><span>${escapeHtml(FULL_MAP.tagline)}</span>${cardCount(FULL_MAP)}</span>
           <span class="full-map-card__button">Open the map</span>
         </a>
-        <h2 class="map-cards__heading">Only need one thing?</h2>
         <div class="map-cards">
-${cards}
+${groups}
         </div>
         <!-- maps:end -->`);
 }

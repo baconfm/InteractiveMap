@@ -17,6 +17,7 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 
 // The full map is at readonly/. Every other map is a view of the same pins with its own page and data file.
 // Run scripts/build-focused-maps.mjs after changing this list.
+//   group           the list on the start page that the map belongs to
 //   matches         picks the pins, for the data file and the extra layers
 //   extraLayers     layers of pins from the game files to merge in, by id from optional-layers.js
 //   pinList         lists every pin in the panel, for maps with few pins
@@ -24,6 +25,8 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   layer           shows an optional layer's file instead of published pins
 //   kindFilter      returns the kind of a pin. Each kind gets one checkbox.
 //   areas           a file with likelihood areas per kind, for the kind picker
+//   heat            a file with the areas of roaming spawns, for a heatmap of every unit
+//   countText       the text on the start page card, for maps without pins
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
 //   foundWord       the word for a ticked pin. The default is "found".
@@ -32,9 +35,13 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   splitZoom       zoom where groups open into pins. Without it, the map uses the reader's own setting.
 export const FULL_MAP = { id: "full", label: "Full map", tagline: "Every pin and every filter.", path: "readonly/", icon: { type: "loot_item", title: "Scrap" } };
 
+// The lists on the start page, in order.
+export const MAP_GROUPS = [["loot", "Loot and places"], ["spawns", "Enemies, animals and people"]];
+
 export const FOCUSED_MAPS = [
   {
     id: "collectibles",
+    group: "loot",
     label: "Collectibles",
     tagline: "Tick off what you've found and see what's left.",
     title: "Days Gone Collectibles Map",
@@ -46,8 +53,9 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "hordes",
+    group: "spawns",
     label: "Hordes",
-    tagline: "When each one appears, its size, and where it sleeps, eats and drinks.",
+    tagline: "How big they are, and where they sleep, eat and drink.",
     title: "Days Gone Horde Map",
     description: "40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them.",
     icon: { type: "horde", title: "Horde" },
@@ -59,6 +67,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "survivors",
+    group: "spawns",
     label: "Survivors",
     tagline: "Everyone you can rescue, and when they can show up.",
     title: "Days Gone Survivors Map",
@@ -73,6 +82,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "random-encounters",
+    group: "spawns",
     label: "Random encounters",
     tagline: "Ambushes, traps and rescues, and when they can happen.",
     title: "Days Gone Random Encounters Map",
@@ -86,6 +96,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "frog-jumps",
+    group: "loot",
     label: "Frog jumps",
     tagline: "Every frog jump marked so far.",
     title: "Days Gone Frog Jumps Map",
@@ -97,6 +108,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "crafting",
+    group: "loot",
     label: "Crafting",
     tagline: "Pick a recipe and see the best places to gather for it.",
     title: "Days Gone Crafting Materials Map",
@@ -109,6 +121,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "herbs",
+    group: "loot",
     label: "Herbs",
     tagline: "Plants, mushrooms and berries, sorted by species.",
     title: "Days Gone Herbs Map",
@@ -120,6 +133,7 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "growler-miniguns",
+    group: "loot",
     label: "Growler miniguns",
     tagline: "Every pickup spot for the New Game+ minigun.",
     title: "Days Gone Growler Minigun Map",
@@ -133,8 +147,9 @@ export const FOCUSED_MAPS = [
   },
   {
     id: "animals",
+    group: "spawns",
     label: "Animals",
-    tagline: "Exact spots, how many can spawn, and where each animal roams.",
+    tagline: "Exact spots, and where each animal roams.",
     title: "Days Gone Animals Map",
     description: "Where to find animals in Days Gone: likely areas for deer, wolves, bears, cougars and Runners, and exact spots for crows, Criers, deer crossings and hunts, with their spawn conditions.",
     icon: { type: "animal_spawn", animal: "Deer" },
@@ -144,6 +159,20 @@ export const FOCUSED_MAPS = [
     areas: "animal-areas",
     intro: "Pins are exact spots. Pick an animal to shade the areas where it can roam.",
     splitZoom: 6,
+  },
+  {
+    id: "spawn-heatmap",
+    group: "spawns",
+    label: "Spawn heatmap",
+    tagline: "Pick any units and see where they can appear, or meet.",
+    title: "Days Gone Spawn Heatmap",
+    description: "A heatmap of the units in Days Gone: pick any mix of animals, Freakers, Marauders and Rippers to see where they can appear or meet, and tap a spot to see everything that can spawn there.",
+    icon: { type: "spawn_area" },
+    matches: (marker) => ["random_encounter", "horde"].includes(marker.type),
+    heat: "spawn-areas",
+    countText: "18 units",
+    intro: "Where units can appear, roaming or at set spots. None of them are guaranteed. Tap or click the map to see what can spawn there, and zoom in to see the pins.",
+    splitZoom: 1.2,
   },
 ].map((map) => ({ ...map, path: `maps/${map.id}/` }));
 

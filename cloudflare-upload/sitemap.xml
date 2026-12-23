@@ -31,6 +31,9 @@
     <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/animals/</loc>
   </url>
   <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/spawn-heatmap/</loc>
+  </url>
+  <url>
     <loc>https://interactivemap.baconfmspeedruns.workers.dev/readonly/</loc>
   </url>
   <url>

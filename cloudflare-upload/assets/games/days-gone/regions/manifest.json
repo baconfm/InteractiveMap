@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T18:14:06.251Z",
+  "generatedAt": "2026-12-23T19:00:27.199Z",
   "regions": [
     {
       "id": "cascades",
@@ -99,6 +99,12 @@
       "path": "assets/games/days-gone/optional-layers/animals.json",
       "markerCount": 0,
       "locationCount": 200
+    },
+    {
+      "id": "spawn-heatmap",
+      "path": "assets/games/days-gone/regions/maps/spawn-heatmap.json",
+      "markerCount": 0,
+      "locationCount": 88
     }
   ]
 }

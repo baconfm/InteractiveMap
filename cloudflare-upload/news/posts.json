@@ -3,7 +3,7 @@
     "date": "2026-12-23",
     "title": "Christmas update",
     "body": [
-      "There's a new start page. The full map is still the main thing, and below it are smaller maps for when you only need one thing: collectibles, hordes, survivors, random encounters, frog jumps, crafting, herbs, Growler miniguns and animals.",
+      "There's a new start page. The full map is still the main thing, and below it are smaller maps for when you only need one thing: collectibles, hordes, survivors, random encounters, frog jumps, crafting, herbs, Growler miniguns, animals and a spawn heatmap.",
       "The map now has names on it: regions, camps, towns, checkpoints and landmarks, with more of them as you zoom in. You can search for a place to jump there, or turn the names off in the filters.",
       "Hordes: 40 hordes with their size, den, feeding and water spots, and when they appear. Tick off the ones you've killed.",
       "Survivors: 99 spots, sorted by what is going on: held hostage, trapped in a car or a house, or attacked on the road.",
@@ -12,6 +12,7 @@
       "Random encounters: ambushes, traps, survivors and more, with a filter for each type and what is known about when they can spawn.",
       "Growler miniguns: 36 pickup spots. They are New Game+ only.",
       "Animals: exact spots for crows, Criers, deer crossings and hunts, plus shaded areas where each animal is likely to roam.",
+      "Spawn heatmap: pick any mix of animals, Freakers and humans to see where they can appear, or where they can all meet. The colours compare places, they aren't real odds.",
       "Every icon is redrawn, so you can tell what a pin is without tapping it. The filters are sorted into groups, and each herb species has its own icon. About half of the pins come straight from the game files, including most herbs, the animals and the miniguns, and I haven't checked them all in the game yet. Some frog jumps come from an old map and are approximate. If something is off, tell me on Discord.",
       "Merry Christmas!"
     ]

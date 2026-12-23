@@ -2,6 +2,7 @@ import { DAYS_GONE_RECIPES } from "../data/games/days-gone/crafting-recipes.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { nearestPlace } from "../data/games/days-gone/places.js";
 import { AREA_LEVELS } from "./area-layer.js";
+import { createSpawnPicker } from "./spawn-picker.js";
 import { bestSpots, recipeById, recipeText } from "./recipe-spots.js";
 
 const create = (tag, className, properties = {}) => Object.assign(document.createElement(tag), { className, ...properties });
@@ -169,7 +170,7 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
 }
 
 // Builds the tools a focused map asks for, above its filters.
-export function createFocusedTools({ map, root, found, initialRecipe, initialArea, onHideFound, onSelect, onKinds, onArea, onRecipe, onSpot }) {
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onRecipe, onSpot }) {
   const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
   const progress = map.trackFound && createProgress({ found, word: map.foundWord ?? "found", onHideFound });
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
@@ -179,7 +180,8 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const updatePins = () => pins?.update(listed.filter((marker) => !hiddenKinds.has(map.kindFilter?.(marker))));
   const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
-  const tools = [intro, progress, recipes, areas, kinds, pins].filter(Boolean);
+  const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
+  const tools = [intro, progress, recipes, areas, spawns, kinds, pins].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));
   root.hidden = !tools.length;
   return {
@@ -192,6 +194,8 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
     },
     getRecipe: () => recipes?.getRecipe(),
     setAreas: (kinds) => areas?.setAreas(kinds),
+    setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
     getArea: () => areas?.getArea(),
+    getSpawns: () => spawns?.getChoice(),
   };
 }

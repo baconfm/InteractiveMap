@@ -80,6 +80,16 @@ export async function loadAreas(name) {
   return response.json();
 }
 
+// The units that random encounters bring, by pin id: { id: { units: [[unit, most at once or null], ...], maybe, note } }.
+export async function loadEncounterUnits() {
+  return (await loadAreas("encounter-units")).pins;
+}
+
+// The units at ambush camps, infestation nests and NERO checkpoints, as entries for spawnSpots().
+export async function loadUnitSpots() {
+  return (await loadAreas("unit-spots")).spots;
+}
+
 // Collectibles other than herbs can be picked up once.
 const isNamedCollectible = ({ type }) => type.startsWith("collectible_") && !["collectible_plant", "collectible_mushroom"].includes(type);
 
