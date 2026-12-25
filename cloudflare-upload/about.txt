@@ -8,6 +8,10 @@ A free fan-made map for loot, crafting materials, weapons, throwables, plants, a
 
 I speedrun, test, route, and document Days Gone. This map turns that research into something useful for everyone. [Speedrun.com profile](https://www.speedrun.com/users/BaconFM)
 
+## Credits
+
+A huge inspiration for this was [8bitterror's scavenger hunt map](https://www.beartraptavern.com/days-gone-map) and the spreadsheet. Now that being said, the data shown on this map is from manually placing loot locations and datamining Days Gone files.
+
 ## The point
 
 Find what you need. Know whether it respawns. Spend less time opening random trunks.
