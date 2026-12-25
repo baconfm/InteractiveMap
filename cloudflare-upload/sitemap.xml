@@ -31,6 +31,15 @@
     <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/animals/</loc>
   </url>
   <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/mission-loot/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/beta-map/</loc>
+  </url>
+  <url>
+    <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/dev-map/</loc>
+  </url>
+  <url>
     <loc>https://interactivemap.baconfmspeedruns.workers.dev/maps/spawn-heatmap/</loc>
   </url>
   <url>

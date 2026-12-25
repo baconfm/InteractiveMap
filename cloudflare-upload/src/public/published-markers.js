@@ -64,7 +64,11 @@ const layerFiles = new Map();
 async function fetchLayerFile(name) {
   const response = await fetch(assetUrl(`assets/games/days-gone/optional-layers/${name}.json`), { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load the ${name} layer.`);
-  return dedupeMarkers((await response.json()).markers);
+  const { markers, missions } = await response.json();
+  if (!missions) return dedupeMarkers(markers);
+  // Mission loot names its mission by id. Each pin gets the mission itself, with its place in the list.
+  const missionsById = new Map(missions.map((mission, order) => [mission.id, { ...mission, order }]));
+  return dedupeMarkers(markers).map((marker) => ({ ...marker, mission: missionsById.get(marker.mission), oneTimeSpawn: false }));
 }
 
 // Layers that share a file download it once. A failed download can be tried again.

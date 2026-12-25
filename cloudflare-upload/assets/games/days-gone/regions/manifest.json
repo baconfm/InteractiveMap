@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T19:00:27.199Z",
+  "generatedAt": "2026-12-25T23:51:14.658Z",
   "regions": [
     {
       "id": "cascades",
@@ -95,6 +95,12 @@
       "locationCount": 0
     },
     {
+      "id": "mission-loot",
+      "path": "assets/games/days-gone/optional-layers/mission-loot.json",
+      "markerCount": 0,
+      "locationCount": 929
+    },
+    {
       "id": "animals",
       "path": "assets/games/days-gone/optional-layers/animals.json",
       "markerCount": 0,
@@ -105,6 +111,18 @@
       "path": "assets/games/days-gone/regions/maps/spawn-heatmap.json",
       "markerCount": 0,
       "locationCount": 88
+    },
+    {
+      "id": "beta-map",
+      "path": "assets/games/days-gone/optional-layers/beta-map.json",
+      "markerCount": 0,
+      "locationCount": 39
+    },
+    {
+      "id": "dev-map",
+      "path": "assets/games/days-gone/optional-layers/dev-map.json",
+      "markerCount": 0,
+      "locationCount": 26
     }
   ]
 }

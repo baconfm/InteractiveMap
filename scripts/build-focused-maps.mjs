@@ -66,13 +66,17 @@ function extraPinCount(map) {
     .filter((marker) => map === FULL_MAP || map.matches(marker)).length;
 }
 
-// The full map leads the page. The focused maps are small links below it.
+// The full map leads the page. The focused maps are small links below it, and the maps with their own picture close the page.
 export function startPage(html) {
   const card = (map) => `            <a class="map-card" href="${map.path}" data-map-card="${map.id}">
               ${cardIcon(map)}
               <span class="map-card__text"><strong>${escapeHtml(map.label)}</strong><small>${escapeHtml(map.tagline)}</small></span>
               ${cardCount(map)}
             </a>`;
+  const pictureCards = FOCUSED_MAPS.filter(({ picture }) => picture).map((map) => `          <a class="full-map-card beta-map-card beta-map-card--${map.id}" href="${map.path}" data-map-card="${map.id}">
+            <span class="full-map-card__text"><strong>${escapeHtml(map.label)}</strong><span>${escapeHtml(map.tagline)}</span>${cardCount(map)}</span>
+            <span class="full-map-card__button">Open</span>
+          </a>`).join("\n");
   const groups = MAP_GROUPS.map(([id, label]) => `          <section class="map-cards__group">
             <h2 class="map-cards__heading">${escapeHtml(label)}</h2>
 ${FOCUSED_MAPS.filter(({ group }) => group === id).map(card).join("\n")}
@@ -84,6 +88,9 @@ ${FOCUSED_MAPS.filter(({ group }) => group === id).map(card).join("\n")}
         </a>
         <div class="map-cards">
 ${groups}
+        </div>
+        <div class="picture-cards">
+${pictureCards}
         </div>
         <!-- maps:end -->`);
 }

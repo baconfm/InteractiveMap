@@ -24,6 +24,7 @@ const TYPE_ICONS = {
   horde_feeding: "Horde feeding",
   horde_water: "Horde water",
   loot_location: "Loot place",
+  mission_loot: "Mission loot",
 };
 
 // The choices in the editor's icon list, and the names iconName() finds in a marker's text.
@@ -97,6 +98,8 @@ function withOneTimeSpawnBadge(marker, icon) {
 }
 
 export function renderDaysGoneMarkerIcon(marker) {
+  // Pins of the beta map name their drawing.
+  if (marker.art) return mapIcon(marker.art);
   if (marker.type === "out_of_bounds") return mapIcon("Out of bounds");
   if (marker.outOfBounds) {
     return `<span class="inaccessible-loot-icon">${renderDaysGoneMarkerIcon({ ...marker, outOfBounds: false })}<b class="inaccessible-loot-icon__badge" aria-label="Out of bounds">!</b></span>`;
@@ -109,6 +112,7 @@ export function renderDaysGoneMarkerIcon(marker) {
   if (marker.type === "random_encounter") return mapIcon(ENCOUNTER_ICONS[randomEncounterKind(marker)] ?? "Other");
   if (marker.type === "spawn_area") return mapIcon(UNIT_ICONS[marker.spawn] ?? marker.spawn) ?? mapIcon("Spawn heatmap");
   if (marker.type === "animal_spawn") return mapIcon(marker.animal) ?? mapIcon("Deer");
+  if (marker.sameItem) return `<span class="loot-stack-icon">${renderLootItemIcon(marker.sameItem)}<b class="loot-stack-icon__count">${marker.clusterCount}</b></span>`;
   if (marker.type === "loot_cluster") {
     return `<span class="loot-stack-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#f0be5d" stroke="#182018" stroke-width="2.5"/><text x="16" y="16" fill="#182018" font-family="Arial,sans-serif" font-size="${marker.clusterCount > 999 ? 9.5 : marker.clusterCount > 99 ? 11.5 : 14}" font-weight="800" text-anchor="middle" dominant-baseline="central">${marker.clusterCount}</text></svg></span>`;
   }

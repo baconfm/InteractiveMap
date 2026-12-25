@@ -1,5 +1,6 @@
 import { craftableRecipesForItems } from "../data/games/days-gone/crafting-recipes.js";
 import { hasLegendRow, herbFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { byMission } from "../data/games/days-gone/missions.js";
 import { playerNote } from "../data/games/days-gone/loot-rules.js";
 
 // Screen pixels drawn beyond the viewport, and how much of that must remain before redrawing.
@@ -12,6 +13,8 @@ const WIDE_GROUP = { zoom: 0.2, size: 76 };
 const TIGHT_GROUP = { zoom: 1.5, size: 44 };
 // Two circles, or a circle and a loot pin, stay at least this far apart.
 const GROUP_DISTANCE = 42;
+// Pins closer than this in map units share one spot. No zoom pulls them apart.
+const SAME_SPOT = 3;
 // A camp, horde or other place this close to a circle or to another place joins it instead of covering it.
 const PLACE_DISTANCE = 29;
 
@@ -55,13 +58,15 @@ function groupOf(members) {
 }
 
 export class MapMarkerLayer {
-  constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, combineMatchingBelowZoom, combineMatchingRadius = 34 } = {}) {
+  constructor(element, mapSize, { renderIcon, onMarkerPointerDown, onMarkerClick, clusterBelowZoom, keepGroups = false, combineMatchingBelowZoom, combineMatchingRadius = 34 } = {}) {
     this.element = element;
     this.mapSize = mapSize;
     this.renderIcon = renderIcon;
     this.onMarkerPointerDown = onMarkerPointerDown;
     this.onMarkerClick = onMarkerClick;
     this.clusterBelowZoom = clusterBelowZoom;
+    // Groups pins that would overlap at every zoom, for maps where several pins share one spot.
+    this.keepGroups = keepGroups;
     this.combineMatchingBelowZoom = combineMatchingBelowZoom;
     this.combineMatchingRadius = combineMatchingRadius;
     this.zoom = 1;
@@ -98,7 +103,7 @@ export class MapMarkerLayer {
   }
 
   isClustering(zoom) {
-    return Number.isFinite(this.clusterBelowZoom) && zoom < this.clusterBelowZoom;
+    return this.keepGroups || (Number.isFinite(this.clusterBelowZoom) && zoom < this.clusterBelowZoom);
   }
 
   isCombiningMatching(zoom) {
@@ -205,6 +210,7 @@ export class MapMarkerLayer {
     const randomEncounters = members.filter((marker) => marker.type === "random_encounter").length;
     const xs = members.map(({ position }) => position.x);
     const ys = members.map(({ position }) => position.y);
+    const isSameItem = this.keepGroups && members.every(({ title }) => title === members[0].title);
     return {
       id: `loot-cluster-${members.map((marker) => marker.id).sort().join("-")}`,
       title: `${members.length} pins here`,
@@ -216,6 +222,10 @@ export class MapMarkerLayer {
       bounds: { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) },
       type: "loot_cluster",
       clusterCount: members.length,
+      ...(isSameItem && { sameItem: members[0].title }),
+      ...(members[0].mission && { missions: byMission(members) }),
+      ...(members[0].art && { names: members.map(({ title }) => title) }),
+      sameSpot: this.keepGroups && Math.max(...xs) - Math.min(...xs) < SAME_SPOT && Math.max(...ys) - Math.min(...ys) < SAME_SPOT,
     };
   }
 
@@ -309,7 +319,7 @@ export class MapMarkerLayer {
     ].filter(Boolean).join("\n");
     element.setAttribute("aria-label", marker.title);
     element.dataset.markerId = marker.id;
-    if (marker.type === "loot_cluster") element.classList.add("map-marker--cluster");
+    if (marker.type === "loot_cluster") element.classList.add(marker.sameItem ? "map-marker--stack" : "map-marker--cluster");
     if (marker.type === "loot_stack") element.classList.add("map-marker--stack");
     if (this.renderIcon) element.innerHTML = this.renderIcon(marker);
     if (this.onMarkerPointerDown) {

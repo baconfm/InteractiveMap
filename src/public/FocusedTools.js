@@ -2,6 +2,7 @@ import { DAYS_GONE_RECIPES } from "../data/games/days-gone/crafting-recipes.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { nearestPlace } from "../data/games/days-gone/places.js";
 import { AREA_LEVELS } from "./area-layer.js";
+import { createMissionPicker } from "./mission-picker.js";
 import { createSpawnPicker } from "./spawn-picker.js";
 import { bestSpots, recipeById, recipeText } from "./recipe-spots.js";
 
@@ -169,9 +170,61 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
   };
 }
 
+// Things without a position, in lists that open.
+function createTextList({ onSelect }) {
+  const root = create("section", "focused-tool text-list", { hidden: true });
+  const section = (title, rows) => {
+    const details = create("details", "text-list__group");
+    details.append(create("summary", "", { textContent: `${title} (${rows.length})` }), ...rows);
+    return details;
+  };
+  return {
+    root,
+    setTexts({ missions, jobs, hordes }) {
+      root.replaceChildren(
+        create("h2", "", { textContent: "In the files, but without a spot" }),
+        section("Missions", missions.map(({ title, detail, pin }) => {
+          const row = create("div", "text-list__row");
+          const open = create("button", "text-list__open", { type: "button", textContent: "Show what is left" });
+          open.addEventListener("click", () => onSelect(pin));
+          row.append(create("strong", "", { textContent: title }), create("small", "", { textContent: detail }), open);
+          return row;
+        })),
+        section("Jobs", jobs.map(({ title, detail, objectives }) => {
+          const row = create("div", "text-list__row");
+          row.append(create("strong", "", { textContent: title }), create("small", "", { textContent: detail }), create("p", "", { textContent: objectives.join(" · ") }));
+          return row;
+        })),
+        section("Hordes", hordes.map((title) => create("div", "text-list__row", { textContent: title }))),
+      );
+      root.hidden = false;
+    },
+  };
+}
+
+// What the colors in the map's own picture mean.
+function createColorLegend(groups) {
+  const root = create("details", "focused-tool color-legend", { open: true });
+  root.append(create("summary", "", { textContent: "What the colors mean" }), ...groups.flatMap(({ title, rows }) => {
+    const list = create("ul", `color-legend__rows${rows.length < 4 ? " color-legend__rows--single" : ""}`);
+    list.append(...rows.map(([look, color, label]) => {
+      const row = create("li", "");
+      const swatch = create("span", `color-legend__swatch color-legend__swatch--${look}`);
+      swatch.style.setProperty("--color", color);
+      row.append(swatch, label);
+      return row;
+    }));
+    return [create("h3", "color-legend__title", { textContent: title }), list];
+  }));
+  return { root };
+}
+
 // Builds the tools a focused map asks for, above its filters.
-export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onRecipe, onSpot }) {
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
   const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
+  const colors = map.colors && createColorLegend(map.colors);
+  const credit = map.credit && { root: create("p", "focused-tool__note focused-tool__credit", { textContent: map.credit.text }) };
+  if (map.credit?.url) credit.root.append(" ", create("a", "", { textContent: map.credit.link, href: map.credit.url, target: "_blank", rel: "noopener noreferrer" }), ".");
   const progress = map.trackFound && createProgress({ found, word: map.foundWord ?? "found", onHideFound });
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
   const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
@@ -181,7 +234,9 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
-  const tools = [intro, progress, recipes, areas, spawns, kinds, pins].filter(Boolean);
+  const missions = map.missions && createMissionPicker({ initial: initialMissions, onMissions });
+  const texts = map.textList && createTextList({ onSelect: (id) => onSelect(listed.find((marker) => marker.id === id)) });
+  const tools = [intro, colors, progress, recipes, areas, spawns, missions, kinds, texts, pins, credit].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));
   root.hidden = !tools.length;
   return {
@@ -189,6 +244,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
       progress?.update([...locationMarkers, ...lootMarkers]);
       recipes?.update(lootMarkers);
       kinds?.update(locationMarkers);
+      missions?.setMarkers(locationMarkers);
       listed = [...locationMarkers, ...lootMarkers];
       updatePins();
     },
@@ -197,5 +253,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
     setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
     getArea: () => areas?.getArea(),
     getSpawns: () => spawns?.getChoice(),
+    missions,
+    setTexts: (content) => texts?.setTexts(content),
   };
 }

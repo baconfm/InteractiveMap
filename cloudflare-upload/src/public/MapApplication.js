@@ -19,6 +19,7 @@ import { createSpawnAreas, createSpawnHeatLayer, spawnSpots } from "./spawn-heat
 import { createAreaLayer } from "./area-layer.js";
 import { createPlaceNames } from "./place-names.js";
 import { createPlaceSearch } from "./place-search.js";
+import { createPictureMapSwitch, drawShapes, pictureMapUrl } from "./picture-maps.js";
 import { loadAreas, loadEncounterUnits, loadOptionalLayer, loadPublishedMap, loadUnitSpots } from "./published-markers.js";
 import { OPTIONAL_LAYERS } from "../data/games/days-gone/optional-layers.js";
 import { recipeResources } from "./recipe-spots.js";
@@ -42,6 +43,8 @@ const LOCATION_FILTERS = [
 
 // The den is the horde's pin. Its feeding and water spots only show while that horde is selected.
 function hordeSpots(horde) {
+  // The other spots of a cut mission, or what is left of a cut region.
+  if (horde.art) return horde.spots.slice(horde.type === "cut_mission" ? 1 : 0).map(({ label, position }, index) => ({ ...horde, id: `${horde.id}-spot-${index}`, type: "cut_spot", art: "Old spot", title: label, position, horde }));
   return [["horde_feeding", horde.feeding, "It eats here at night."], ["horde_water", horde.water, "It drinks here at night."]]
     .filter(([, position]) => position)
     .map(([type, position, note]) => ({ id: `${horde.id}-${type}`, type, title: horde.title, note, position, horde }));
@@ -53,11 +56,11 @@ function boundsOf(markers) {
   return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
 }
 
-function configuredMap() {
+function configuredMap(map) {
   return {
-    ...daysGoneMap,
-    background: { ...daysGoneMap.background, image: assetUrl(daysGoneMap.background.image) },
-    tiles: daysGoneMap.tiles && { ...daysGoneMap.tiles, template: tileTemplateUrl(daysGoneMap.tiles.template) },
+    ...map,
+    background: { ...map.background, image: assetUrl(map.background.image) },
+    tiles: map.tiles && { ...map.tiles, template: tileTemplateUrl(map.tiles.template) },
   };
 }
 
@@ -74,8 +77,16 @@ function sharedMapState() {
     recipe: params.get("recipe"),
     area: params.get("area"),
     spawns: { units: params.getAll("unit"), night: params.get("time") !== "day", together: params.has("together"), without: params.getAll("without") },
+    missions: sharedMissions(params),
     spot: /^\d+,\d+$/.test(params.get("spot") ?? "") ? params.get("spot").split(",").map(Number) : undefined,
   };
+}
+
+// "missions" lists the shown missions of the mission loot map, "without-missions" the hidden ones.
+function sharedMissions(params) {
+  const except = !params.has("missions");
+  const list = params.get(except ? "without-missions" : "missions");
+  return list === null ? undefined : { ids: list.split("."), except };
 }
 
 function applySharedView(engine, state) {
@@ -100,10 +111,10 @@ async function copyLink(button, url) {
 }
 
 export function initMapApplication({ onReady, onMapClick, showLocations = false, showRandomEncounters = false, showOptionalLayers = false } = {}) {
-  const map = configuredMap();
   const focusedMap = focusedMapFor(document.body.dataset.map);
+  const map = configuredMap(focusedMap?.picture ?? daysGoneMap);
   createMapSwitcher(focusedMap ?? FULL_MAP);
-  const hasLootRows = !focusedMap?.pinList && !focusedMap?.kindFilter && !focusedMap?.heat;
+  const hasLootRows = !focusedMap?.pinList && !focusedMap?.kindFilter && !focusedMap?.heat && !focusedMap?.missions;
   const found = createFoundPins();
   // Only pins of a map that tracks them can be ticked, such as collectibles and hordes. The full map shows the same ticks.
   const trackingMapFor = (marker) => (marker.horde ? undefined : FOCUSED_MAPS.find((entry) => entry.trackFound && (!focusedMap || entry === focusedMap) && entry.matches(marker)));
@@ -184,7 +195,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     viewport: document.querySelector("#map-viewport"),
     canvas: document.querySelector("#map-canvas"),
     map,
-    cameraConfig: APP_CONFIG.camera,
+    // These are small pictures, so zooming in further would only show blur.
+    cameraConfig: focusedMap?.picture ? { ...APP_CONFIG.camera, maxZoom: focusedMap.splitZoom } : APP_CONFIG.camera,
     onPointerMove: ({ x, y }) => { readout.value = `X ${Math.round(x)} · Y ${Math.round(y)}`; },
     onMapClick: (position) => {
       if (mapClickHandler) return mapClickHandler(position);
@@ -198,7 +210,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const placeNames = createPlaceNames(engine.layers.register({ id: "place-names", zIndex: 5 }), map.size);
   const placeNamesToggle = document.querySelector("#place-names-toggle");
   placeNamesToggle.checked = readSetting(PLACE_NAMES_SETTING) !== "off";
-  placeNames.setShown(placeNamesToggle.checked);
+  placeNames.setShown(placeNamesToggle.checked && !focusedMap?.picture);
   placeNamesToggle.addEventListener("change", () => {
     placeNames.choose();
     placeNames.setShown(placeNamesToggle.checked);
@@ -217,6 +229,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const lootLayer = new MapMarkerLayer(engine.layers.get("annotations"), map.size, {
     renderIcon,
     clusterBelowZoom: focusedMap?.splitZoom ?? APP_CONFIG.camera.maxZoom * splitPercent,
+    keepGroups: Boolean(focusedMap?.missions),
     combineMatchingBelowZoom: APP_CONFIG.camera.maxZoom,
     combineMatchingRadius: 42,
   });
@@ -230,7 +243,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   // Also keeps a group of pins clear of the zoom buttons on phones.
   const clearArea = () => (phoneLayout.matches ? { ...coveredArea(), right: 56 } : coveredArea());
   // Close enough for the pin to stand on its own, without zooming out.
-  const zoomForPin = (marker) => lootLayer.zoomForOwnPin(marker, Math.max(engine.camera.zoom, 1.5));
+  const zoomForPin = (marker) => lootLayer.zoomForOwnPin(marker, Math.max(engine.camera.zoom, marker.viewZoom ?? focusedMap?.pinZoom ?? 1.5));
   const pinLink = (marker) => {
     const url = new URL(window.location.href);
     url.search = "";
@@ -252,11 +265,16 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     details.refresh();
   };
   const detailActions = (marker) => {
-    if (marker.type === "loot_cluster") return [{ label: "Zoom in here", primary: true, onClick: () => zoomToCluster(marker) }];
+    if (marker.type === "loot_cluster") return marker.sameSpot ? [] : [{ label: "Zoom in here", primary: true, onClick: () => zoomToCluster(marker) }];
     if (marker.type === "loot_stack" || marker.horde) return [];
     const foundWord = foundWordFor(marker);
+    const isOnlyMission = marker.mission && tools.missions?.isOnly(marker.mission.id);
     return [
+      ...(marker.mission && tools.missions ? [{ label: isOnlyMission ? "Show the rest again" : "Only this mission", primary: !isOnlyMission, onClick: () => (isOnlyMission ? tools.missions.showRest() : tools.missions.only(marker.mission.id)) }] : []),
       ...(trackingMapFor(marker) ? [{ label: isFound(marker) ? `✓ ${foundWord[0].toUpperCase()}${foundWord.slice(1)}` : `Mark as ${foundWord}`, primary: !isFound(marker), pressed: isFound(marker), onClick: () => toggleFound(marker) }] : []),
+      ...(marker.loot ? [{ label: `See its ${marker.loot.count === 1 ? "item" : `${marker.loot.count} items`}`, primary: true, onClick: () => { window.location.href = new URL(`../mission-loot/?missions=${marker.loot.group}`, window.location.href).href; } }] : []),
+      ...(marker.alsoOn ? [{ label: `Show on the ${focusedMapFor(marker.alsoOn).label}`, onClick: () => { window.location.href = pictureMapUrl(marker.alsoOn, marker.id); } }] : []),
+      ...(marker.today ? [{ label: "Show on today's map", onClick: () => { window.location.href = new URL(`../../readonly/?x=${marker.today.x}&y=${marker.today.y}&z=1.5`, window.location.href).href; } }] : []),
       { label: "Copy link", onClick: (button) => copyLink(button, pinLink(marker)) },
     ];
   };
@@ -270,7 +288,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (y > lowest) { engine.camera.panBy(0, lowest - y); engine.render(); }
   };
   const selectHorde = (marker) => {
-    const horde = marker?.type === "horde" ? marker : marker?.horde ?? null;
+    const horde = marker?.type === "horde" || (marker?.spots && !marker.horde) ? marker : marker?.horde ?? null;
     if (horde === selectedHorde) return;
     selectedHorde = horde;
     renderHordeSpots();
@@ -288,7 +306,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const showPin = (marker, { animate = true } = {}) => {
     setFiltersOpen(false);
     details.show(marker);
-    const spots = marker.type === "horde" ? hordeSpots(marker) : [];
+    const spots = marker.type === "horde" || (marker.spots && !marker.horde) ? hordeSpots(marker) : [];
     if (spots.length) engine.fitBounds(boundsOf([marker, ...spots]), { insets: clearArea(), maxZoom: zoomForPin(marker), animate });
     else engine.centerOn(marker.position, zoomForPin(marker), { insets: coveredArea(), animate });
   };
@@ -299,6 +317,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     initialRecipe: sharedState.recipe,
     initialArea: sharedState.area,
     initialSpawns: sharedState.spawns,
+    initialMissions: sharedState.missions,
     onHideFound: (hide) => { hideFound = hide; renderPins(); },
     onSelect: (marker) => showPin(marker),
     onKinds: (hidden) => { hiddenKinds = hidden; details.hide(); renderPins(); },
@@ -312,6 +331,14 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     },
     onSpawnSpot: (position) => showSpawnSpot(position, { center: true }),
     onStrength: (strength) => spawnLayer.setStrength(strength),
+    onMissions: ({ focus }) => {
+      details.hide();
+      renderPins();
+      if (!focus) return;
+      mapLegend.scrollTop = 0;
+      setFiltersOpen(false);
+      engine.fitBounds(boundsOf(locationMarkers.filter(({ mission }) => mission.id === focus)), { insets: clearArea(), maxZoom: 4 });
+    },
     onRecipe: (recipe) => applyRecipe(recipe),
     onSpot: ({ position, radius }) => {
       setFiltersOpen(false);
@@ -408,6 +435,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const isKindShown = (marker) => !hiddenKinds.has(focusedMap?.kindFilter?.(marker));
   const isPinShown = (marker) => {
     if (focusedMap?.heat) return isSpawnPinShown(marker);
+    if (focusedMap?.missions) return tools.missions.isShown(marker.mission.id);
     if (hideFound && isFound(marker)) return false;
     if (marker.type === "random_encounter") return isEncounterShown(marker) && isKindShown(marker);
     if (hasLegendRow(marker)) return true;
@@ -565,18 +593,25 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const openStartView = () => {
     const pins = [...publishedMarkers, ...locationMarkers];
     const pin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
+    if (pin?.mission && tools.missions && !isPinShown(pin)) {
+      tools.missions.show(pin.mission.id);
+      renderPins();
+    }
     if (pin) return showPin(pin, { animate: false });
     if (sharedState.hasView) return;
     if ((focusedMap?.recipes && !sharedState.recipe) || (focusedMap?.heat && !sharedState.spawns.units.length && !sharedState.spot)) setFiltersOpen(true);
-    if (!(focusedMap?.pinList || focusedMap?.kindFilter) || !pins.length) return;
-    engine.fitBounds(boundsOf(pins), { insets: clearArea(), maxZoom: 1.2, animate: false });
+    const shown = focusedMap?.missions ? pins.filter(isPinShown) : pins;
+    if (!(focusedMap?.pinList || focusedMap?.kindFilter || focusedMap?.missions) || !shown.length) return;
+    engine.fitBounds(boundsOf(shown), { insets: clearArea(), maxZoom: 1.2, animate: false });
   };
   if (focusedMap) {
     document.querySelector("#map-legend-eyebrow").hidden = true;
     document.querySelector("#map-legend-title").textContent = focusedMap.label;
+    if (focusedMap.picture) document.querySelector(".map-controls").before(createPictureMapSwitch(focusedMap));
+    if (focusedMap.picture) ["#map-legend-search", ".map-legend__names", ".map-hud"].forEach((selector) => { document.querySelector(selector).hidden = true; });
     if (!hasLootRows) Object.assign(document.querySelector("#legend-search-input"), { placeholder: "Search places…", ariaLabel: "Search places" });
-    document.querySelector(".map-legend__actions:not(.spawn-times)").hidden = !hasLootRows;
-    if (mobileFiltersToggle) mobileFiltersToggle.textContent = focusedMap.pinList ? "List" : focusedMap.recipes ? "Recipes" : focusedMap.heat ? "Choose" : "Filters";
+    document.querySelector(".map-legend > .map-legend__actions").hidden = !hasLootRows;
+    if (mobileFiltersToggle) mobileFiltersToggle.textContent = focusedMap.pinList ? "List" : focusedMap.recipes ? "Recipes" : focusedMap.heat ? "Choose" : focusedMap.missions ? "Missions" : "Filters";
     if (focusedMap.splitZoom || focusedMap.heat) [clusterZoomInput, document.querySelector('label[for="cluster-zoom"]')].forEach((element) => { element.hidden = true; });
   }
   document.addEventListener("keydown", (event) => {
@@ -632,6 +667,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       if (spawns.together) url.searchParams.set("together", "1");
       spawns.without.forEach((source) => url.searchParams.append("without", source));
     }
+    const missions = tools.missions?.getChoice();
+    if (missions) url.searchParams.set(missions.except ? "without-missions" : "missions", missions.ids.join("."));
     ownLayers.filter(({ checkbox }) => checkbox.checked).forEach(({ layer }) => url.searchParams.append("layer", layer.id));
     if (filters.spawn !== "all") url.searchParams.set("spawn", filters.spawn);
     await copyLink(share, url.href);
@@ -644,9 +681,13 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     legend.setState(sharedState);
     updateFocusedTools();
     if (focusedMap?.areas) showAreas();
+    if (focusedMap?.picture) loadAreas(focusedMap.layer).then((data) => {
+      if (data.texts) tools.setTexts(data.texts);
+      if (data.shapes) drawShapes(engine.layers.get("routes"), map.size, data.shapes);
+    }).catch((error) => console.warn(error));
     if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe());
     const randomEncounters = locationMarkers.filter((marker) => marker.type === "random_encounter");
-    const hasEncounters = showRandomEncounters && !focusedMap?.kindFilter && !focusedMap?.heat && randomEncounters.length > 0;
+    const hasEncounters = showRandomEncounters && !focusedMap?.kindFilter && !focusedMap?.heat && !focusedMap?.missions && randomEncounters.length > 0;
     const hasLocations = hasEncounters || (!focusedMap && locationMarkers.length > 0);
     if (randomEncountersFilter) randomEncountersFilter.hidden = !hasLocations;
     document.querySelector("#map-locations-heading").hidden = !hasLocations;

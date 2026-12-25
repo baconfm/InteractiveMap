@@ -2,7 +2,10 @@ import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
 import { hasLegendRow, herbFor, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { betaRows } from "./beta-details.js";
+import { missionLines, missionSections } from "./mission-details.js";
 import { spawnRows } from "./spawn-details.js";
+import { missionKind } from "../data/games/days-gone/missions.js";
 import { nearestPlace } from "../data/games/days-gone/places.js";
 
 function isYouTubeUrl(value) {
@@ -96,24 +99,29 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       const isLoot = marker.type === "loot_stack" || hasLegendRow(marker);
       // Named collectibles show their kind. Everything else shows its filter group.
       const label = kind !== marker.title ? kind : isLoot ? legendGroupFor(marker).label : "";
-      const spawnLabel = locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
+      const spawnLabel = marker.art ? marker.label : marker.mission ? missionKind(marker.mission) : locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
         : marker.outOfBounds ? "Out of bounds"
         : marker.inaccessible === true ? "Inaccessible loot · see access notes"
+        : marker.sameSpot ? "All at this spot"
         : marker.type === "loot_cluster" ? "Area summary"
         : marker.type === "loot_stack" ? "Nearby matching pickups"
           : isOneTimeSpawn(marker) ? "One-time spawn" : "Respawnable item");
       icon.innerHTML = renderIcon(marker);
-      type.textContent = label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
+      type.textContent = !marker.mission && !marker.art && label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
       title.textContent = herb?.name ?? marker.title;
       description.replaceChildren();
-      if (marker.type === "spawn_area") description.append(...spawnRows(marker));
+      if (marker.about) description.append(...betaRows(marker));
+      else if (marker.type === "spawn_area") description.append(...spawnRows(marker));
       else if (marker.type === "loot_cluster") {
         description.append(listSettings);
-        if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
-        if (marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
+        if (marker.missions) description.append(...missionSections(marker.missions, summarySection));
+        else if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
+        if (!marker.missions && marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
         if (marker.randomEncounters) description.append(summarySection("Random encounters", [`Random encounter ×${marker.randomEncounters}`], "marker-details__chips--encounters"));
-        if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => `${locationLabels[type] ?? type} ×${count}`)));
-      } else {
+        if (marker.names?.length) description.append(summarySection("Pins here", marker.names));
+        else if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => `${locationLabels[type] ?? type} ×${count}`)));
+      } else if (marker.mission) description.append(...missionLines(marker, nearHint(marker, "")));
+      else {
         const note = herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker);
         description.textContent = [place ? `${place[0].toUpperCase()}${place.slice(1)}.` : nearHint(marker, note), note].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
       }

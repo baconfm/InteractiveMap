@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "Mission loot page and... some cut content loot",
+    "body": [
+      "There's a new Mission loot page. It shows the items that are only there during a mission, job or ambush camp, 70 of them in all. Turn each one on and off, press Only to see just one, or search for an item to see which missions have it.",
+      "Funnily enough, while searching through the Days Gone files, some cut mission loot turned up. It belongs to a cut mission called \"Forge of Perdition\".",
+      "The story: you clear a Ripper camp, find the mine entrance blocked, look for another way in and go after the Ripper leader. There are Swarmer spawns too.",
+      "The mine: real tunnels with rails, support beams, a mine cart, and an ore elevator you start by fuelling a generator. That could be what the gas cans were for.",
+      "How finished it was: still early. It has developer labels like \"Puzzle 1 Mine Exterior\" and the placeholder text \"Hmm... The mine entrance is blocked.\" I found no voice lines.",
+      "The unused scene sits right where Hot Springs is now, but an old map in the game files puts Rabbit Hole Mine up in Iron Butte. So who knows where it was really meant to be.",
+      "To see its loot, open the Mission loot page, find \"Not used in the game\" in the list and tick \"Forge of Perdition\". It's off by default, because the game doesn't seem to use it.",
+      "About that old map: it's a cutscene prop in the game files, and it shows places that didn't make it into the final game.",
+      "Pinnacles: a whole region south of Crater Lake, with Fort Klamath and its air strip, Annie Creek Farms, an encampment, Mazama Tunnel and a mine. There was even an Act 4 mission planned there, Taylor's Black Market, with four cutscenes left in the files.",
+      "RV City, Fairgrounds, Suicide Camp and Cinnabar Mine are on it too. I found none of those names in the game's text.",
+      "White King Mine moved. On the old map it's down in Pinnacles, and its current spot in Cascades is called Lady Francis Mine.",
+      "There are also empty grid areas east of Cascades and east of Highway 97. Another old map in the files, one the developers used for planning (thanks to AM-Frenzy for sharing it on Reddit), names two regions out there: Tumalo and Silver Lake. In the newest files both are just empty levels.",
+      "You can look around both of them on two new pages, the Beta map and the Dev map. The Beta map has 20 cut missions and jobs, the dropped and moved places, and a list of jobs and hordes that only exist as text. On the paper map the missions are placed by estimate, because the land changed after it was drawn."
+    ],
+    "images": [
+      "../assets/photos/old-days-gone-map.webp"
+    ]
+  },
+  {
     "date": "2026-12-23",
     "title": "Christmas update",
     "body": [

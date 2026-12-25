@@ -1,3 +1,4 @@
+import { developerMap, oldPaperMap } from "./map.js";
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
 import { nearestPlace } from "./places.js";
@@ -26,7 +27,13 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   kindFilter      returns the kind of a pin. Each kind gets one checkbox.
 //   areas           a file with likelihood areas per kind, for the kind picker
 //   heat            a file with the areas of roaming spawns, for a heatmap of every unit
-//   countText       the text on the start page card, for maps without pins
+//   missions        shows a checkbox per mission. The pins carry their mission, see missions.js.
+//   picture         shows this picture instead of today's map. Positions follow its own size, so place names and place search are off.
+//   colors          what the colors in the picture mean: groups of { title, rows: [look, color, label] }, look is "dot", "outline" or "dashed"
+//   credit          { text, link, url } under the intro
+//   textList        lists what the layer file has in "texts", such as jobs without a position
+//   pinZoom         how close opening a pin zooms in, for a map that gets blurry at the usual 1.5
+//   countText       the text on the start page card, for maps without pins or with pins that start off
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
 //   foundWord       the word for a ticked pin. The default is "found".
@@ -146,6 +153,21 @@ export const FOCUSED_MAPS = [
     splitZoom: 6,
   },
   {
+    id: "mission-loot",
+    group: "loot",
+    label: "Mission loot",
+    tagline: "Pick a mission and see the items it puts on the map.",
+    title: "Days Gone Mission Loot Map",
+    description: "Items that only appear during a mission, job or ambush camp in Days Gone: pick a mission to see where they are, from ammo and crafting parts to weapons and mission items.",
+    icon: { type: "mission_loot" },
+    matches: (marker) => Boolean(marker.mission),
+    layer: "mission-loot",
+    missions: true,
+    countText: "70 missions",
+    intro: "These items are only there while the mission or job is active, according to the game files.",
+    splitZoom: 6,
+  },
+  {
     id: "animals",
     group: "spawns",
     label: "Animals",
@@ -173,6 +195,69 @@ export const FOCUSED_MAPS = [
     countText: "18 units",
     intro: "Where units can appear, roaming or at set spots. None of them are guaranteed. Tap or click the map to see what can spawn there, and zoom in to see the pins.",
     splitZoom: 1.2,
+  },
+  {
+    id: "beta-map",
+    group: "beta",
+    label: "Beta map",
+    tagline: "The game's old paper map, with cut missions and places that didn't make it.",
+    title: "Days Gone Beta Map: Cut Missions and Places",
+    description: "An early Days Gone map from the game files, with cut missions, dropped places such as Pinnacles and Fort Klamath, and jobs that only exist as text.",
+    icon: { type: "cut_mission", art: "Cut mission" },
+    matches: (marker) => ["cut_mission", "old_place"].includes(marker.type),
+    layer: "beta-map",
+    picture: oldPaperMap,
+    kindFilter: (marker) => marker.region,
+    pinList: true,
+    textList: true,
+    countText: "20 cut missions and jobs, 20 places",
+    intro: "Cut missions, and places that were dropped, moved or renamed. The missions are placed by estimate, because the land changed after this map was drawn.",
+    credit: { text: "The map is from the game files and is Bend Studio's work." },
+    splitZoom: 3,
+    pinZoom: 0.8,
+  },
+  {
+    id: "dev-map",
+    group: "beta",
+    label: "Dev map",
+    tagline: "The developers' own grid map, with three regions that were cut.",
+    title: "Days Gone Dev Map: Tumalo, Silver Lake and Pinnacles",
+    description: "The Days Gone developers' own planning map from the game files, with the cut regions Tumalo, Silver Lake and Pinnacles, old place names and cut missions.",
+    icon: { type: "old_place", art: "Dev map" },
+    matches: (marker) => ["cut_mission", "old_place"].includes(marker.type),
+    layer: "dev-map",
+    picture: developerMap,
+    kindFilter: (marker) => marker.region,
+    pinList: true,
+    countText: "3 cut regions",
+    intro: "A map the developers used for planning. It names three regions that were cut: Tumalo, Silver Lake and Pinnacles. Pins can be about 100 m off.",
+    colors: [
+      {
+        title: "Drawn by the developers",
+        rows: [
+          ["dot", "#6341ad", "Cabins and homes"],
+          ["dot", "#ffffff", "Rest areas"],
+          ["dot", "#ff7900", "Marauder camps"],
+          ["dot", "#000000", "Shacks, and caves with a C"],
+          ["dot", "#75422a", "Tree forts"],
+          ["dot", "#ff00ff", "NERO"],
+          ["dot", "#00ffff", "Mines"],
+          ["dot", "#ffd300", "Ambush camps"],
+          ["dot", "#00ff00", "Encampments"],
+          ["outline", "#ff1a1a", "Larger places (our reading, not in the map's own legend)"],
+        ],
+      },
+      {
+        title: "Added on this page",
+        rows: [
+          ["dashed", "#f3d375", "Estimated border of a cut region"],
+          ["dot", "#f0cf7a", "Pinnacles road still in the game files"],
+        ],
+      },
+    ],
+    credit: { text: "The map is from the game files and is Bend Studio's work. Shared on Reddit by", link: "AM-Frenzy", url: "https://www.reddit.com/r/DaysGone/comments/1gkqt1e/days_gone_full_map/" },
+    splitZoom: 3,
+    pinZoom: 0.8,
   },
 ].map((map) => ({ ...map, path: `maps/${map.id}/` }));
 
