@@ -3,6 +3,413 @@
   "region": "Iron Butte",
   "markers": [
     {
+      "id": "manual-loot-1786803510890",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1787,
+        "y": 1785
+      },
+      "vehicle": "car"
+    },
+    {
+      "id": "manual-loot-1786819808637",
+      "type": "loot_item",
+      "title": "Poison",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1410.9374670622483,
+        "y": 1713.1869442389182
+      }
+    },
+    {
+      "id": "manual-loot-1786819814611",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1411.0208003955815,
+        "y": 1712.986942204413
+      }
+    },
+    {
+      "id": "manual-loot-1786819823944",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1412.3548613302332,
+        "y": 1713.0835119968158
+      }
+    },
+    {
+      "id": "manual-loot-1786819850974",
+      "type": "loot_item",
+      "title": "Gun Powder",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1408.0041276253994,
+        "y": 1718.1869442389182
+      }
+    },
+    {
+      "id": "manual-loot-1786819931746",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1379.9374670622483,
+        "y": 1729.986942204413
+      },
+      "container": "car_trunk"
+    },
+    {
+      "id": "manual-loot-1786819956198",
+      "type": "loot_item",
+      "title": "Growler",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1365.9374619759853,
+        "y": 1723.7202745204938
+      }
+    },
+    {
+      "id": "manual-loot-1786819961520",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1365.9541296599045,
+        "y": 1723.7202745204938
+      }
+    },
+    {
+      "id": "manual-loot-1786819972430",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1367.0822606766305,
+        "y": 1723.8924273997804
+      }
+    },
+    {
+      "id": "manual-loot-1786819998498",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1367.8041306771572,
+        "y": 1715.920276554999
+      }
+    },
+    {
+      "id": "manual-loot-1786820001737",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1367.9541296599045,
+        "y": 1716.2536048020693
+      }
+    },
+    {
+      "id": "manual-loot-1786820017881",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1359.2041296599045,
+        "y": 1706.6536037848166
+      }
+    },
+    {
+      "id": "manual-loot-1786820021587",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1359.2874629932378,
+        "y": 1707.2536048020693
+      }
+    },
+    {
+      "id": "manual-loot-1786820026590",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1361.1541316944097,
+        "y": 1707.386938644029
+      }
+    },
+    {
+      "id": "manual-loot-1786820050766",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1368.0041276253994,
+        "y": 1708.1202709601096
+      }
+    },
+    {
+      "id": "manual-loot-1786820167059",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1392.9374568897222,
+        "y": 1709.3202704514833
+      }
+    },
+    {
+      "id": "manual-loot-1786820171577",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1392.2207922575608,
+        "y": 1712.7869350836447
+      }
+    },
+    {
+      "id": "manual-loot-1786820176074",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1392.8207881885503,
+        "y": 1709.920271468736
+      }
+    },
+    {
+      "id": "manual-loot-1786820196337",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1396.67078411954,
+        "y": 1711.5869381354025
+      }
+    },
+    {
+      "id": "manual-loot-1786820200478",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1399.2707902230557,
+        "y": 1713.0536027675641
+      }
+    },
+    {
+      "id": "manual-loot-1786820204697",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1397.8215157898687,
+        "y": 1715.8834997897845
+      }
+    },
+    {
+      "id": "manual-loot-1786820214992",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1403.4261756314331,
+        "y": 1711.9502820384791
+      }
+    },
+    {
+      "id": "manual-loot-1786820220029",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1391.537452820712,
+        "y": 1722.7202643479677
+      }
+    },
+    {
+      "id": "manual-loot-1786820226360",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1393.4207841195398,
+        "y": 1722.1869340663923
+      }
+    },
+    {
+      "id": "manual-loot-1786820255362",
+      "type": "loot_item",
+      "title": "Searchable Body",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1364.7477538246565,
+        "y": 1710.370560402724
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Medkit"
+      ]
+    },
+    {
       "id": "manual-loot-1786878527738",
       "type": "loot_item",
       "title": "Fire Axe",
@@ -121,6 +528,11 @@
       },
       "photos": [
         "https://youtube.com/shorts/Pg2uh3WRk_Q"
+      ],
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Medkit"
       ]
     },
     {
@@ -597,7 +1009,8 @@
       "position": {
         "x": 1399.589388890292,
         "y": 1800.9756791596612
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1787675852957",
@@ -949,7 +1362,8 @@
       "position": {
         "x": 1654.7130872375294,
         "y": 1921.1879028566093
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787676410346",
@@ -1418,7 +1832,8 @@
       "position": {
         "x": 1403.177483218896,
         "y": 2702.4603363164233
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1787844061465",
@@ -1902,7 +2317,8 @@
       "position": {
         "x": 1299.4993920101087,
         "y": 2440.6511935337307
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787845538543",
@@ -1953,7 +2369,8 @@
         "x": 1181,
         "y": 2542
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787845627137",
@@ -2002,7 +2419,8 @@
       "position": {
         "x": 1082.0751442684095,
         "y": 2627.0148181064847
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787845717122",
@@ -2019,7 +2437,8 @@
         "x": 1064,
         "y": 2635
       },
-      "photos": []
+      "photos": [],
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787846073903",
@@ -2035,7 +2454,8 @@
       "position": {
         "x": 678.9333014054923,
         "y": 2653.4021855260125
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787846082435",
@@ -2788,7 +3208,8 @@
       "position": {
         "x": 903.5922114276885,
         "y": 2530.005052833608
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787847048723",
@@ -3061,7 +3482,8 @@
       "position": {
         "x": 990.6376521015167,
         "y": 2583.641415545196
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1787847322746",
@@ -3125,7 +3547,8 @@
       "position": {
         "x": 975.8649368508655,
         "y": 2589.7777833430478
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787847381023",
@@ -3237,7 +3660,8 @@
       "position": {
         "x": 966.1679662291208,
         "y": 2604.550518938751
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787847458051",
@@ -3757,7 +4181,8 @@
       "position": {
         "x": 1505.527001317632,
         "y": 2808.6575334196077
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787850519818",
@@ -3789,7 +4214,8 @@
       "position": {
         "x": 1509.1633640292205,
         "y": 2833.6575334196077
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787850545306",
@@ -4109,7 +4535,8 @@
       "position": {
         "x": 1549.9312278380332,
         "y": 3031.280905190762
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787850908492",
@@ -4159,7 +4586,8 @@
       "position": {
         "x": 1526.8251589089969,
         "y": 3035.5990840034247
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787850989995",
@@ -4175,7 +4603,8 @@
       "position": {
         "x": 1510.7645509988406,
         "y": 3027.720294737474
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787850999727",
@@ -4259,7 +4688,12 @@
       "position": {
         "x": 1635.723740083002,
         "y": 2834.8763718231894
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Medkit"
+      ]
     },
     {
       "id": "manual-loot-1787851575022",
@@ -4436,7 +4870,8 @@
       "position": {
         "x": 1681.1025344352156,
         "y": 2886.088496965605
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787851847188",
@@ -4452,7 +4887,8 @@
       "position": {
         "x": 1710.8752700309187,
         "y": 2890.7854625010864
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787851883715",
@@ -4742,7 +5178,8 @@
         "x": 1662,
         "y": 3012
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "game-2e4e94ba00cb4bc3",
@@ -4963,7 +5400,12 @@
       "position": {
         "x": 1644.7115,
         "y": 2886.8828
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-857495459e9d518b",
@@ -4980,7 +5422,12 @@
       "position": {
         "x": 1124.9631,
         "y": 3165.8466
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-450795bd5ac3b1a5",
@@ -4997,7 +5444,8 @@
       "position": {
         "x": 1685.7164,
         "y": 2845.1169
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-e4aa3242a29f3593",
@@ -5014,7 +5462,8 @@
       "position": {
         "x": 1130.2232,
         "y": 3162.0114
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-cfaf1c2c344e1d67",
@@ -5389,6 +5838,18 @@
       "position": {
         "x": 1248,
         "y": 2958
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-military-boxes-trailer",
+      "title": "Military Boxes by the Trailer",
+      "type": "frog_jump",
+      "note": "Stand on the west one of the two military boxes on the north side of the trailer, facing the trailer, with the drop on Deacon's right.\nThe second frog jump found by prediction from the game files. Tested in 1.07.",
+      "photos": [],
+      "position": {
+        "x": 1366.7,
+        "y": 1724.8
       },
       "region": "Iron Butte"
     }

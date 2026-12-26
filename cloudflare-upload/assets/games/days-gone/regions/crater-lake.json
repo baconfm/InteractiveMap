@@ -2324,7 +2324,8 @@
       "position": {
         "x": 873.52103227202,
         "y": 4636.901569646226
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1787233260046",
@@ -3332,7 +3333,8 @@
       "position": {
         "x": 931.6876821224206,
         "y": 5045.353120754516
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787234521036",
@@ -3348,7 +3350,8 @@
       "position": {
         "x": 953.9604075455977,
         "y": 5065.428875555948
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787234524380",
@@ -3397,7 +3400,8 @@
       "position": {
         "x": 971.0058482194258,
         "y": 5086.868267645792
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787586332012",
@@ -3429,7 +3433,8 @@
       "position": {
         "x": 862.4568312447499,
         "y": 4947.949584325905
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787586350643",
@@ -3461,7 +3466,8 @@
       "position": {
         "x": 866.5088988520706,
         "y": 4932.78704259232
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1787586377956",
@@ -3541,7 +3547,8 @@
       "position": {
         "x": 853.4353514500763,
         "y": 4893.436238600174
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787586437843",
@@ -4477,7 +4484,8 @@
       "position": {
         "x": 1238.7492492038637,
         "y": 4649.098494770265
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787588650239",
@@ -5472,7 +5480,12 @@
       "position": {
         "x": 938.6426747443132,
         "y": 5276.716178899666
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Bandage"
+      ]
     },
     {
       "id": "manual-loot-1787947310183",
@@ -5696,7 +5709,8 @@
       "position": {
         "x": 904.8719234318122,
         "y": 5222.199825668976
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787947605081",
@@ -7317,7 +7331,7 @@
     {
       "id": "manual-loot-1788001769970",
       "type": "loot_item",
-      "title": "Alarm Clock",
+      "title": "Car Alarm",
       "location": "Manual placement",
       "region": "Crater Lake",
       "grid": "Manual",
@@ -7329,7 +7343,8 @@
         "x": 2447,
         "y": 5251
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788001782814",
@@ -7394,7 +7409,8 @@
       "position": {
         "x": 2326.9699178474034,
         "y": 5248.472395794642
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788002015572",
@@ -7715,7 +7731,8 @@
       "position": {
         "x": 2246.450429019935,
         "y": 5151.607660254267
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788002614008",
@@ -7879,7 +7896,8 @@
       "position": {
         "x": 2205.7837623532687,
         "y": 5166.607660254267
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788004897788",
@@ -8104,7 +8122,8 @@
         "x": 2208.450429019935,
         "y": 5254.607660254267
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788006318880",
@@ -8187,7 +8206,8 @@
         "x": 2228,
         "y": 5244
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788006423346",
@@ -8253,7 +8273,8 @@
       "position": {
         "x": 2360.367095686602,
         "y": 5047.357660254267
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788006519118",
@@ -8349,7 +8370,8 @@
       "position": {
         "x": 2341.617095686602,
         "y": 4783.357660254267
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788006629302",
@@ -8446,7 +8468,8 @@
       "position": {
         "x": 2322.301691672661,
         "y": 4408.539731144118
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788006837292",
@@ -9200,7 +9223,8 @@
       "position": {
         "x": 2466.6362426272804,
         "y": 4321.367927573866
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788010263052",
@@ -9841,7 +9865,8 @@
       "position": {
         "x": 2293.219575960614,
         "y": 4161.284594240532
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788011091216",
@@ -9857,7 +9882,8 @@
       "position": {
         "x": 2290.8862426272804,
         "y": 4165.534594240532
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1788011114672",
@@ -9873,7 +9899,8 @@
       "position": {
         "x": 2285.6362426272804,
         "y": 4138.951260907199
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788011118145",
@@ -9939,7 +9966,8 @@
       "position": {
         "x": 2246.0529092939473,
         "y": 4135.034594240532
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788011215792",
@@ -10715,7 +10743,7 @@
     {
       "id": "manual-loot-1788012278933",
       "type": "loot_item",
-      "title": "Sterilizer",
+      "title": "Bottle",
       "location": "Manual placement",
       "region": "Crater Lake",
       "grid": "Manual",
@@ -11463,7 +11491,8 @@
       "position": {
         "x": 1779.782753843035,
         "y": 3728.17296992292
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788014027316",
@@ -13225,7 +13254,8 @@
       "position": {
         "x": 2101.9374354808474,
         "y": 4040.85105347576
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788016614599",
@@ -13241,7 +13271,8 @@
       "position": {
         "x": 2115.4374354808474,
         "y": 4056.85105347576
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788016653242",
@@ -13386,7 +13417,8 @@
         "x": 2138,
         "y": 4217
       },
-      "photos": []
+      "photos": [],
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1788016797217",
@@ -14779,7 +14811,8 @@
       "position": {
         "x": 1594.7780419927244,
         "y": 3346.5000725185314
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788019593993",
@@ -14828,7 +14861,8 @@
       "position": {
         "x": 1608.1137472103524,
         "y": 3322.6863132013386
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788019610307",
@@ -14861,7 +14895,8 @@
       "position": {
         "x": 1590.4915653156297,
         "y": 3312.9226718812893
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1788019727809",
@@ -15486,7 +15521,8 @@
       "position": {
         "x": 2504.102397815839,
         "y": 4350.114840364569
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1788716152896",
@@ -16030,7 +16066,12 @@
       "position": {
         "x": 2447.5635,
         "y": 4299.1587
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-2171eb36c07eea76",
@@ -16047,7 +16088,12 @@
       "position": {
         "x": 2095.4076,
         "y": 4919.1528
-      }
+      },
+      "container": "body",
+      "body": "nero",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-d60e3748c1fae500",
@@ -16064,7 +16110,12 @@
       "position": {
         "x": 987.7318,
         "y": 5259.6812
-      }
+      },
+      "container": "body",
+      "body": "nero",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-086f392bf553c8e1",
@@ -16081,7 +16132,8 @@
       "position": {
         "x": 879.6992,
         "y": 3905.2085
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-49f56eab77108eac",
@@ -16098,7 +16150,8 @@
       "position": {
         "x": 694.4329,
         "y": 4195.2763
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-708b73e3c0151419",
@@ -16115,7 +16168,8 @@
       "position": {
         "x": 2444.9238,
         "y": 4263.3397
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-92b68605d8fe2cb4",
@@ -16132,7 +16186,8 @@
       "position": {
         "x": 2108.2934,
         "y": 4919.6068
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-342d782d3fbc607e",
@@ -16149,7 +16204,8 @@
       "position": {
         "x": 869.6699,
         "y": 5091.2413
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-1894376753c5af5a",
@@ -16166,7 +16222,8 @@
       "position": {
         "x": 1532.3625,
         "y": 5176.0163
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-306fc3fa67f5eac6",
@@ -16183,7 +16240,8 @@
       "position": {
         "x": 948.1466,
         "y": 5280.494
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-8c1186c9c4a7cd65",
@@ -16508,75 +16566,6 @@
     }
   ],
   "locations": [
-    {
-      "id": "map-location-1787586260787",
-      "title": "Marauders",
-      "type": "random_encounter",
-      "note": "Spotted during night",
-      "position": {
-        "x": 845.9991497138985,
-        "y": 4918.7926705328655
-      },
-      "region": "Crater Lake"
-    },
-    {
-      "id": "map-location-1787587744259",
-      "title": "Hostage",
-      "type": "random_encounter",
-      "note": "1 hostage held by 4 Marauders.\nSpotted during night",
-      "position": {
-        "x": 966.6658168103356,
-        "y": 4729.476393542546
-      },
-      "region": "Crater Lake"
-    },
-    {
-      "id": "map-location-1787588530849",
-      "title": "Sniper",
-      "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
-      "position": {
-        "x": 1244.8164752289988,
-        "y": 4755.012971263068
-      },
-      "region": "Crater Lake"
-    },
-    {
-      "id": "map-location-1787681553096",
-      "title": "Snare Trap",
-      "type": "random_encounter",
-      "note": "Spotted during night",
-      "photos": [],
-      "position": {
-        "x": 2471.438359893537,
-        "y": 4695.697030263582
-      },
-      "region": "Crater Lake"
-    },
-    {
-      "id": "map-location-1787682907214",
-      "title": "Sniper Ambush",
-      "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
-      "photos": [],
-      "position": {
-        "x": 2326.412093101771,
-        "y": 5238.647371625907
-      },
-      "region": "Crater Lake"
-    },
-    {
-      "id": "map-location-1787683477149",
-      "title": "Snare Trap",
-      "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time.\nPlays once.",
-      "photos": [],
-      "position": {
-        "x": 2466.814136480005,
-        "y": 5200.790764230019
-      },
-      "region": "Crater Lake"
-    },
     {
       "id": "map-location-1787949600968",
       "title": "Marauders n Freaks",

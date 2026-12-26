@@ -57,7 +57,8 @@
       "position": {
         "x": 3653.962755432761,
         "y": 813.3919687826987
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786732303125",
@@ -230,7 +231,8 @@
       "position": {
         "x": 3714.3683364065696,
         "y": 654.1308142720478
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786733272524",
@@ -808,7 +810,8 @@
       "position": {
         "x": 3297.332426765895,
         "y": 1223.1118436152497
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786735397636",
@@ -1995,7 +1998,8 @@
       "position": {
         "x": 2823.7366892558484,
         "y": 973.648865565112
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786737317927",
@@ -2025,7 +2029,8 @@
       "position": {
         "x": 2809.7366892558484,
         "y": 986.8488625133542
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786737366436",
@@ -2087,7 +2092,8 @@
       "position": {
         "x": 2757.7366892558484,
         "y": 1012.0488594615964
-      }
+      },
+      "container": "nero_box"
     },
     {
       "id": "manual-loot-1786737427073",
@@ -2407,7 +2413,7 @@
     {
       "id": "manual-loot-1786737765357",
       "type": "loot_item",
-      "title": "Ammo Tin",
+      "title": "Machete",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -2977,7 +2983,7 @@
     {
       "id": "manual-loot-1786738267115",
       "type": "loot_item",
-      "title": "Hatchet",
+      "title": "Fire Axe",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -3487,7 +3493,8 @@
         "x": 3158.7495667523226,
         "y": 1602.2053170808088
       },
-      "oneTimeSpawn": true
+      "oneTimeSpawn": true,
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786778151722",
@@ -3622,7 +3629,8 @@
       "position": {
         "x": 3201.758924200044,
         "y": 1608.5294342939662
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786778256509",
@@ -3822,7 +3830,8 @@
         "x": 3263.3495728558382,
         "y": 1603.2053094514142
       },
-      "oneTimeSpawn": true
+      "oneTimeSpawn": true,
+      "container": "box"
     },
     {
       "id": "manual-loot-1786778498493",
@@ -4607,7 +4616,8 @@
       "position": {
         "x": 3180.832281418399,
         "y": 1798.4492797489465
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786781485737",
@@ -4654,7 +4664,8 @@
       "position": {
         "x": 3082.03229362543,
         "y": 1876.2492828007043
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786781552288",
@@ -4689,7 +4700,7 @@
     {
       "id": "manual-loot-1786781558907",
       "type": "loot_item",
-      "title": "Growler",
+      "title": "Rag",
       "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
@@ -4699,7 +4710,8 @@
       "position": {
         "x": 3057.841677013093,
         "y": 1878.773396962104
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786781592359",
@@ -4789,7 +4801,8 @@
       "position": {
         "x": 3025.8322890477934,
         "y": 1897.0492858524622
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786781661721",
@@ -4849,7 +4862,8 @@
       "position": {
         "x": 3002.432295151309,
         "y": 1931.4492797489465
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1786781745760",
@@ -4880,7 +4894,8 @@
         "x": 2970.03229362543,
         "y": 1945.0492858524622
       },
-      "oneTimeSpawn": true
+      "oneTimeSpawn": true,
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786781770340",
@@ -5915,7 +5930,8 @@
       "position": {
         "x": 2980.099321979151,
         "y": 2152.5277400983678
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786786046006",
@@ -5930,7 +5946,8 @@
       "position": {
         "x": 2977.7430597722946,
         "y": 2148.7438660853686
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786786050168",
@@ -6139,7 +6156,8 @@
       "position": {
         "x": 2500.7442612656955,
         "y": 1657.8265687021324
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786787650630",
@@ -6365,7 +6383,8 @@
       "position": {
         "x": 2483.149062487131,
         "y": 1621.253791828999
-      }
+      },
+      "container": "cabinet"
     },
     {
       "id": "manual-loot-1786788361928",
@@ -6445,7 +6464,8 @@
       "position": {
         "x": 2543.8328793939827,
         "y": 1642.342695369929
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786788974390",
@@ -6461,7 +6481,8 @@
       "position": {
         "x": 2522,
         "y": 1636
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786788990810",
@@ -6573,7 +6594,8 @@
       "position": {
         "x": 2638,
         "y": 1654
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786792690018",
@@ -6895,7 +6917,8 @@
       "position": {
         "x": 2452.4998664332284,
         "y": 1239.8326818733342
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786793468896",
@@ -7665,7 +7688,8 @@
       "position": {
         "x": 2695,
         "y": 931
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786794248178",
@@ -7877,55 +7901,6 @@
       }
     },
     {
-      "id": "manual-loot-1786803510890",
-      "type": "loot_item",
-      "title": "Car Hood",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "",
-      "quantity": 1,
-      "oneTimeSpawn": true,
-      "position": {
-        "x": 1787,
-        "y": 1785
-      },
-      "vehicle": "car"
-    },
-    {
-      "id": "manual-loot-1786803620590",
-      "type": "collectible_plant",
-      "title": "Collectible Plant",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Species: Bristly Manzanita",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1766.404750229779,
-        "y": 1683.07424323074
-      }
-    },
-    {
-      "id": "manual-loot-1786803633749",
-      "type": "collectible_plant",
-      "title": "Cedar Sapling",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1783.6428771865033,
-        "y": 1657.432526094701
-      }
-    },
-    {
       "id": "manual-loot-1786803642207",
       "type": "loot_item",
       "title": "Bandage",
@@ -7939,294 +7914,6 @@
       "position": {
         "x": 2922.2513452267335,
         "y": 1618.0735678827125
-      }
-    },
-    {
-      "id": "manual-loot-1786803657084",
-      "type": "loot_item",
-      "title": "Kerosene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1779.1537321974695,
-        "y": 1654.2774632748012
-      }
-    },
-    {
-      "id": "manual-loot-1786808192526",
-      "type": "loot_item",
-      "title": "Gas Can",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2329.0718120938077,
-        "y": 1620.6048175592873
-      }
-    },
-    {
-      "id": "manual-loot-1786808201377",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2330,
-        "y": 1619
-      }
-    },
-    {
-      "id": "manual-loot-1786808215965",
-      "type": "loot_item",
-      "title": "Kerosene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2332.007007895867,
-        "y": 1620.9254236742815
-      }
-    },
-    {
-      "id": "manual-loot-1786808232174",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2314.905976512734,
-        "y": 1611.9725017392807
-      }
-    },
-    {
-      "id": "manual-loot-1786808272098",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2327.202971474114,
-        "y": 1628.6431206223765
-      }
-    },
-    {
-      "id": "manual-loot-1786808309946",
-      "type": "loot_item",
-      "title": "Gun Powder",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2322.768149377619,
-        "y": 1637.512761947993
-      }
-    },
-    {
-      "id": "manual-loot-1786808318790",
-      "type": "loot_item",
-      "title": "Bottle",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2319.9118245937593,
-        "y": 1639.6174250315062
-      }
-    },
-    {
-      "id": "manual-loot-1786808421688",
-      "type": "loot_item",
-      "title": "Bandage",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2330.1344644351693,
-        "y": 1641.6469170704509
-      }
-    },
-    {
-      "id": "manual-loot-1786808434056",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2328.029807086402,
-        "y": 1644.6535696065835
-      }
-    },
-    {
-      "id": "manual-loot-1786808437755",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2332,
-        "y": 1646
-      }
-    },
-    {
-      "id": "manual-loot-1786808459441",
-      "type": "loot_item",
-      "title": "Kerosene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2337.049779031664,
-        "y": 1651.3433882736097
-      }
-    },
-    {
-      "id": "manual-loot-1786808469502",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2339.229607425,
-        "y": 1648.787727596414
-      }
-    },
-    {
-      "id": "manual-loot-1786808486926",
-      "type": "loot_item",
-      "title": "Ammo Tin",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": true,
-      "position": {
-        "x": 2341,
-        "y": 1646
-      }
-    },
-    {
-      "id": "manual-loot-1786808525179",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2344,
-        "y": 1653
-      }
-    },
-    {
-      "id": "manual-loot-1786808560347",
-      "type": "loot_item",
-      "title": "Airbag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2347.1220853860555,
-        "y": 1654.7258816957205
-      }
-    },
-    {
-      "id": "manual-loot-1786808594450",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2353,
-        "y": 1647
-      }
-    },
-    {
-      "id": "manual-loot-1786808602197",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 2353.0112600162543,
-        "y": 1647.6079398959257
       }
     },
     {
@@ -8278,454 +7965,6 @@
       }
     },
     {
-      "id": "manual-loot-1786819808637",
-      "type": "loot_item",
-      "title": "Poison",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1410.9374670622483,
-        "y": 1713.1869442389182
-      }
-    },
-    {
-      "id": "manual-loot-1786819814611",
-      "type": "loot_item",
-      "title": "Kerosene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1411.0208003955815,
-        "y": 1712.986942204413
-      }
-    },
-    {
-      "id": "manual-loot-1786819823944",
-      "type": "loot_item",
-      "title": "Bandage",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1412.3548613302332,
-        "y": 1713.0835119968158
-      }
-    },
-    {
-      "id": "manual-loot-1786819850974",
-      "type": "loot_item",
-      "title": "Gun Powder",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1408.0041276253994,
-        "y": 1718.1869442389182
-      }
-    },
-    {
-      "id": "manual-loot-1786819931746",
-      "type": "loot_item",
-      "title": "Ammo Tin",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": true,
-      "position": {
-        "x": 1379.9374670622483,
-        "y": 1729.986942204413
-      }
-    },
-    {
-      "id": "manual-loot-1786819956198",
-      "type": "loot_item",
-      "title": "Growler",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1365.9374619759853,
-        "y": 1723.7202745204938
-      }
-    },
-    {
-      "id": "manual-loot-1786819961520",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1365.9541296599045,
-        "y": 1723.7202745204938
-      }
-    },
-    {
-      "id": "manual-loot-1786819972430",
-      "type": "loot_item",
-      "title": "Bandage",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1367.0822606766305,
-        "y": 1723.8924273997804
-      }
-    },
-    {
-      "id": "manual-loot-1786819998498",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1367.8041306771572,
-        "y": 1715.920276554999
-      }
-    },
-    {
-      "id": "manual-loot-1786820001737",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1367.9541296599045,
-        "y": 1716.2536048020693
-      }
-    },
-    {
-      "id": "manual-loot-1786820017881",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1359.2041296599045,
-        "y": 1706.6536037848166
-      }
-    },
-    {
-      "id": "manual-loot-1786820021587",
-      "type": "loot_item",
-      "title": "Alarm Clock",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1359.2874629932378,
-        "y": 1707.2536048020693
-      }
-    },
-    {
-      "id": "manual-loot-1786820026590",
-      "type": "loot_item",
-      "title": "Polystyrene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1361.1541316944097,
-        "y": 1707.386938644029
-      }
-    },
-    {
-      "id": "manual-loot-1786820050766",
-      "type": "loot_item",
-      "title": "Spark Igniter",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1368.0041276253994,
-        "y": 1708.1202709601096
-      }
-    },
-    {
-      "id": "manual-loot-1786820110940",
-      "type": "loot_item",
-      "title": "Growler",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1373.0041276253994,
-        "y": 1683.2536073452009
-      }
-    },
-    {
-      "id": "manual-loot-1786820131339",
-      "type": "loot_item",
-      "title": "Machete",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1405.3374609587327,
-        "y": 1688.1202735032412
-      }
-    },
-    {
-      "id": "manual-loot-1786820141673",
-      "type": "loot_item",
-      "title": "Nails",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1406.4707922575608,
-        "y": 1691.386938644029
-      }
-    },
-    {
-      "id": "manual-loot-1786820167059",
-      "type": "loot_item",
-      "title": "Bottle",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1392.9374568897222,
-        "y": 1709.3202704514833
-      }
-    },
-    {
-      "id": "manual-loot-1786820171577",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "sometimes spawns as scrap",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1392.2207922575608,
-        "y": 1712.7869350836447
-      }
-    },
-    {
-      "id": "manual-loot-1786820176074",
-      "type": "loot_item",
-      "title": "Spark Igniter",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1392.8207881885503,
-        "y": 1709.920271468736
-      }
-    },
-    {
-      "id": "manual-loot-1786820196337",
-      "type": "loot_item",
-      "title": "Nails",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1396.67078411954,
-        "y": 1711.5869381354025
-      }
-    },
-    {
-      "id": "manual-loot-1786820200478",
-      "type": "loot_item",
-      "title": "Rag",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1399.2707902230557,
-        "y": 1713.0536027675641
-      }
-    },
-    {
-      "id": "manual-loot-1786820204697",
-      "type": "loot_item",
-      "title": "Bandage",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1397.8215157898687,
-        "y": 1715.8834997897845
-      }
-    },
-    {
-      "id": "manual-loot-1786820214992",
-      "type": "loot_item",
-      "title": "Polystyrene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1403.4261756314331,
-        "y": 1711.9502820384791
-      }
-    },
-    {
-      "id": "manual-loot-1786820220029",
-      "type": "loot_item",
-      "title": "Bottle",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1391.537452820712,
-        "y": 1722.7202643479677
-      }
-    },
-    {
-      "id": "manual-loot-1786820226360",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1393.4207841195398,
-        "y": 1722.1869340663923
-      }
-    },
-    {
-      "id": "manual-loot-1786820252118",
-      "type": "loot_item",
-      "title": "Searchable Body",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1431.8742898083417,
-        "y": 1689.3129297156072
-      }
-    },
-    {
-      "id": "manual-loot-1786820255362",
-      "type": "loot_item",
-      "title": "Searchable Body",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1364.7477538246565,
-        "y": 1710.370560402724
-      }
-    },
-    {
       "id": "manual-loot-1786820273559",
       "type": "collectible_ipca",
       "title": "IPCA Tech",
@@ -8740,87 +7979,12 @@
         "x": 2480.435061455866,
         "y": 1627.3302424714927
       },
-      "icon": "ipca"
-    },
-    {
-      "id": "manual-loot-1786820304167",
-      "type": "loot_item",
-      "title": "Medkit",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1376.6229855630706,
-        "y": 1689.103951730415
-      }
-    },
-    {
-      "id": "manual-loot-1786820367633",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1283.200814519267,
-        "y": 1682.4152733956298
-      }
-    },
-    {
-      "id": "manual-loot-1786820384748",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1391.1640168370325,
-        "y": 1700.5444144752028
-      }
-    },
-    {
-      "id": "manual-loot-1786820392199",
-      "type": "loot_item",
-      "title": "Scrap",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1281.7341498871056,
-        "y": 1700.0152744128825
-      }
-    },
-    {
-      "id": "manual-loot-1786820397268",
-      "type": "loot_item",
-      "title": "Kerosene",
-      "location": "Manual placement",
-      "region": "Cascades",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1281.6674893239544,
-        "y": 1700.2819420968017
-      }
+      "icon": "ipca",
+      "container": "body",
+      "body": "nero",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "manual-loot-1786877189859",
@@ -10087,7 +9251,8 @@
       "position": {
         "x": 2414.8430117207977,
         "y": 828.6920360322019
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1786994389424",
@@ -10460,7 +9625,8 @@
       "position": {
         "x": 2562.641574780224,
         "y": 859.0398724410115
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786994739199",
@@ -10896,7 +10062,12 @@
       "position": {
         "x": 3843.3941,
         "y": 710.9106
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-dd64dccab445d2ab",
@@ -10913,7 +10084,12 @@
       "position": {
         "x": 2815.848,
         "y": 996.0527
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-292edce91b7394ae",
@@ -10930,7 +10106,12 @@
       "position": {
         "x": 2867.4309,
         "y": 2131.2702
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-8aa71979b4768992",
@@ -10947,7 +10128,8 @@
       "position": {
         "x": 3511.125,
         "y": 644.3967
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-09d5460f4163030d",
@@ -10964,7 +10146,8 @@
       "position": {
         "x": 2531.1605,
         "y": 658.0493
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-4e9ff7e00fb1a616",
@@ -10981,7 +10164,8 @@
       "position": {
         "x": 3871.7517,
         "y": 726.8304
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-04dac5337b081081",
@@ -10998,7 +10182,8 @@
       "position": {
         "x": 2791.6173,
         "y": 947.4517
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-693c1f12848d3efc",
@@ -11015,7 +10200,8 @@
       "position": {
         "x": 3418.1253,
         "y": 1558.8453
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-e9f5627a6d2c5b5d",
@@ -11032,7 +10218,8 @@
       "position": {
         "x": 2494.3692,
         "y": 1632.1392
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-950fb22899178f1c",
@@ -11049,7 +10236,8 @@
       "position": {
         "x": 2861.4345,
         "y": 2137.3246
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-0fefefa3ca3fae63",
@@ -11474,7 +10662,7 @@
     {
       "id": "map-location-1786981001971",
       "title": "Jefferson Rail Tunnel Ambush Camp",
-      "type": "ambush_camp",
+      "type": "nero_checkpoint",
       "note": "",
       "position": {
         "x": 3024.253562751335,
@@ -11502,6 +10690,75 @@
       "position": {
         "x": 2778,
         "y": 543.6
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787586260787",
+      "title": "Marauders",
+      "type": "random_encounter",
+      "note": "Spotted during night",
+      "position": {
+        "x": 845.9991497138985,
+        "y": 4918.7926705328655
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787587744259",
+      "title": "Hostage",
+      "type": "random_encounter",
+      "note": "1 hostage held by 4 Marauders.\nSpotted during night",
+      "position": {
+        "x": 966.6658168103356,
+        "y": 4729.476393542546
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787588530849",
+      "title": "Sniper",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "position": {
+        "x": 1244.8164752289988,
+        "y": 4755.012971263068
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787681553096",
+      "title": "Snare Trap",
+      "type": "random_encounter",
+      "note": "Spotted during night",
+      "photos": [],
+      "position": {
+        "x": 2471.438359893537,
+        "y": 4695.697030263582
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787682907214",
+      "title": "Sniper Ambush",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "photos": [],
+      "position": {
+        "x": 2326.412093101771,
+        "y": 5238.647371625907
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1787683477149",
+      "title": "Snare Trap",
+      "type": "random_encounter",
+      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time.\nPlays once.",
+      "photos": [],
+      "position": {
+        "x": 2466.814136480005,
+        "y": 5200.790764230019
       },
       "region": "Cascades"
     },
@@ -11717,18 +10974,6 @@
       "region": "Cascades"
     },
     {
-      "id": "old-frog-map-04",
-      "title": "West Cascades tower ×2 (approximate)",
-      "type": "frog_jump",
-      "note": "2 jumps around here. Approximate spot from an old frog map.",
-      "photos": [],
-      "position": {
-        "x": 2471,
-        "y": 1264
-      },
-      "region": "Cascades"
-    },
-    {
       "id": "old-frog-map-07",
       "title": "Near Horse Creek ×2 (approximate)",
       "type": "frog_jump",
@@ -11737,6 +10982,30 @@
       "position": {
         "x": 3224,
         "y": 1594
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1798317965544",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Newts at first mission crazy willies.",
+      "photos": [],
+      "position": {
+        "x": 2462.6591063487076,
+        "y": 1252.9979111449445
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "map-location-1798317988441",
+      "title": "West Cascades tower ×2 (approximate)",
+      "type": "frog_jump",
+      "note": "2 jumps around here. Approximate spot from an old frog map.",
+      "photos": [],
+      "position": {
+        "x": 2432.6591012624444,
+        "y": 1268.9069941934472
       },
       "region": "Cascades"
     }

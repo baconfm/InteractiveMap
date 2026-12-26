@@ -20,6 +20,54 @@
       "photos": []
     },
     {
+      "id": "manual-loot-1786803620590",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Bristly Manzanita",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1766.404750229779,
+        "y": 1683.07424323074
+      }
+    },
+    {
+      "id": "manual-loot-1786803633749",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1783.6428771865033,
+        "y": 1657.432526094701
+      }
+    },
+    {
+      "id": "manual-loot-1786803657084",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1779.1537321974695,
+        "y": 1654.2774632748012
+      }
+    },
+    {
       "id": "manual-loot-1786803704641",
       "type": "loot_item",
       "title": "Can",
@@ -130,7 +178,8 @@
       "position": {
         "x": 1910,
         "y": 1581
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786803849481",
@@ -469,7 +518,8 @@
       "position": {
         "x": 1923.876141043593,
         "y": 1591.4703608836332
-      }
+      },
+      "container": "cabinet"
     },
     {
       "id": "manual-loot-1786804467374",
@@ -485,22 +535,6 @@
       "position": {
         "x": 1921,
         "y": 1594
-      }
-    },
-    {
-      "id": "manual-loot-1786804476372",
-      "type": "loot_item",
-      "title": "Sterilizer",
-      "location": "Manual placement",
-      "region": "Belknap",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": false,
-      "position": {
-        "x": 1918,
-        "y": 1595
       }
     },
     {
@@ -710,7 +744,8 @@
       "position": {
         "x": 1977.0761532506242,
         "y": 1611.7370336538154
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786804855732",
@@ -759,7 +794,8 @@
       "position": {
         "x": 2015,
         "y": 1604
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786805022479",
@@ -775,7 +811,8 @@
       "position": {
         "x": 2012.0094876012101,
         "y": 1589.137032636563
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786805115197",
@@ -871,12 +908,13 @@
       "position": {
         "x": 1986.676149181614,
         "y": 1583.6036947255927
-      }
+      },
+      "container": "safe"
     },
     {
       "id": "manual-loot-1786805185822",
       "type": "loot_item",
-      "title": "Nails",
+      "title": "Nest Residue",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
@@ -919,7 +957,8 @@
       "position": {
         "x": 2001.3618397671517,
         "y": 1572.605712691827
-      }
+      },
+      "container": "fridge"
     },
     {
       "id": "manual-loot-1786805305401",
@@ -1031,7 +1070,8 @@
       "position": {
         "x": 2013.5428102533913,
         "y": 1552.0036962514716
-      }
+      },
+      "container": "fridge"
     },
     {
       "id": "manual-loot-1786805472479",
@@ -1063,7 +1103,8 @@
       "position": {
         "x": 1987,
         "y": 1557
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786805509223",
@@ -1079,7 +1120,8 @@
       "position": {
         "x": 1984,
         "y": 1553
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786805525911",
@@ -1143,7 +1185,8 @@
       "position": {
         "x": 1977.0761430780983,
         "y": 1538.0036937083403
-      }
+      },
+      "container": "fridge"
     },
     {
       "id": "manual-loot-1786805555449",
@@ -1559,7 +1602,8 @@
       "position": {
         "x": 1913,
         "y": 1624
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786806400407",
@@ -1628,7 +1672,7 @@
     {
       "id": "manual-loot-1786806470195",
       "type": "loot_item",
-      "title": "Machete",
+      "title": "Hatchet",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
@@ -2199,7 +2243,8 @@
       "position": {
         "x": 2162,
         "y": 1518
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786807824835",
@@ -2360,7 +2405,8 @@
       "position": {
         "x": 2277,
         "y": 1616
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786808125957",
@@ -2408,6 +2454,280 @@
       "position": {
         "x": 2305,
         "y": 1629
+      },
+      "container": "car_trunk"
+    },
+    {
+      "id": "manual-loot-1786808192526",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2329.0718120938077,
+        "y": 1620.6048175592873
+      }
+    },
+    {
+      "id": "manual-loot-1786808201377",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2330,
+        "y": 1619
+      }
+    },
+    {
+      "id": "manual-loot-1786808215965",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2332.007007895867,
+        "y": 1620.9254236742815
+      }
+    },
+    {
+      "id": "manual-loot-1786808232174",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2314.905976512734,
+        "y": 1611.9725017392807
+      }
+    },
+    {
+      "id": "manual-loot-1786808272098",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2327.202971474114,
+        "y": 1628.6431206223765
+      }
+    },
+    {
+      "id": "manual-loot-1786808309946",
+      "type": "loot_item",
+      "title": "Gun Powder",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2322.768149377619,
+        "y": 1637.512761947993
+      }
+    },
+    {
+      "id": "manual-loot-1786808318790",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2319.9118245937593,
+        "y": 1639.6174250315062
+      }
+    },
+    {
+      "id": "manual-loot-1786808421688",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2330.1344644351693,
+        "y": 1641.6469170704509
+      }
+    },
+    {
+      "id": "manual-loot-1786808434056",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2328.029807086402,
+        "y": 1644.6535696065835
+      }
+    },
+    {
+      "id": "manual-loot-1786808437755",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2332,
+        "y": 1646
+      }
+    },
+    {
+      "id": "manual-loot-1786808459441",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2337.049779031664,
+        "y": 1651.3433882736097
+      }
+    },
+    {
+      "id": "manual-loot-1786808469502",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2339.229607425,
+        "y": 1648.787727596414
+      }
+    },
+    {
+      "id": "manual-loot-1786808486926",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2341,
+        "y": 1646
+      },
+      "container": "car_trunk"
+    },
+    {
+      "id": "manual-loot-1786808525179",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2344,
+        "y": 1653
+      }
+    },
+    {
+      "id": "manual-loot-1786808560347",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2347.1220853860555,
+        "y": 1654.7258816957205
+      }
+    },
+    {
+      "id": "manual-loot-1786808594450",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2353,
+        "y": 1647
+      }
+    },
+    {
+      "id": "manual-loot-1786808602197",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2353.0112600162543,
+        "y": 1647.6079398959257
       }
     },
     {
@@ -2506,7 +2826,8 @@
       "position": {
         "x": 1669.743176827428,
         "y": 1616.2561522258904
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786819725500",
@@ -2522,6 +2843,156 @@
       "position": {
         "x": 1663.743176827428,
         "y": 1636.3894835247186
+      },
+      "container": "car_trunk"
+    },
+    {
+      "id": "manual-loot-1786820110940",
+      "type": "loot_item",
+      "title": "Growler",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1373.0041276253994,
+        "y": 1683.2536073452009
+      }
+    },
+    {
+      "id": "manual-loot-1786820131339",
+      "type": "loot_item",
+      "title": "Machete",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1405.3374609587327,
+        "y": 1688.1202735032412
+      }
+    },
+    {
+      "id": "manual-loot-1786820141673",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1406.4707922575608,
+        "y": 1691.386938644029
+      }
+    },
+    {
+      "id": "manual-loot-1786820252118",
+      "type": "loot_item",
+      "title": "Searchable Body",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1431.8742898083417,
+        "y": 1689.3129297156072
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Bandage"
+      ]
+    },
+    {
+      "id": "manual-loot-1786820304167",
+      "type": "loot_item",
+      "title": "Medkit",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1376.6229855630706,
+        "y": 1689.103951730415
+      }
+    },
+    {
+      "id": "manual-loot-1786820367633",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1283.200814519267,
+        "y": 1682.4152733956298
+      }
+    },
+    {
+      "id": "manual-loot-1786820384748",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1391.1640168370325,
+        "y": 1700.5444144752028
+      }
+    },
+    {
+      "id": "manual-loot-1786820392199",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1281.7341498871056,
+        "y": 1700.0152744128825
+      }
+    },
+    {
+      "id": "manual-loot-1786820397268",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1281.6674893239544,
+        "y": 1700.2819420968017
       }
     },
     {
@@ -3409,7 +3880,8 @@
       "position": {
         "x": 904.5857015479373,
         "y": 1443.6967098126588
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786870255248",
@@ -3426,7 +3898,8 @@
         "x": 912,
         "y": 1448
       },
-      "photos": []
+      "photos": [],
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786870290775",
@@ -3650,7 +4123,8 @@
       "position": {
         "x": 825.2382987025422,
         "y": 1110.484321145282
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786870672836",
@@ -3782,7 +4256,8 @@
       "position": {
         "x": 964.4896839620523,
         "y": 939.0158498152322
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786870857395",
@@ -4039,7 +4514,8 @@
         "x": 998,
         "y": 959
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786871458016",
@@ -4267,7 +4743,8 @@
         "x": 877,
         "y": 674
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786871746525",
@@ -4479,7 +4956,8 @@
         "x": 1065,
         "y": 579
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786872675841",
@@ -4735,7 +5213,8 @@
       "position": {
         "x": 1117.0921619301782,
         "y": 556.0052314897816
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1786872868519",
@@ -4847,7 +5326,8 @@
       "position": {
         "x": 1059.4921456541367,
         "y": 562.5385630429229
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786873010064",
@@ -4911,7 +5391,8 @@
       "position": {
         "x": 1063.2921436196314,
         "y": 537.5385630429229
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786873063380",
@@ -4927,7 +5408,8 @@
       "position": {
         "x": 1061.82547898747,
         "y": 520.1385640601756
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786873069656",
@@ -5023,7 +5505,8 @@
       "position": {
         "x": 1051.8254688149439,
         "y": 498.53856431448867
-      }
+      },
+      "container": "nero_box"
     },
     {
       "id": "manual-loot-1786873155925",
@@ -5039,7 +5522,8 @@
       "position": {
         "x": 1041.8254688149439,
         "y": 497.20523098115535
-      }
+      },
+      "container": "nero_box"
     },
     {
       "id": "manual-loot-1786873168682",
@@ -5343,7 +5827,8 @@
       "position": {
         "x": 992.1588072345403,
         "y": 562.6052363217315
-      }
+      },
+      "container": "nero_box"
     },
     {
       "id": "manual-loot-1786873458754",
@@ -5471,7 +5956,8 @@
       "position": {
         "x": 926.6921273435897,
         "y": 565.6052337786
-      }
+      },
+      "container": "nero_box"
     },
     {
       "id": "manual-loot-1786873564758",
@@ -5760,7 +6246,8 @@
         "x": 1203,
         "y": 803
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786876436189",
@@ -5938,7 +6425,8 @@
         "x": 1386,
         "y": 570
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786876792938",
@@ -6099,7 +6587,8 @@
       "position": {
         "x": 1399.3060279772615,
         "y": 569.7598979215884
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1786876916104",
@@ -6389,7 +6878,8 @@
       "position": {
         "x": 2184.478045314478,
         "y": 624.858966538377
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786993905433",
@@ -6613,7 +7103,8 @@
       "position": {
         "x": 2227.0035296722276,
         "y": 721.0636539973941
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786994250012",
@@ -7049,7 +7540,8 @@
       "position": {
         "x": 2027.8231578944603,
         "y": 687.1526497749783
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786995192923",
@@ -7354,7 +7846,8 @@
       "position": {
         "x": 1991.9787126775805,
         "y": 732.6620964915303
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786995511433",
@@ -7387,7 +7880,8 @@
       "position": {
         "x": 1972.8124579073976,
         "y": 719.3584597589005
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786996134642",
@@ -7419,7 +7913,8 @@
       "position": {
         "x": 1990.5465709372804,
         "y": 677.5942370335803
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786996216860",
@@ -7483,7 +7978,8 @@
       "position": {
         "x": 1969.8019306483652,
         "y": 679.0598915429686
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786996278416",
@@ -7499,7 +7995,8 @@
       "position": {
         "x": 1961.6844502032664,
         "y": 676.3540672510675
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786996286604",
@@ -7513,8 +8010,8 @@
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
-        "x": 1963.713820314541,
-        "y": 669.1385332828661
+        "x": 1551.4777980644312,
+        "y": 721.059694656112
       }
     },
     {
@@ -7787,7 +8284,8 @@
       "position": {
         "x": 1930.4547284829664,
         "y": 682.8931394692469
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786996914191",
@@ -7836,7 +8334,8 @@
       "position": {
         "x": 1939.586886414307,
         "y": 679.1726301217085
-      }
+      },
+      "container": "ambulance"
     },
     {
       "id": "manual-loot-1786996956932",
@@ -7852,7 +8351,8 @@
       "position": {
         "x": 1908.4698881339557,
         "y": 708.3729893001292
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786996971981",
@@ -8029,7 +8529,8 @@
       "position": {
         "x": 1895.2502483123226,
         "y": 633.6159542441766
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786997196342",
@@ -8238,7 +8739,8 @@
       "position": {
         "x": 1863.0667699481235,
         "y": 737.4403410304944
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786997369754",
@@ -8254,7 +8756,8 @@
       "position": {
         "x": 1872.991015146691,
         "y": 737.5161060044528
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786997383017",
@@ -8286,7 +8789,8 @@
       "position": {
         "x": 1892.7635924369133,
         "y": 734.7791413261031
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786997409152",
@@ -9470,7 +9974,8 @@
       "position": {
         "x": 2111.338617706817,
         "y": 1357.0822096387665
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787590685021",
@@ -9553,7 +10058,8 @@
         "x": 2004,
         "y": 1411
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787590786808",
@@ -9712,8 +10218,8 @@
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
-        "x": 2021.2234353852045,
-        "y": 1373.1319466833756
+        "x": 2020.8698943288894,
+        "y": 1373.5359841589616
       }
     },
     {
@@ -10998,7 +11504,7 @@
     {
       "id": "manual-loot-1787592946957",
       "type": "loot_item",
-      "title": "Medkit",
+      "title": "Molotov",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
@@ -11147,7 +11653,8 @@
       "position": {
         "x": 1397.3235596751738,
         "y": 1040.9643305902125
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787593361087",
@@ -11196,7 +11703,8 @@
       "position": {
         "x": 1383.3913830861645,
         "y": 1051.6007241188927
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787593388954",
@@ -11246,7 +11754,8 @@
       "position": {
         "x": 1377.099432692997,
         "y": 1041.5635721031256
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787593428585",
@@ -11262,7 +11771,8 @@
       "position": {
         "x": 1368.859975042174,
         "y": 1052.4995713013645
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787593443512",
@@ -11526,7 +12036,8 @@
         "x": 1632,
         "y": 827
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787597169936",
@@ -12244,7 +12755,12 @@
       "position": {
         "x": 2329.3409,
         "y": 775.2209
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-3d9592435d134d9b",
@@ -12261,7 +12777,12 @@
       "position": {
         "x": 727.0025,
         "y": 1110.8952
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-9708e17e2f7c8cd7",
@@ -12278,7 +12799,12 @@
       "position": {
         "x": 1363.981,
         "y": 1726.1111
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-a3a757c7a583ce84",
@@ -12295,7 +12821,8 @@
       "position": {
         "x": 2321.145,
         "y": 803.7155
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-c830258c95f86bd2",
@@ -12312,7 +12839,8 @@
       "position": {
         "x": 829.4146,
         "y": 933.473
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-c17c0f3eb020b61e",
@@ -12329,7 +12857,8 @@
       "position": {
         "x": 735.8629,
         "y": 1116.7093
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-23eb4c5107f5455a",
@@ -12346,7 +12875,8 @@
       "position": {
         "x": 1378.6518,
         "y": 1688.1426
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-ec4f3ec483d3c6f0",
@@ -13096,38 +13626,146 @@
       "region": "Belknap"
     },
     {
-      "id": "old-frog-map-05",
-      "title": "Belknap Caves (approximate)",
-      "type": "frog_jump",
-      "note": "Approximate spot from an old frog map.",
-      "photos": [],
-      "position": {
-        "x": 2041,
-        "y": 1348
-      },
-      "region": "Belknap"
-    },
-    {
       "id": "old-frog-map-06",
       "title": "Southwest Belknap (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
-        "x": 1095,
-        "y": 1502
+        "x": 1110.4040425618489,
+        "y": 1518.4646453857422
       },
       "region": "Belknap"
     },
     {
-      "id": "old-frog-map-08",
-      "title": "South Belknap ×2 (approximate)",
+      "id": "map-location-1798316337135",
+      "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
-      "note": "2 jumps around here. Approximate spot from an old frog map.",
+      "note": "Newts at first mission crazy willies.",
       "photos": [],
       "position": {
-        "x": 1917,
-        "y": 1595
+        "x": 2050.0927237381406,
+        "y": 1529.1361807649375
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798316587862",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Newts at first mission crazy willies.",
+      "photos": [],
+      "position": {
+        "x": 1960.1432405024634,
+        "y": 1584.6412288809859
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798316826837",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Newts at first mission crazy willies.",
+      "photos": [],
+      "position": {
+        "x": 1932.971523176617,
+        "y": 1577.1664770906211
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798316834424",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Newts at first mission crazy willies.",
+      "photos": [],
+      "position": {
+        "x": 1920.2442536860572,
+        "y": 1590.3987972403609
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798318597597",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map.",
+      "photos": [],
+      "position": {
+        "x": 2019.8005933466886,
+        "y": 1373.901348449225
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798318691265",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map.",
+      "photos": [],
+      "position": {
+        "x": 1993.5884656611418,
+        "y": 1378.8003403518942
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798318928312",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map.",
+      "photos": [],
+      "position": {
+        "x": 2006.1137189570402,
+        "y": 1238.699339883958
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "map-location-1798319312430",
+      "title": "Belknap Caves (approximate)",
+      "type": "frog_jump",
+      "note": "Approximate spot from an old frog map.",
+      "photos": [],
+      "position": {
+        "x": 886.0543829945809,
+        "y": 1598.4050120077234
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-rest-in-peace-table",
+      "title": "Rest in Peace Picnic Table",
+      "type": "frog_jump",
+      "note": "On the picnic table pushed against the green-roofed \"REST IN PEACE\" board. Crouch on the end by the board.\nThe first frog jump found by prediction from the game files. Tested in 1.07.",
+      "photos": [],
+      "position": {
+        "x": 862.7,
+        "y": 1592.5
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-heater-units-crazy-willies",
+      "title": "Heater Units at Crazy Willie's",
+      "type": "frog_jump",
+      "note": "Stand on top of the two metal heater units against the building, facing the wall.\nThe third frog jump found by prediction from the game files. Tested in 1.07.",
+      "photos": [],
+      "position": {
+        "x": 1972.1,
+        "y": 1539.1
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-truck-hood-mud-wall",
+      "title": "Truck Hood in the Ripper Mud Wall",
+      "type": "frog_jump",
+      "note": "Stand on the truck hood built into the mud wall, facing the wall, with the drop on Deacon's left. It's inside a tunnel, so it won't take you far.\nFound by prediction from the game files. Tested in 1.07.",
+      "photos": [],
+      "position": {
+        "x": 1605.9,
+        "y": 1049.4
       },
       "region": "Belknap"
     }

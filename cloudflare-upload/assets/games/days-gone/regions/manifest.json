@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T16:47:19.752Z",
+  "generatedAt": "2026-12-26T22:37:04.094Z",
   "regions": [
     {
       "id": "cascades",
       "label": "Cascades",
       "path": "assets/games/days-gone/regions/cascades.json",
-      "markerCount": 731,
-      "locationCount": 19
+      "markerCount": 677,
+      "locationCount": 26
     },
     {
       "id": "belknap",
       "label": "Belknap",
       "path": "assets/games/days-gone/regions/belknap.json",
-      "markerCount": 785,
-      "locationCount": 28
+      "markerCount": 813,
+      "locationCount": 37
     },
     {
       "id": "lost-lake",
@@ -27,15 +27,15 @@
       "id": "iron-butte",
       "label": "Iron Butte",
       "path": "assets/games/days-gone/regions/iron-butte.json",
-      "markerCount": 323,
-      "locationCount": 10
+      "markerCount": 348,
+      "locationCount": 11
     },
     {
       "id": "crater-lake",
       "label": "Crater Lake",
       "path": "assets/games/days-gone/regions/crater-lake.json",
       "markerCount": 1025,
-      "locationCount": 16
+      "locationCount": 10
     },
     {
       "id": "highway-97",
@@ -74,12 +74,12 @@
       "id": "frog-jumps",
       "path": "assets/games/days-gone/regions/maps/frog-jumps.json",
       "markerCount": 0,
-      "locationCount": 17
+      "locationCount": 28
     },
     {
       "id": "crafting",
       "path": "assets/games/days-gone/regions/maps/crafting.json",
-      "markerCount": 3224,
+      "markerCount": 3223,
       "locationCount": 0
     },
     {
@@ -122,7 +122,7 @@
       "id": "dev-map",
       "path": "assets/games/days-gone/optional-layers/dev-map.json",
       "markerCount": 0,
-      "locationCount": 26
+      "locationCount": 56
     }
   ]
 }

@@ -208,7 +208,8 @@
       "position": {
         "x": 2709.2029411743256,
         "y": 3661.2768257821294
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1786892594123",
@@ -224,7 +225,8 @@
       "position": {
         "x": 2723.802947277841,
         "y": 3677.610156572331
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786892609943",
@@ -1032,7 +1034,8 @@
       "position": {
         "x": 2702.813552842354,
         "y": 3379.7004333154873
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786894137501",
@@ -1084,7 +1087,8 @@
         "x": 2698,
         "y": 3368
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786894219215",
@@ -1198,7 +1202,8 @@
       "position": {
         "x": 2680.946894313708,
         "y": 3329.2337585108
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786894386323",
@@ -1214,7 +1219,8 @@
       "position": {
         "x": 2745.02161826915,
         "y": 3364.7808773537454
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786894388758",
@@ -1316,7 +1322,8 @@
         "x": 2449,
         "y": 3369
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786894716364",
@@ -1641,7 +1648,8 @@
       "position": {
         "x": 2357.606096888379,
         "y": 3125.0209180394636
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786895690389",
@@ -1674,7 +1682,8 @@
       "position": {
         "x": 2344.7541416440777,
         "y": 3126.197997226893
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786895722801",
@@ -1756,7 +1765,9 @@
         "x": 2220,
         "y": 3269
       },
-      "photos": []
+      "photos": [],
+      "container": "body",
+      "body": "marauder"
     },
     {
       "id": "manual-loot-1786895895175",
@@ -1901,7 +1912,8 @@
       "position": {
         "x": 2172.670797475907,
         "y": 3240.1177626603917
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1786895998350",
@@ -2399,7 +2411,8 @@
         "x": 2237,
         "y": 3262
       },
-      "photos": []
+      "photos": [],
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1786987194764",
@@ -2872,7 +2885,8 @@
         "x": 2998,
         "y": 2631
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787859894016",
@@ -4333,7 +4347,8 @@
         "x": 2050,
         "y": 2652
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787862457988",
@@ -4622,7 +4637,8 @@
       "position": {
         "x": 1920.2758806573863,
         "y": 2876.3384056113478
-      }
+      },
+      "container": "box"
     },
     {
       "id": "manual-loot-1787931629665",
@@ -5230,7 +5246,9 @@
       "position": {
         "x": 2105.6724447659226,
         "y": 3010.6385397790614
-      }
+      },
+      "container": "body",
+      "body": "marauder"
     },
     {
       "id": "manual-loot-1787932413189",
@@ -5263,7 +5281,8 @@
       "position": {
         "x": 2085.748189394829,
         "y": 2992.6840007979413
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787932443118",
@@ -5295,7 +5314,8 @@
       "position": {
         "x": 2080.748189394829,
         "y": 2986.774907576913
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787932463088",
@@ -5360,7 +5380,8 @@
       "position": {
         "x": 2179.301491937562,
         "y": 2846.610927935059
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787932849793",
@@ -5520,7 +5541,8 @@
       "position": {
         "x": 2352.0593633660947,
         "y": 2847.8433452161667
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787933043673",
@@ -5635,7 +5657,8 @@
         "x": 2710,
         "y": 3203
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787933614242",
@@ -6422,7 +6445,12 @@
       "position": {
         "x": 3156.1194796989353,
         "y": 3296.6539224304247
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "Medkit"
+      ]
     },
     {
       "id": "manual-loot-1787934438174",
@@ -7063,7 +7091,8 @@
       "position": {
         "x": 3132.1800774365656,
         "y": 3149.305437119552
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787934998642",
@@ -7336,7 +7365,8 @@
         "x": 3399,
         "y": 3030
       },
-      "photos": []
+      "photos": [],
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787935880655",
@@ -8272,7 +8302,8 @@
       "position": {
         "x": 3560.875059798807,
         "y": 2874.170889592773
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787936997411",
@@ -8304,12 +8335,13 @@
       "position": {
         "x": 3541.1023343756297,
         "y": 2898.4133110608723
-      }
+      },
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787937055576",
       "type": "loot_item",
-      "title": "Alarm Clock",
+      "title": "Car Alarm",
       "location": "Manual placement",
       "region": "Lost Lake",
       "grid": "Manual",
@@ -8320,7 +8352,8 @@
       "position": {
         "x": 3513.0601969289232,
         "y": 2749.5162000297473
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937066373",
@@ -8336,7 +8369,8 @@
       "position": {
         "x": 3517.7371914225573,
         "y": 2744.0431119140517
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937084828",
@@ -8353,7 +8387,8 @@
         "x": 3522,
         "y": 2737
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937115273",
@@ -9157,7 +9192,8 @@
       "position": {
         "x": 3437.3620643311856,
         "y": 2551.0809358760366
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937927680",
@@ -9173,7 +9209,8 @@
       "position": {
         "x": 3439.6347897543624,
         "y": 2545.171842655008
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937932710",
@@ -9254,7 +9291,8 @@
         "x": 3412,
         "y": 2537
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787937987866",
@@ -9543,12 +9581,13 @@
       "position": {
         "x": 3489.483285237761,
         "y": 2479.793053389057
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787938228950",
       "type": "loot_item",
-      "title": "Baseball Bat",
+      "title": "2x4",
       "location": "Manual placement",
       "region": "Lost Lake",
       "grid": "Manual",
@@ -9880,7 +9919,8 @@
         "x": 3205,
         "y": 2545
       },
-      "photos": []
+      "photos": [],
+      "container": "suv_trunk"
     },
     {
       "id": "manual-loot-1787939316495",
@@ -10107,7 +10147,8 @@
         "x": 3236,
         "y": 2532
       },
-      "photos": []
+      "photos": [],
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1787939469466",
@@ -10145,7 +10186,7 @@
     {
       "id": "manual-loot-1787939484286",
       "type": "loot_item",
-      "title": "2x4",
+      "title": "Baseball Bat",
       "location": "Manual placement",
       "region": "Lost Lake",
       "grid": "Manual",
@@ -11061,7 +11102,8 @@
       "position": {
         "x": 3761.2160762727835,
         "y": 2650.519971197255
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1789487177719",
@@ -11078,7 +11120,8 @@
       "position": {
         "x": 3756.8978898307264,
         "y": 2645.4442163958224
-      }
+      },
+      "container": "car_trunk"
     },
     {
       "id": "manual-loot-1789487187962",
@@ -11744,7 +11787,12 @@
       "position": {
         "x": 3512.4189,
         "y": 3291.792
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-a63f21096aa0b8fa",
@@ -11761,7 +11809,12 @@
       "position": {
         "x": 3095.7223,
         "y": 3336.5524
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-cbd5bb47da8a4f5b",
@@ -11778,7 +11831,12 @@
       "position": {
         "x": 2755.6243,
         "y": 3654.6449
-      }
+      },
+      "container": "body",
+      "body": "marauder",
+      "gives": [
+        "IPCA Tech"
+      ]
     },
     {
       "id": "game-348347db02170ad1",
@@ -11795,7 +11853,8 @@
       "position": {
         "x": 3826.9055,
         "y": 2130.6683
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-21b0de947ed3ae41",
@@ -11812,7 +11871,8 @@
       "position": {
         "x": 3513.1466,
         "y": 3277.8445
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-bcf9705cd3f827b1",
@@ -11829,7 +11889,8 @@
       "position": {
         "x": 3144.3513,
         "y": 3326.8411
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-4cfb4b15a450c0c5",
@@ -11846,7 +11907,8 @@
       "position": {
         "x": 2725.3444,
         "y": 3641.1824
-      }
+      },
+      "container": "nero_crate"
     },
     {
       "id": "game-c0b22c6b0881f0f7",
