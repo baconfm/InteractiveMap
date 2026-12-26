@@ -32,7 +32,7 @@ export function createMissionPicker({ initial, initialView, initialEnemies = fal
   const enemies = create("input", "", { type: "checkbox", checked: initialEnemies });
   const enemiesText = create("span", "", { textContent: "Show enemies" });
   const enemiesCount = create("span", "map-legend__count");
-  enemiesText.append(create("small", "", { textContent: "Ascending From the Underworld only, for now" }));
+  enemiesText.append(create("small", "", { textContent: "Spawn points from the game files" }));
   enemiesLabel.append(enemies, enemiesText, enemiesCount);
   const texts = create("details", "text-list__group mission-texts", { hidden: true });
   root.append(views, viewNote, enemiesLabel, summary, search, actions, list, nothing, texts);

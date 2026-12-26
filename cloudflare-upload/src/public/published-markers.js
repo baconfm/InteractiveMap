@@ -83,8 +83,8 @@ async function loadMissionPins(name) {
   const [loot, changes] = await Promise.all([loadLayerFile(name), loadAreas("mission-changes").catch((error) => { console.warn(error); })]);
   if (!changes) return { locationMarkers: loot };
   const missions = new Map(loot.map(({ mission }) => [mission.id, mission]));
-  // Missions without loot come right after another one. The rest closes the list.
-  changes.missions.forEach(({ after, ...mission }, index) => missions.set(mission.id, { ...mission, order: after ? missions.get(after).order + 0.1 : 1000 + index }));
+  // Missions without loot come right after another one, or open the list. The rest closes it.
+  changes.missions.forEach(({ after, first, ...mission }, index) => missions.set(mission.id, { ...mission, order: after ? missions.get(after).order + 0.01 : first ? -1 : 1000 + index }));
   const added = new Set(changes.added);
   return {
     locationMarkers: dedupeMarkers([

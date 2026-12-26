@@ -132,6 +132,7 @@ engine.onCameraChange = (camera) => {
   markerLayer.setView(camera, viewport);
   mapLocationLayer.setView(camera, viewport);
   lootLayer.setView(camera, viewport);
+  placeLinkedSpot(camera);
 };
 markerStore.subscribe((markers) => markerLayer.render(markers));
 markerStore.subscribe(() => markAutoSaved());
@@ -576,6 +577,49 @@ lootEditor.save.addEventListener("click", () => {
   });
 });
 
+// Links can open the editor in a second tab. Each tab holds the records in memory and saves all of them at once,
+// so a tab takes over what another one saved. Otherwise its next edit would erase that.
+const editorStores = [
+  [markerStore, () => { markerStore.markers = markerStore.read(); }],
+  [mapLocationStore, () => { mapLocationStore.markers = mapLocationStore.read(); }],
+  [mapLineStore, () => { mapLineStore.lines = JSON.parse(localStorage.getItem(mapLineStore.storageKey) ?? "[]"); }],
+];
+window.addEventListener("storage", ({ key }) => {
+  for (const [store, readSaved] of editorStores) {
+    if (key !== store.storageKey) continue;
+    readSaved();
+    store.hasSavedData = true;
+    store.listeners.forEach((listener) => listener(store.getAll()));
+    if (store === mapLineStore) mapLineLayer.render(mapLineStore.getAll());
+  }
+  if (!lootStore || ![lootStore.storageKey, `${lootStore.storageKey}:manual`, `${lootStore.storageKey}:bases`].includes(key)) return;
+  lootStore.manualMarkers = lootStore.readManual();
+  lootStore.overrides = lootStore.read();
+  lootStore.bases = lootStore.readBases();
+  lootStore.listeners.forEach((listener) => listener(lootStore.getAll(), "other tab"));
+});
+
+// editor-local.html?x=…&y=…&z=… opens the map at that spot. The crosshair is not a record, so nothing saves or publishes it.
+let linkedSpot;
+function placeLinkedSpot({ x, y, zoom }) {
+  if (!linkedSpot) return;
+  const { offsetLeft, offsetTop } = engine.viewport;
+  linkedSpot.element.style.transform = `translate(${offsetLeft + x + linkedSpot.x * zoom}px, ${offsetTop + y + linkedSpot.y * zoom}px)`;
+}
+function openLinkedSpot() {
+  const params = new URLSearchParams(window.location.search);
+  const [x, y] = ["x", "y"].map((name) => Number.parseFloat(params.get(name)));
+  const { width, height } = daysGoneMap.size;
+  if (!(x >= 0 && x <= width && y >= 0 && y <= height)) return;
+  const element = document.querySelector("#linked-spot");
+  linkedSpot = { x, y, element };
+  document.querySelector("#linked-spot-text").textContent = `Link: X ${x} · Y ${y}`;
+  document.querySelector("#linked-spot-close").addEventListener("click", () => { element.hidden = true; });
+  element.hidden = false;
+  const zoom = Number.parseFloat(params.get("z"));
+  engine.centerOn({ x, y }, zoom > 0 ? zoom : 4, { animate: false });
+}
+
 function markAutoSaved() {
   saveState.textContent = "Autosaved";
 }
@@ -890,3 +934,4 @@ document.querySelector("#line-editor-close").addEventListener("click", () => tog
 
 bindControls(engine);
 engine.mount();
+openLinkedSpot();

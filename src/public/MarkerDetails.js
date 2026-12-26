@@ -1,3 +1,4 @@
+import { bodyGives, bodyOdds, containerText } from "../data/games/days-gone/containers.js";
 import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { HOOD_ODDS, hoodText, isCarHood } from "../data/games/days-gone/car-hoods.js";
@@ -144,7 +145,11 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       } else if (marker.mission) description.append(...missionLines(marker, nearHint(marker, "")));
       else {
         const note = herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker);
-        description.textContent = [place ? `${place[0].toUpperCase()}${place.slice(1)}.` : nearHint(marker, note), note].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
+        description.textContent = [place ? `${place[0].toUpperCase()}${place.slice(1)}.` : nearHint(marker, note), containerText(marker, note), note].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
+        const always = bodyGives(marker);
+        const odds = bodyOdds(marker);
+        if (always.length) description.append(summarySection("Always holds", always));
+        if (odds.length) description.append(summarySection(odds.length === 1 ? "Gives" : always.length ? "And one of these" : "Holds one of these", odds));
         const horde = getHordeOf?.(marker);
         if (horde) description.prepend(Object.assign(document.createElement("strong"), { className: "cheese-spot__horde", textContent: `For the ${horde.title}` }));
         if (marker.testedOn) description.append(Object.assign(document.createElement("small"), { className: "cheese-spot__tested", textContent: `Tested on ${marker.testedOn}` }));

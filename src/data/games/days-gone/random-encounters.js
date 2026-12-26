@@ -18,12 +18,24 @@ const KINDS = [
   { id: "trap", label: "Other traps", words: ["trap"] },
   { id: "freaker-car", label: "Freaker in a Car", words: ["freaker in a car"] },
   { id: "crash", label: "Crash scene", words: ["crash scene"] },
+  { id: "patrol", label: "Marauder patrol or looters", words: ["patrol", "looters", "scrappers"] },
+  { id: "hunting", label: "Hunting party", words: ["hunting party"] },
+  { id: "grab", label: "Grab ambush", words: ["grab ambush"] },
+  { id: "newt-loot", label: "Newt hiding at loot", words: ["newt hiding", "hidden newt"] },
+  { id: "freakers", label: "Freaker group", words: ["swarmers", "newts", "feeding at a nest", "freak show", "freaker group"] },
+  { id: "camp-attack", label: "Camp under attack", words: ["camp under attack"] },
+  { id: "supplies", label: "Supplies when you run low", words: ["supplies when"] },
+  { id: "deer", label: "Deer crossing the road", words: ["deer crossing"] },
   { id: "marauders", label: "Marauders & Freaks", words: ["marauder", "freak"] },
 ];
 const RESCUES = new Set(["survivor-car", "survivor-house", "survivor-road", "survivor", "hostage"]);
+// Off until the reader ticks them, because there are many and they matter little.
+const STARTS_HIDDEN = new Set(["deer"]);
 const OTHER = { id: "other", label: "Other" };
 
 export const RANDOM_ENCOUNTER_KINDS = [...KINDS, OTHER].map(({ id, label }) => [id, label]);
+export const STARTING_ENCOUNTER_KINDS = RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind).filter((kind) => !STARTS_HIDDEN.has(kind));
+export const HIDDEN_ENCOUNTER_LABELS = RANDOM_ENCOUNTER_KINDS.filter(([kind]) => STARTS_HIDDEN.has(kind)).map(([, label]) => label);
 
 function kindFor(marker) {
   const title = String(marker.title ?? "").toLocaleLowerCase();

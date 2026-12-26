@@ -3,7 +3,7 @@ import { isCarHood } from "./car-hoods.js";
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
 import { nearestPlace } from "./places.js";
-import { isRescue, randomEncounterLabel } from "./random-encounters.js";
+import { HIDDEN_ENCOUNTER_LABELS, isRescue, randomEncounterLabel } from "./random-encounters.js";
 
 export function resourceIdFor(marker) {
   if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
@@ -36,6 +36,7 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   credit          { text, link, url } under the intro
 //   textList        lists what the layer file has in "texts", such as jobs without a position
 //   pinZoom         how close opening a pin zooms in, for a map that gets blurry at the usual 1.5
+//   hiddenKinds     kinds that are off until the reader ticks them
 //   countText       the text on the start page card, for maps without pins or with pins that start off
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
@@ -108,11 +109,12 @@ export const FOCUSED_MAPS = [
     label: "Random encounters",
     tagline: "Ambushes, traps and rescues, and when they can happen.",
     title: "Days Gone Random Encounters Map",
-    description: "Days Gone random encounters by type: ambushes, snipers, bear traps, snares, freakers in cars, survivors and hostages, with the spawn conditions known for each spot.",
+    description: "Days Gone random encounters by type: ambushes, snipers, bear traps, snares, Marauder patrols, freakers in cars, survivors and hostages, with the spawn conditions known for each spot.",
     icon: { type: "random_encounter", title: "Exploding Car Ambush" },
     matches: (marker) => marker.type === "random_encounter",
     extraLayers: ["encounters"],
     kindFilter: randomEncounterLabel,
+    hiddenKinds: HIDDEN_ENCOUNTER_LABELS,
     intro: "Spots where an encounter can happen. Not every spot is active each time you pass.",
     splitZoom: 6,
   },
@@ -239,7 +241,7 @@ export const FOCUSED_MAPS = [
     title: "Days Gone Dev Map: Tumalo, Silver Lake and Pinnacles",
     description: "The Days Gone developers' own planning map from the game files, with the cut regions Tumalo, Silver Lake and Pinnacles, old place names and cut missions.",
     icon: { type: "old_place", art: "Dev map" },
-    matches: (marker) => ["cut_mission", "old_place"].includes(marker.type),
+    matches: (marker) => ["cut_mission", "old_place", "cut_event"].includes(marker.type),
     layer: "dev-map",
     picture: developerMap,
     kindFilter: (marker) => marker.region,

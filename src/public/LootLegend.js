@@ -2,6 +2,7 @@ import { matchesSearch, searchTerm as toSearchTerm } from "../core/search-text.j
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isOneTimeSpawn } from "../data/games/days-gone/loot-rules.js";
 import { CAR_HOOD, HOOD_FILTER_LABEL, HOOD_ITEMS } from "../data/games/days-gone/car-hoods.js";
+import { CONTAINER_GROUPS, containerGroup } from "../data/games/days-gone/containers.js";
 import { HERB_KINDS, LOOT_LEGEND_GROUPS, currentLegendNames, hasLegendRow, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 
 // Puts an arrow button beside a filter row that opens and closes the list below it.
@@ -47,6 +48,8 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   let filtersBefore;
   let hasMatches = false;
   let spawnFilter = "all";
+  // Only pins in this kind of container, or "any".
+  let foundIn = "any";
   let searchTerm = "";
   const openGroups = new Set();
 
@@ -75,7 +78,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   searchInput?.closest("label").after(matchesButton);
   function updateMatchesButton() {
     const names = new Set(matchingNames());
-    const count = markers.filter((marker) => names.has(legendNameFor(marker)) && matchesSpawnFilter(marker)).length + (searchTerm ? countOther(searchTerm) : 0);
+    const count = markers.filter((marker) => (names.has(legendNameFor(marker)) || marker.gives?.some((name) => names.has(name))) && matchesSpawnFilter(marker)).length + (searchTerm ? countOther(searchTerm) : 0);
     matchesButton.hidden = !filtersBefore && !count;
     matchesButton.setAttribute("aria-pressed", String(Boolean(filtersBefore)));
     matchesButton.textContent = filtersBefore ? "Back to my filters" : `Show matches only (${count.toLocaleString("en")})`;
@@ -90,12 +93,12 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   }
   function endOnlyMatches() {
     if (!filtersBefore) return;
-    ({ selection, spawnFilter, hoodsSetByHand } = filtersBefore);
+    ({ selection, spawnFilter, foundIn, hoodsSetByHand } = filtersBefore);
     filtersBefore = undefined;
     onOnlyMatches?.(undefined);
   }
   function setOnlyMatches(on) {
-    if (on) filtersBefore ??= { selection, spawnFilter, hoodsSetByHand };
+    if (on) filtersBefore ??= { selection, spawnFilter, foundIn, hoodsSetByHand };
     else endOnlyMatches();
     followSearch();
     render();
@@ -113,14 +116,18 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   }
 
   function matchesSpawnFilter(marker) {
+    if (foundIn !== "any" && containerGroup(marker) !== foundIn) return false;
     if (spawnFilter === "all") return true;
     if (spawnFilter === "inaccessible") return marker.inaccessible === true;
     if (marker.inaccessible === true) return false;
     return isOneTimeSpawn(marker) === (spawnFilter === "one-time");
   }
 
+  // Among a few chosen items, bodies that always hold one of them show too.
+  const isPicked = (marker) => isShown(legendNameFor(marker)) || Boolean(selection.only && marker.gives?.some((name) => selection.names.has(name)));
+
   function filteredMarkers() {
-    return markers.filter((marker) => isShown(legendNameFor(marker)) && matchesSpawnFilter(marker));
+    return markers.filter((marker) => isPicked(marker) && matchesSpawnFilter(marker));
   }
 
   function notify() {
@@ -202,18 +209,29 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   function render() {
     updateMatchesButton();
     const groups = countItems();
-    const spawnControls = document.createElement("section");
-    spawnControls.className = "map-legend__spawn-filter";
-    spawnControls.innerHTML = "<h2>Spawn type</h2>";
-    [["all", "All items"], ["respawnable", "Respawnable"], ["one-time", "One-time only"], ["inaccessible", "Inaccessible loot"]].forEach(([value, label]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "map-legend__spawn-button";
-      button.textContent = label;
-      button.setAttribute("aria-pressed", String(spawnFilter === value));
-      button.addEventListener("click", () => { spawnFilter = value; render(); notify(); });
-      spawnControls.append(button);
-    });
+    const createChoices = (heading, choices, current, choose) => {
+      const section = document.createElement("section");
+      section.className = "map-legend__spawn-filter";
+      section.append(Object.assign(document.createElement("h2"), { textContent: heading }), ...choices.map(([value, label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-legend__spawn-button";
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(current === value));
+        button.addEventListener("click", () => {
+          choose(value);
+          render();
+          notify();
+          // The buttons are new, so the one that was used gets the keyboard focus back.
+          [...itemsRoot.querySelectorAll(".map-legend__spawn-button")].find((entry) => entry.textContent === label)?.focus({ preventScroll: true });
+        });
+        return button;
+      }));
+      return section;
+    };
+    const spawnControls = createChoices("Spawn type", [["all", "All items"], ["respawnable", "Respawnable"], ["one-time", "One-time only"], ["inaccessible", "Inaccessible loot"]], spawnFilter, (value) => { spawnFilter = value; });
+    const containers = CONTAINER_GROUPS.filter(([group]) => markers.some((marker) => containerGroup(marker) === group));
+    const containerControls = createChoices("Found in", [["any", "Anywhere"], ...containers], foundIn, (value) => { foundIn = value; });
     const sections = !showItems ? [] : [...new Set(LOOT_LEGEND_GROUPS.map(({ section }) => section))].flatMap((name) => {
       const rows = LOOT_LEGEND_GROUPS.filter((group) => group.section === name).flatMap((group) => createGroup(group, groups.get(group)));
       if (!rows.length) return [];
@@ -227,7 +245,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
     });
     // Rows that outlive the redraw keep the keyboard focus.
     const focused = itemsRoot.contains(document.activeElement) ? document.activeElement : undefined;
-    itemsRoot.replaceChildren(...(showSpawnFilter ? [spawnControls] : []), ...sections, ...(locationFilters ? [locationFilters] : []));
+    itemsRoot.replaceChildren(...(showSpawnFilter ? [spawnControls, ...(containers.length ? [containerControls] : [])] : []), ...sections, ...(locationFilters ? [locationFilters] : []));
     if (focused?.isConnected) focused.focus({ preventScroll: true });
   }
 
@@ -264,12 +282,13 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
 
   return {
     setMarkers(nextMarkers) { markers = nextMarkers; selection = startSelection(); hoodsSetByHand = false; render(); notify(); },
-    setState({ titles, except = false, spawn } = {}) {
+    setState({ titles, except = false, spawn, container } = {}) {
       endOnlyMatches();
       selection = titles ? { only: !except, names: new Set(titles.flatMap(currentLegendNames)) } : startSelection();
       if (selection.only && HOOD_ITEMS.some((name) => selection.names.has(name))) selection.names.add(CAR_HOOD);
       hoodsSetByHand = hoodsLeftOut();
       spawnFilter = ["all", "respawnable", "one-time", "inaccessible"].includes(spawn) ? spawn : "all";
+      foundIn = CONTAINER_GROUPS.some(([group]) => group === container) ? container : "any";
       render();
       notify();
     },
@@ -291,7 +310,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
     // The search text while only its matches show.
     onlyShows: () => (filtersBefore && hasMatches ? searchInput.value.trim() : ""),
     clearSearch,
-    isVisible(marker) { return !hasLegendRow(marker) || isShown(legendNameFor(marker)); },
+    isVisible(marker) { return !hasLegendRow(marker) || isPicked(marker); },
     // Lists the shown or the hidden names, whichever is shorter, to keep shared links short.
     getState() {
       const names = allNames();
@@ -299,7 +318,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
       const hidden = names.filter((name) => !isShown(name));
       // A list of shown names can't say that the hoods were unticked, because scrap brings them back.
       const except = hidden.length < shown.length || (names.includes(CAR_HOOD) && hoodsLeftOut());
-      return { titles: except ? hidden : shown, except, spawn: spawnFilter, hasCustomSelection: hidden.length !== names.filter((name) => startHidden.includes(name)).length || hidden.some((name) => !startHidden.includes(name)) };
+      return { titles: except ? hidden : shown, except, spawn: spawnFilter, container: foundIn, hasCustomSelection: hidden.length !== names.filter((name) => startHidden.includes(name)).length || hidden.some((name) => !startHidden.includes(name)) };
     },
   };
 }

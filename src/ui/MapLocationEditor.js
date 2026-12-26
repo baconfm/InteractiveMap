@@ -13,6 +13,8 @@ const LOCATION_TYPES = [
   ["encounter:other", "Other"],
 ];
 
+const FAST_TRAVEL_TYPES = new Set(["camp", "ambush_camp", "nero_checkpoint"]);
+
 function locationOption(marker) {
   if (marker.type !== "random_encounter") return marker.type;
   const title = (marker.title ?? "").toLowerCase();
@@ -47,7 +49,7 @@ export class MapLocationEditor {
 
   bindEvents() {
     this.elements.type.addEventListener("change", () => {
-      this.showCheeseFields();
+      this.showTypeFields();
       const value = this.elements.type.value;
       if (value.startsWith("encounter:")) {
         this.elements.title.value = value === "encounter:other"
@@ -61,11 +63,10 @@ export class MapLocationEditor {
     this.elements.delete.addEventListener("click", () => this.delete());
   }
 
-  // A cheese spot belongs to a horde and has no fast travel.
-  showCheeseFields() {
-    const isCheese = this.elements.type.value === "horde_cheese";
-    this.elements.cheese.hidden = !isCheese;
-    this.elements.arrival.closest("label").hidden = isCheese;
+  // Only places you can travel to get an arrival point. Only a cheese spot belongs to a horde.
+  showTypeFields() {
+    this.elements.cheese.hidden = this.elements.type.value !== "horde_cheese";
+    this.elements.arrival.closest("label").hidden = !FAST_TRAVEL_TYPES.has(this.elements.type.value);
     const chosen = this.elements.horde.value;
     const hordes = this.store.getAll().filter(isHorde).sort((a, b) => a.title.localeCompare(b.title));
     this.elements.horde.replaceChildren(new Option("The nearest one", ""), ...hordes.map(({ id, title }) => new Option(title, id)));
@@ -108,7 +109,7 @@ export class MapLocationEditor {
         region: this.regionForPosition(position),
         ...this.cheeseFields(position),
       });
-      if (type === "horde_cheese" || !this.elements.arrival.checked) {
+      if (!FAST_TRAVEL_TYPES.has(type) || !this.elements.arrival.checked) {
         this.reset();
         const horde = this.store.getAll().find(({ id }) => id === parent.hordeId);
         if (horde) this.elements.status.textContent = `${title} placed for the ${horde.title}. Click the pin to change that.`;
@@ -137,7 +138,7 @@ export class MapLocationEditor {
     this.pendingParent = null;
     this.clearSelection();
     this.elements.horde.value = "";
-    this.showCheeseFields();
+    this.showTypeFields();
     this.elements.place.disabled = false;
     this.elements.cancel.disabled = true;
     this.elements.status.textContent = "Choose a location type, then place its map pin.";
@@ -153,7 +154,7 @@ export class MapLocationEditor {
     this.elements.photos.value = (marker.photos ?? []).join("\n");
     this.elements.type.value = isArrival ? "" : locationOption(marker);
     this.elements.type.disabled = isArrival;
-    this.showCheeseFields();
+    this.showTypeFields();
     this.elements.horde.value = marker.hordeId ?? "";
     if (marker.type === "horde_cheese") this.elements.testedOn.value = marker.testedOn ?? "";
     this.elements.arrival.checked = !isArrival && this.store.getAll().some((item) => item.parentId === marker.id);

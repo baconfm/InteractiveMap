@@ -13704,8 +13704,8 @@
       "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
-        "x": 1993.5884656611418,
-        "y": 1378.8003403518942
+        "x": 1994.5,
+        "y": 1379.9
       },
       "region": "Belknap"
     },
@@ -13766,6 +13766,54 @@
       "position": {
         "x": 1605.9,
         "y": 1049.4
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-hay-bales-house",
+      "title": "Hay Bales by the House",
+      "type": "frog_jump",
+      "note": "Hard mode, pixel perfect. Stand on the hay bales against the west wall, facing the wall, with the drop on Deacon's left.",
+      "photos": [],
+      "position": {
+        "x": 2151,
+        "y": 611.2
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-military-box-nero-tent",
+      "title": "Military Box by the NERO Tent",
+      "type": "frog_jump",
+      "note": "Stand on the military box next to the tent.",
+      "photos": [],
+      "position": {
+        "x": 993,
+        "y": 559.4
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-crate-stack-tarp-fence",
+      "title": "Crate Stack by the Tarp Fence",
+      "type": "frog_jump",
+      "note": "Stand on the single-height crate, facing the fence, with the drop on Deacon's right.",
+      "photos": [],
+      "position": {
+        "x": 1044.3,
+        "y": 513.1
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-military-box-metal-drum",
+      "title": "Military Box by the Metal Drum",
+      "type": "frog_jump",
+      "note": "Hard mode. Stand on the front half of the box next to the drum, facing southeast, with the drop on Deacon's right.",
+      "photos": [],
+      "position": {
+        "x": 967.3,
+        "y": 538
       },
       "region": "Belknap"
     }

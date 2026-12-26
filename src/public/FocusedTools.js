@@ -102,9 +102,9 @@ function createAreaPicker({ initialArea, onArea }) {
 }
 
 // One checkbox per kind, such as one per animal.
-function createKindFilter({ kindOf, onKinds }) {
+function createKindFilter({ kindOf, startHidden = [], onKinds }) {
   const root = create("section", "focused-tool");
-  const hidden = new Set();
+  const hidden = new Set(startHidden);
   let latest = [];
   return {
     root,
@@ -112,6 +112,12 @@ function createKindFilter({ kindOf, onKinds }) {
     showOnly(kind) {
       hidden.clear();
       if (kind) latest.map(kindOf).filter((name) => name !== kind).forEach((name) => hidden.add(name));
+      this.update(latest);
+      onKinds(new Set(hidden));
+    },
+    // Ticks one more kind.
+    show(kind) {
+      if (!hidden.delete(kind)) return;
       this.update(latest);
       onKinds(new Set(hidden));
     },
@@ -248,9 +254,9 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
   const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
   let listed = [];
-  let hiddenKinds = new Set();
+  let hiddenKinds = new Set(map.hiddenKinds);
   const updatePins = () => pins?.update(listed.filter((marker) => !hiddenKinds.has(map.kindFilter?.(marker))));
-  const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
+  const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, startHidden: map.hiddenKinds, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
   const missions = map.missions && createMissionPicker({ initial: initialMissions, initialView, initialEnemies, onMissions });
@@ -271,6 +277,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
     markSpot: (spot) => recipes?.markSpot(spot),
     setAreas: (kinds) => areas?.setAreas(kinds),
     setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
+    showKind: (kind) => kinds?.show(kind),
     getArea: () => areas?.getArea(),
     getSpawns: () => spawns?.getChoice(),
     missions,

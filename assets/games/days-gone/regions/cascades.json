@@ -7132,7 +7132,7 @@
       "id": "manual-loot-1786793712918",
       "type": "loot_item",
       "title": "Kerosene",
-      "location": "Top of tower",
+      "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
@@ -7148,7 +7148,7 @@
       "id": "manual-loot-1786793717514",
       "type": "loot_item",
       "title": "Nails",
-      "location": "Top of tower",
+      "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
@@ -7156,15 +7156,15 @@
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
-        "x": 2458.833199766562,
-        "y": 1290.9993485400007
+        "x": 2462.9,
+        "y": 1283.5
       }
     },
     {
       "id": "manual-loot-1786793722613",
       "type": "loot_item",
       "title": "Scrap",
-      "location": "Top of tower",
+      "location": "Manual placement",
       "region": "Cascades",
       "grid": "Manual",
       "category": "Manual placement",
@@ -11006,6 +11006,42 @@
       "position": {
         "x": 2432.6591012624444,
         "y": 1268.9069941934472
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-first-ever",
+      "title": "The First Frog Jump",
+      "type": "frog_jump",
+      "note": "The very first frog jump ever found. Stand on the wooden crates, facing northeast.",
+      "photos": [],
+      "position": {
+        "x": 3236.4,
+        "y": 1617.8
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-crate-cascades-shack",
+      "title": "Crate by the Cascades Shack",
+      "type": "frog_jump",
+      "note": "Launches, but only about half a metre. Stand on the 1 m crate against the shack, facing the wall, with the corner on Deacon's left.",
+      "photos": [],
+      "position": {
+        "x": 2728.3,
+        "y": 1211.3
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-crates-old-pioneer-cemetery",
+      "title": "Wooden Crates at Old Pioneer Cemetery",
+      "type": "frog_jump",
+      "note": "A good jump, but tricky to pull off, and it's right next to an infestation nest. Stand on the wooden crates.",
+      "photos": [],
+      "position": {
+        "x": 3752,
+        "y": 748.3
       },
       "region": "Cascades"
     }

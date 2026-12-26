@@ -16,11 +16,12 @@ const CHANGES = {
 
 export const isEnemy = ({ type }) => type === "mission_enemy";
 
-// "Now" is about what missions bring today, so other changes only show in the two views of the past.
+// "Now" is about what missions bring today, so other changes only show in the two views of the past. An enemy that changed is still there today.
 export function isInView({ type, change, mission }, view) {
   if (view === "changes") return Boolean(change);
   if (view === "launch") return change !== "added";
-  return (!change || change === "added") && type !== "mission_change" && mission.kind !== "Open world";
+  const isThereNow = !change || change === "added" || (isEnemy({ type }) && change !== "removed");
+  return isThereNow && type !== "mission_change" && mission.kind !== "Open world";
 }
 
 export const changeBadge = ({ change }) => (CHANGES[change] ? `<b class="change-badge change-badge--${change}" aria-label="${CHANGES[change].text}">${CHANGES[change].sign}</b>` : "");
