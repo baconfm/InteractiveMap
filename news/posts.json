@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-26",
+    "title": "Full Loot Map, with fewer clicks",
+    "body": [
+      "The full map is now called the Full Loot Map, and it opens with just the loot. Random encounters, camps, NERO checkpoints, hordes, frog jumps and collectibles are one tick away in the filters.",
+      "Search for an item and press Show matches only to hide everything else. Clear the search and your filters come back.",
+      "Tap an item in an area summary to light up where it is. On the Crafting map, the best spots now get a circle, with only the pickups you need lit up.",
+      "Car hoods: 327 of them are on the map. Each one gives 3 to 5 scrap, or a suppressor about 9% of the time. The Suppressors filter only shows the guaranteed ones.",
+      "Also new: 28 gun lockers, 74 crash scenes and the loot around them, and a few missing ammo tins and medkits.",
+      "The Mission loot page can now show what missions had at launch, in patch 1.00, and what has changed since. Some hordes also say how big they were back then."
+    ]
+  },
+  {
+    "date": "2026-12-26",
     "title": "Mission loot page and... some cut content loot",
     "body": [
       "There's a new Mission loot page. It shows the items that are only there during a mission, job or ambush camp, 70 of them in all. Turn each one on and off, press Only to see just one, or search for an item to see which missions have it.",

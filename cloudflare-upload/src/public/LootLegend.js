@@ -1,6 +1,7 @@
 import { matchesSearch, searchTerm as toSearchTerm } from "../core/search-text.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { isOneTimeSpawn } from "../data/games/days-gone/loot-rules.js";
+import { CAR_HOOD, HOOD_FILTER_LABEL, HOOD_ITEMS } from "../data/games/days-gone/car-hoods.js";
 import { HERB_KINDS, LOOT_LEGEND_GROUPS, currentLegendNames, hasLegendRow, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 
 // Puts an arrow button beside a filter row that opens and closes the list below it.
@@ -17,10 +18,21 @@ export function createLegendDropdown({ label, list, name, open = false, onToggle
   const header = document.createElement("div");
   header.className = "map-legend__dropdown";
   header.append(label, arrow);
-  return header;
+  return Object.assign(header, { setOpen });
 }
 
-export function createLootLegend({ onChange, showSpawnFilter = true, showItems = true, isFound, onShowAll }) {
+// A small link beside a filter name to the map with only those pins.
+export function createMapLink({ label, path }) {
+  return Object.assign(document.createElement("a"), { className: "map-legend__own-map", href: new URL(`../../${path}`, import.meta.url).href, textContent: "own map", title: `Open the ${label} map` });
+}
+
+//   startHidden      names that are off until the reader ticks them
+//   sectionMaps      the focused map of a filter section, by section name
+//   countOther       how many pins outside the loot rows fit a search term
+//   onSearch         gets the search term whenever it changes
+//   onOnlyMatches    gets the term while only its matches show, or undefined when the other filters are back
+//   onMatchesShown   called after the button showed the matches
+export function createLootLegend({ onChange, showSpawnFilter = true, showItems = true, isFound, onShowAll, startHidden = [], sectionMaps = {}, countOther = () => 0, onSearch, onOnlyMatches, onMatchesShown }) {
   const itemsRoot = document.querySelector("#map-legend-items");
   const toggle = document.querySelector("#legend-toggle");
   const showAll = document.querySelector("#legend-show-all");
@@ -29,7 +41,11 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   const searchInput = document.querySelector("#legend-search-input");
   let markers = [];
   // Either everything except these names, or only these names. New names follow the same rule.
-  let selection = { only: false, names: new Set() };
+  const startSelection = () => ({ only: false, names: new Set(startHidden) });
+  let selection = startSelection();
+  // The filters to go back to, while only the search matches show.
+  let filtersBefore;
+  let hasMatches = false;
   let spawnFilter = "all";
   let searchTerm = "";
   const openGroups = new Set();
@@ -37,6 +53,64 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   const allNames = () => [...new Set(markers.map(legendNameFor))];
   const isShown = (name) => selection.names.has(name) === selection.only;
   const setShown = (name, shown) => { if (shown === selection.only) selection.names.add(name); else selection.names.delete(name); };
+  // Car hoods follow scrap: turning it on shows the hoods, turning it off hides them.
+  // Once the player has ticked or unticked the hoods themselves, scrap leaves them alone until all filters are reset.
+  let hoodsSetByHand = false;
+  const toggleShown = (name, shown) => {
+    setShown(name, shown);
+    if (name === CAR_HOOD) hoodsSetByHand = true;
+    else if (HOOD_ITEMS.includes(name) && !hoodsSetByHand) setShown(CAR_HOOD, shown);
+  };
+  const hoodsLeftOut = () => !isShown(CAR_HOOD) && HOOD_ITEMS.some(isShown);
+  const fitsSearch = (name) => (name === CAR_HOOD ? [HOOD_FILTER_LABEL, ...HOOD_ITEMS] : [name]).some((text) => matchesSearch(text, searchTerm));
+  const fitsGroup = (group) => matchesSearch(`${group.section} ${group.label}`, searchTerm);
+  // A search for suppressors also lists the hoods, but only shows the sure ones until the reader ticks them.
+  const isSureMatch = (name) => (name === CAR_HOOD ? [CAR_HOOD, ...HOOD_ITEMS].some((text) => matchesSearch(text, searchTerm)) : fitsSearch(name));
+  const matchingNames = () => (searchTerm && showItems
+    ? [...new Map(markers.map((marker) => [legendNameFor(marker), legendGroupFor(marker)]))].filter(([name, group]) => fitsGroup(group) || isSureMatch(name)).map(([name]) => name)
+    : []);
+  let hoodCheckbox;
+
+  const matchesButton = Object.assign(document.createElement("button"), { type: "button", className: "map-legend__matches", hidden: true });
+  searchInput?.closest("label").after(matchesButton);
+  function updateMatchesButton() {
+    const names = new Set(matchingNames());
+    const count = markers.filter((marker) => names.has(legendNameFor(marker)) && matchesSpawnFilter(marker)).length + (searchTerm ? countOther(searchTerm) : 0);
+    matchesButton.hidden = !filtersBefore && !count;
+    matchesButton.setAttribute("aria-pressed", String(Boolean(filtersBefore)));
+    matchesButton.textContent = filtersBefore ? "Back to my filters" : `Show matches only (${count.toLocaleString("en")})`;
+  }
+  // Follows the search while it changes. A search without matches, such as a place, leaves the reader's own filters on.
+  function followSearch() {
+    if (!filtersBefore) return;
+    const names = matchingNames();
+    hasMatches = names.length > 0 || Boolean(searchTerm && countOther(searchTerm));
+    selection = hasMatches ? { only: true, names: new Set(names) } : filtersBefore.selection;
+    onOnlyMatches?.(hasMatches ? searchTerm : undefined);
+  }
+  function endOnlyMatches() {
+    if (!filtersBefore) return;
+    ({ selection, spawnFilter, hoodsSetByHand } = filtersBefore);
+    filtersBefore = undefined;
+    onOnlyMatches?.(undefined);
+  }
+  function setOnlyMatches(on) {
+    if (on) filtersBefore ??= { selection, spawnFilter, hoodsSetByHand };
+    else endOnlyMatches();
+    followSearch();
+    render();
+    notify();
+    if (on) onMatchesShown?.();
+  }
+  matchesButton.addEventListener("click", () => {
+    if (filtersBefore) return clearSearch();
+    searchInput.blur();
+    setOnlyMatches(true);
+  });
+  function clearSearch() {
+    searchInput.value = "";
+    searchInput.dispatchEvent(new Event("input"));
+  }
 
   function matchesSpawnFilter(marker) {
     if (spawnFilter === "all") return true;
@@ -49,7 +123,10 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
     return markers.filter((marker) => isShown(legendNameFor(marker)) && matchesSpawnFilter(marker));
   }
 
-  function notify() { onChange(filteredMarkers()); }
+  function notify() {
+    if (hoodCheckbox) hoodCheckbox.checked = isShown(CAR_HOOD);
+    onChange(filteredMarkers());
+  }
 
   function createItem({ name, iconMarker, countText, checked, onToggle }) {
     const label = document.createElement("label");
@@ -83,15 +160,16 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
 
   function createGroup(group, items) {
     const herbKind = HERB_KINDS.find(({ id }) => id === group.id);
-    const groupMatches = matchesSearch(`${group.section} ${group.label}`, searchTerm);
+    const groupMatches = fitsGroup(group);
     const entries = [...items.values()]
-      .filter(({ name }) => groupMatches || matchesSearch(name, searchTerm))
+      .filter(({ name }) => groupMatches || fitsSearch(name))
       .sort((a, b) => (a.name === herbKind?.unknown) - (b.name === herbKind?.unknown) || a.name.localeCompare(b.name));
     if (!entries.length) return [];
     const rows = entries.map((entry) => createItem({
-      name: entry.name, iconMarker: entry.marker, countText: countText(entry), checked: isShown(entry.name),
-      onToggle: (checked) => { setShown(entry.name, checked); updateGroup(); },
+      name: entry.name === CAR_HOOD ? HOOD_FILTER_LABEL : entry.name, iconMarker: entry.marker, countText: countText(entry), checked: isShown(entry.name),
+      onToggle: (checked) => { toggleShown(entry.name, checked); if (group.items.length > 1) updateGroup(); },
     }));
+    if (group.items.includes(CAR_HOOD)) hoodCheckbox = rows[0].checkbox;
     if (group.items.length === 1) return rows.map(({ label }) => label);
 
     const parent = createItem({
@@ -100,7 +178,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
       countText: countText(entries.reduce((sum, entry) => ({ total: sum.total + entry.total, found: sum.found + entry.found }), { total: 0, found: 0 })),
       checked: true,
       onToggle: (checked) => {
-        entries.forEach(({ name }) => setShown(name, checked));
+        entries.forEach(({ name }) => toggleShown(name, checked));
         rows.forEach(({ checkbox }) => { checkbox.checked = checked; });
       },
     });
@@ -122,6 +200,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
   }
 
   function render() {
+    updateMatchesButton();
     const groups = countItems();
     const spawnControls = document.createElement("section");
     spawnControls.className = "map-legend__spawn-filter";
@@ -142,6 +221,7 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
       section.className = "map-legend__group";
       const heading = document.createElement("h2");
       heading.textContent = name;
+      if (sectionMaps[name]) heading.append(" ", createMapLink(sectionMaps[name]));
       section.append(heading, ...rows);
       return [section];
     });
@@ -159,19 +239,36 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
     toggle.textContent = collapse ? "Show" : "Hide";
   });
   const setAllShown = (shown) => {
+    endOnlyMatches();
     selection = { only: !shown, names: new Set() };
+    hoodsSetByHand = false;
     onShowAll?.(shown);
     render();
     notify();
   };
   showAll?.addEventListener("click", () => setAllShown(true));
   hideAll?.addEventListener("click", () => setAllShown(false));
-  searchInput?.addEventListener("input", () => { searchTerm = toSearchTerm(searchInput.value); render(); });
+  searchInput?.addEventListener("input", () => {
+    searchTerm = toSearchTerm(searchInput.value);
+    onSearch?.(searchTerm);
+    if (!filtersBefore) return render();
+    if (!searchTerm) return setOnlyMatches(false);
+    followSearch();
+    render();
+    notify();
+  });
+  // Enter opens the first place. Without places it shows the matching pins.
+  searchInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !matchesButton.hidden && !filtersBefore && document.querySelector("#place-results").hidden) matchesButton.click();
+  });
 
   return {
-    setMarkers(nextMarkers) { markers = nextMarkers; selection = { only: false, names: new Set() }; render(); notify(); },
+    setMarkers(nextMarkers) { markers = nextMarkers; selection = startSelection(); hoodsSetByHand = false; render(); notify(); },
     setState({ titles, except = false, spawn } = {}) {
-      selection = { only: Array.isArray(titles) && !except, names: new Set((titles ?? []).flatMap(currentLegendNames)) };
+      endOnlyMatches();
+      selection = titles ? { only: !except, names: new Set(titles.flatMap(currentLegendNames)) } : startSelection();
+      if (selection.only && HOOD_ITEMS.some((name) => selection.names.has(name))) selection.names.add(CAR_HOOD);
+      hoodsSetByHand = hoodsLeftOut();
       spawnFilter = ["all", "respawnable", "one-time", "inaccessible"].includes(spawn) ? spawn : "all";
       render();
       notify();
@@ -179,18 +276,30 @@ export function createLootLegend({ onChange, showSpawnFilter = true, showItems =
     // Keeps the current selection. Names that appear for the first time follow it.
     addMarkers(nextMarkers) {
       markers = [...markers, ...nextMarkers];
+      followSearch();
       render();
       notify();
     },
     refresh: render,
+    // Searches for the text and shows only what fits it.
+    showOnly(text) {
+      searchInput.value = text;
+      searchTerm = toSearchTerm(text);
+      onSearch?.(searchTerm);
+      setOnlyMatches(true);
+    },
+    // The search text while only its matches show.
+    onlyShows: () => (filtersBefore && hasMatches ? searchInput.value.trim() : ""),
+    clearSearch,
     isVisible(marker) { return !hasLegendRow(marker) || isShown(legendNameFor(marker)); },
     // Lists the shown or the hidden names, whichever is shorter, to keep shared links short.
     getState() {
       const names = allNames();
       const shown = names.filter(isShown);
       const hidden = names.filter((name) => !isShown(name));
-      const except = hidden.length < shown.length;
-      return { titles: except ? hidden : shown, except, spawn: spawnFilter, hasCustomSelection: hidden.length > 0 };
+      // A list of shown names can't say that the hoods were unticked, because scrap brings them back.
+      const except = hidden.length < shown.length || (names.includes(CAR_HOOD) && hoodsLeftOut());
+      return { titles: except ? hidden : shown, except, spawn: spawnFilter, hasCustomSelection: hidden.length !== names.filter((name) => startHidden.includes(name)).length || hidden.some((name) => !startHidden.includes(name)) };
     },
   };
 }

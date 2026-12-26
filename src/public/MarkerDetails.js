@@ -1,11 +1,13 @@
 import { readSetting, writeSetting } from "./safe-storage.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
+import { HOOD_ODDS, hoodText, isCarHood } from "../data/games/days-gone/car-hoods.js";
 import { isNewGamePlusOnly, isOneTimeSpawn, playerNote } from "../data/games/days-gone/loot-rules.js";
 import { hasLegendRow, herbFor, legendGroupFor, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 import { betaRows } from "./beta-details.js";
 import { missionLines, missionSections } from "./mission-details.js";
 import { spawnRows } from "./spawn-details.js";
 import { missionKind } from "../data/games/days-gone/missions.js";
+import { hordeHistory } from "../data/games/days-gone/horde-history.js";
 import { nearestPlace } from "../data/games/days-gone/places.js";
 
 function isYouTubeUrl(value) {
@@ -19,12 +21,12 @@ function isYouTubeUrl(value) {
 
 // Says where the pin is when nothing else does. Camps and checkpoints already carry the name of their place.
 function nearHint(marker, note) {
-  if (["camp", "ambush_camp", "nero_checkpoint"].includes(marker.type) || (note && marker.type !== "random_encounter")) return "";
+  if (["camp", "ambush_camp", "nero_checkpoint", "horde_cheese"].includes(marker.type) || (note && marker.type !== "random_encounter")) return "";
   const place = nearestPlace(marker.position);
   return place ? `Near ${place.name}.` : "";
 }
 
-export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIcon, getActions, onSelect }) {
+export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIcon, getActions, getHordeOf, getHighlight, onSelect }) {
   const panel = document.querySelector("#marker-details");
   const close = document.querySelector("#marker-details-close");
   const icon = document.querySelector("#marker-details-icon");
@@ -34,6 +36,8 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
   const photos = document.querySelector("#marker-details-photos");
   const actions = document.querySelector("#marker-details-actions");
   let current = null;
+  // The buttons in the item lists, with what they highlight.
+  let highlightButtons = [];
   const listSettings = document.createElement("details");
   listSettings.className = "marker-details__settings";
   listSettings.innerHTML = `<summary>⚙ Item list settings</summary><label>Item text size <output>100%</output><input type="range" min="80" max="250" step="10" value="100" /></label>`;
@@ -55,7 +59,9 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
     nero_checkpoint: "NERO checkpoint",
     frog_jump: "Frog Jump",
     animal_spawn: "Animal spawn",
+    gun_locker: "Weapon storage",
     horde: "Horde",
+    horde_cheese: "Cheese spot",
     horde_feeding: "Horde feeding spot",
     horde_water: "Horde water spot",
     random_encounter: "Random encounter",
@@ -72,10 +78,20 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
     const list = document.createElement("div");
     list.className = "marker-details__chips";
     if (className) list.classList.add(className);
-    list.replaceChildren(...entries.map((entry) => Object.assign(document.createElement("span"), { textContent: entry })));
+    list.replaceChildren(...entries.map((entry) => {
+      if (!entry.highlight) return Object.assign(document.createElement("span"), { textContent: entry.text ?? entry });
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: entry.text });
+      button.addEventListener("click", () => entry.highlight.toggle());
+      highlightButtons.push({ button, highlight: entry.highlight });
+      return button;
+    }));
     section.append(heading, list);
     return section;
   };
+
+  // An entry of an area summary. Choosing it shows where those pins are.
+  const chip = (kind, name, text) => ({ text, highlight: getHighlight?.(current, kind, name, text) });
+  const markHighlights = () => highlightButtons.forEach(({ button, highlight }) => button.setAttribute("aria-pressed", String(highlight.isOn())));
 
   const renderActions = () => {
     if (!actions || !current) return;
@@ -110,20 +126,30 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       type.textContent = !marker.mission && !marker.art && label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
       title.textContent = herb?.name ?? marker.title;
       description.replaceChildren();
+      highlightButtons = [];
       if (marker.about) description.append(...betaRows(marker));
       else if (marker.type === "spawn_area") description.append(...spawnRows(marker));
       else if (marker.type === "loot_cluster") {
         description.append(listSettings);
         if (marker.missions) description.append(...missionSections(marker.missions, summarySection));
-        else if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => `${itemTitle} ×${count}`)));
-        if (!marker.missions && marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable));
-        if (marker.randomEncounters) description.append(summarySection("Random encounters", [`Random encounter ×${marker.randomEncounters}`], "marker-details__chips--encounters"));
+        else if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => chip("item", itemTitle, `${itemTitle} ×${count}`))));
+        if (!marker.missions && marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable.map((name) => chip("recipe", name, name))));
+        if (marker.randomEncounters) description.append(summarySection("Random encounters", [chip("type", "random_encounter", `Random encounter ×${marker.randomEncounters}`)], "marker-details__chips--encounters"));
         if (marker.names?.length) description.append(summarySection("Pins here", marker.names));
-        else if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => `${locationLabels[type] ?? type} ×${count}`)));
+        else if (marker.places?.length) description.append(summarySection("Places", marker.places.map(({ title: type, count }) => chip("type", type, `${locationLabels[type] ?? type} ×${count}`))));
+      } else if (isCarHood(marker)) {
+        const text = document.createElement("section");
+        text.textContent = [hoodText(marker), playerNote(marker)].filter(Boolean).join("\n");
+        description.append(summarySection("One of these", HOOD_ODDS), text);
       } else if (marker.mission) description.append(...missionLines(marker, nearHint(marker, "")));
       else {
         const note = herb ? playerNote(marker).replace(/^Species:.*$/im, "").trim() : playerNote(marker);
         description.textContent = [place ? `${place[0].toUpperCase()}${place.slice(1)}.` : nearHint(marker, note), note].filter(Boolean).join("\n") || (marker.grid !== "Manual" && marker.grid) || "";
+        const horde = getHordeOf?.(marker);
+        if (horde) description.prepend(Object.assign(document.createElement("strong"), { className: "cheese-spot__horde", textContent: `For the ${horde.title}` }));
+        if (marker.testedOn) description.append(Object.assign(document.createElement("small"), { className: "cheese-spot__tested", textContent: `Tested on ${marker.testedOn}` }));
+        const history = hordeHistory(marker);
+        if (history) description.append(Object.assign(document.createElement("em"), { className: "horde-history", textContent: history }));
       }
       const attachments = Array.isArray(marker.photos) ? marker.photos : [];
       photos.replaceChildren(...attachments.map((url, index) => {
@@ -147,6 +173,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       }));
       photos.hidden = attachments.length === 0;
       renderActions();
+      markHighlights();
       panel.hidden = false;
       panel.scrollTop = 0;
       layer.select(marker.id);
@@ -157,6 +184,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       if (!current) return;
       icon.innerHTML = renderIcon(current);
       renderActions();
+      markHighlights();
     },
     isOpen: () => !panel.hidden,
     current: () => current,

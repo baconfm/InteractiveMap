@@ -206,6 +206,25 @@ button, output { font: inherit; }
 .map-legend__icon { display: grid; width: 24px; height: 24px; place-items: center; }
 .map-legend__icon svg, .map-legend__icon img { width: 24px; height: 24px; }
 .map-legend__count { min-width: 18px; padding: 2px 4px; color: #182018; background: #cfd7c5; border-radius: 9px; font-size: 0.62rem; font-weight: 800; text-align: center; }
+.map-legend__matches { width: 100%; margin-top: 6px; padding: 8px; color: #182018; background: #e3b746; border: 1px solid #e3b746; border-radius: 2px; font: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+.map-legend__matches[hidden] { display: none; }
+.map-legend__matches[aria-pressed="true"] { color: #f0cf7a; background: #202b22; }
+.map-legend__matches:hover { filter: brightness(1.12); }
+.map-legend__matches:focus-visible { outline: 2px solid #f3d375; outline-offset: 2px; }
+.map-legend__own-map { display: inline-block; padding: 3px 2px; color: #d9b85f; font-size: 0.62rem; font-weight: 600; letter-spacing: 0; text-decoration: underline; text-underline-offset: 2px; text-transform: none; white-space: nowrap; }
+.map-legend__own-map:hover { color: #f3d375; }
+.map-legend__own-map:focus-visible { outline: 2px solid #f3d375; outline-offset: 1px; }
+.map-legend__item[hidden], .map-legend__dropdown[hidden] { display: none; }
+.map-focus-note { position: absolute; z-index: 3; bottom: 32px; left: 50%; display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: max-content; max-width: min(460px, calc(100vw - 400px)); padding: 6px 6px 6px 14px; color: #edf0de; font-size: 0.85rem; font-weight: 700; line-height: 1.35; transform: translateX(-50%); background: rgb(9 14 11 / 94%); border: 1px solid #e3b746; border-radius: 4px; }
+.map-focus-note[hidden], .map-focus-note:not([hidden]) ~ .map-hint { display: none; }
+.map-focus-note small { display: block; color: #cfd7c5; font-size: 0.72rem; font-weight: 500; }
+.map-focus-note button { flex: none; width: 32px; height: 32px; color: #edf0de; background: #202b22; border: 1px solid #3d4a3e; border-radius: 3px; font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.map-focus-note button:hover, .map-focus-note button:focus-visible { background: #334235; border-color: #e3b746; outline: none; }
+.map-layer.is-dimmed { opacity: 0.32; }
+.focus-pins.has-rings .map-marker::before { content: ""; position: absolute; z-index: -1; inset: -3px; background: rgb(243 211 117 / 30%); border: 2px solid #f3d375; border-radius: 50%; }
+.focus-ring { position: absolute; box-sizing: border-box; background: rgb(243 211 117 / 9%); border: calc(3px * var(--map-marker-scale, 1)) solid #f3d375; border-radius: 50%; }
+.focus-ring[hidden] { display: none; }
+.focused-pin[aria-pressed="true"] { background: #3a3318; border-color: #e3b746; }
 .map-legend__actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgb(237 240 222 / 12%); }
 .map-legend__actions button { flex: 1; }
 .map-legend { display: flex; flex-direction: column; box-sizing: border-box; width: min(268px, calc(100vw - 64px)); }
@@ -232,6 +251,12 @@ button, output { font: inherit; }
 .marker-details__settings input { display: block; width: 100%; accent-color: #d4a83e; }
 .marker-details__settings output { color: #f0be5d; font-weight: 800; }
 .marker-details { max-height: calc(100dvh - 150px); overflow-y: auto; }
+.marker-details__chips button { padding: 3px 7px; color: #e7ecdf; background: #202b22; border: 1px solid #5a6a5b; border-radius: 3px; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.marker-details__description section + section .marker-details__chips button { color: #f5d77f; border-color: #79632b; background: #332b17; }
+.marker-details__chips--encounters button, .marker-details__description section + section .marker-details__chips--encounters button { color: #d9efff; border-color: #367fae; background: #16354a; }
+.marker-details__chips button:hover { border-color: #e3b746; }
+.marker-details__chips button:focus-visible { outline: 2px solid #f3d375; outline-offset: 1px; }
+.marker-details__description section .marker-details__chips button[aria-pressed="true"], .marker-details__description section + section .marker-details__chips button[aria-pressed="true"] { color: #182018; background: #e3b746; border-color: #e3b746; }
 .marker-details__chips span { padding: 3px 6px; color: #e7ecdf; background: #202b22; border: 1px solid #3c493e; border-radius: 3px; font-weight: 700; }
 .marker-details__description section + section .marker-details__chips span { color: #f5d77f; border-color: #79632b; background: #332b17; }
 .marker-details__chips--encounters span, .marker-details__description section + section .marker-details__chips--encounters span { color: #d9efff; border-color: #367fae; background: #16354a; }
@@ -370,6 +395,7 @@ button, output { font: inherit; }
 .editor-panel__close { width: 28px; height: 28px; font-size: 1.25rem; line-height: 1; }
 .editor-panel__help { margin: 14px 0; color: #c4cdc0; font-size: 0.82rem; line-height: 1.45; }
 .editor-field { display: grid; gap: 5px; margin-top: 11px; color: #c7cec0; font-size: 0.73rem; font-weight: 700; }
+.editor-field[hidden] { display: none; }
 .editor-field input, .editor-field select, .editor-field textarea { width: 100%; padding: 8px 9px; background: #151d17; color: #f1f2eb; border: 1px solid #3c493e; border-radius: 2px; font: inherit; font-weight: 400; }
 .editor-field--toggle { grid-template-columns: auto 1fr; align-items: center; gap: 9px; padding: 8px 9px; background: #151d17; border: 1px solid #3c493e; border-radius: 2px; cursor: pointer; }
 .editor-field--toggle input { width: 15px; height: 15px; margin: 0; accent-color: #e3b746; }
@@ -387,8 +413,8 @@ button, output { font: inherit; }
 .marker-details__photos a { display: block; overflow: hidden; border: 1px solid rgb(237 240 222 / 24%); border-radius: 4px; background: #101712; }
 .marker-details__photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 160ms ease; }
 .marker-details__photos a:hover img { transform: scale(1.04); }
-.marker-details__video-link { display: inline-flex; grid-column: 1 / -1; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; color: #182018; background: #e3b746; border: 1px solid #f5d56e; border-radius: 4px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 2px 5px rgb(0 0 0 / 25%); font-size: 0.8rem; font-weight: 850; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
-.marker-details__video-link:hover { background: #f0c85a; }
+.marker-details__photos .marker-details__video-link { display: inline-flex; grid-column: 1 / -1; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; color: #182018; background: #e3b746; border: 1px solid #f5d56e; border-radius: 4px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 2px 5px rgb(0 0 0 / 25%); font-size: 0.8rem; font-weight: 850; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
+.marker-details__photos .marker-details__video-link:hover { background: #f0c85a; }
 .editor-panel button:disabled { cursor: not-allowed; opacity: 0.45; }
 .editor-panel__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; padding-top: 13px; border-top: 1px solid rgb(237 240 222 / 12%); color: #c7cec0; font-size: 0.74rem; }
 .editor-panel__footer output { color: #e4c36f; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -527,6 +553,24 @@ button, output { font: inherit; }
 .mission-picker__search { width: 100%; min-height: 34px; box-sizing: border-box; padding: 0 9px; color: #edf0de; background: #111814; border: 1px solid #55644f; border-radius: 3px; font: inherit; font-size: 0.78rem; }
 .mission-picker__search:focus-visible { border-color: #e3b746; outline: none; }
 .map-legend__item.mission-row__label { grid-template-columns: 14px minmax(0, 1fr) auto; font-size: 0.78rem; }
+.mission-views { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; border: 1px solid #55644f; border-radius: 3px; }
+.mission-views button { min-height: 32px; padding: 0 4px; color: #edf0de; background: #202b22; border: 0; font: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+.mission-views button + button { border-left: 1px solid #55644f; }
+.mission-views button:focus-visible { outline: 2px solid #f3d375; outline-offset: -3px; }
+.mission-views button[aria-pressed="true"] { color: #182018; background: #e3b746; }
+.map-legend__item.mission-enemies { grid-template-columns: 14px minmax(0, 1fr) auto; }
+.mission-enemies small { display: block; color: #aeb8a8; font-size: 0.68rem; line-height: 1.3; }
+.change-icon { position: relative; display: grid; width: 100%; height: 100%; place-items: center; }
+.change-badge { position: absolute; top: -5px; right: -6px; display: grid; place-items: center; width: 14px; height: 14px; color: #fff; background: #b63232; border: 1px solid #fff; border-radius: 50%; font: 900 11px/1 Arial, sans-serif; }
+.change-badge--added { background: #2f7d43; }
+.change-badge--changed, .change-badge--moved { background: #2f5f9e; }
+.mission-route { display: block; }
+.mission-route polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.mission-route__edge { stroke: #161d18; stroke-width: calc(7px * var(--route-scale, 1)); }
+.mission-route__line { stroke: #f0be5d; stroke-width: calc(3.5px * var(--route-scale, 1)); }
+.cheese-spot__horde { display: block; margin-bottom: 4px; color: #f3d375; }
+.cheese-spot__tested { display: block; margin-top: 8px; color: #b9c3b3; font-size: inherit; }
+.horde-history { display: block; margin-top: 8px; color: #b9c3b3; }
 .mission-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px; margin-left: 12px; }
 .mission-row__label small { display: block; color: #aeb8a8; font-size: 0.68rem; line-height: 1.3; }
 .mission-row__only { min-width: 42px; min-height: 26px; padding: 0 8px; color: #dce3d6; background: #202b22; border: 1px solid #3d4a3e; border-radius: 3px; font: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
@@ -584,6 +628,7 @@ button, output { font: inherit; }
 .focused-recipe__result { display: grid; gap: 6px; }
 .focused-recipe__needs { margin: 0; color: #f5d77f; font-size: 0.8rem; line-height: 1.4; }
 .focused-pin { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 5px 10px; color: #edf0de; background: #202b22; border: 1px solid #3d4a3e; border-radius: 3px; font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer; }
+.focused-pin--child { width: calc(100% - 18px); margin-left: 18px; }
 .focused-pin:hover, .focused-pin:focus-visible { background: #334235; border-color: #e3b746; outline: none; }
 .focused-pin__found { color: #83d077; }
 .focused-spot__count { color: #f0be5d; }
@@ -626,6 +671,7 @@ button, output { font: inherit; }
 @media (min-width: 641px) and (max-width: 1100px) {
   .map-app--public .map-hud { display: none; }
   .map-app--public .marker-details { left: 32px; width: min(320px, calc(100vw - 364px)); }
+  .map-app--public .map-focus-note { left: 32px; transform: none; }
 }
 
 @media (max-width: 640px) {
@@ -662,6 +708,12 @@ button, output { font: inherit; }
   .map-app--public .marker-details__actions button { min-height: 44px; font-size: 0.92rem; }
   .map-app--public .map-legend__collapse, .map-app--public .map-legend__actions button { min-height: 44px; padding: 0 14px; font-size: 0.88rem; }
   .map-app--public .map-legend__search input { min-height: 44px; font-size: 1rem; }
+  .map-app--public .map-legend__matches { min-height: 46px; margin-top: 8px; font-size: 0.95rem; }
+  .map-app--public .map-legend__own-map { padding: 10px 4px; font-size: 0.8rem; }
+  .map-app--public .marker-details__chips { gap: 7px; }
+  .map-app--public .marker-details__chips button { min-height: 38px; padding: 6px 10px; }
+  .map-app--public .map-focus-note { top: 76px; right: auto; bottom: auto; left: 12px; max-width: calc(100vw - 82px); transform: none; }
+  .map-app--public .map-focus-note button { width: 40px; height: 40px; }
   .map-app--public .map-legend:has(.spawn-units) .map-legend__heading { position: sticky; z-index: 2; top: -14px; margin: -14px -16px 0; padding: 14px 16px 8px; background: #0a0f0c; }
   .map-app--public .spawn-check, .map-app--public .spawn-sources summary { min-height: 40px; line-height: 40px; font-size: 0.92rem; }
   .map-app--public .spawn-check { line-height: 1.3; }
@@ -678,6 +730,9 @@ button, output { font: inherit; }
   .map-app--public .text-list__row { font-size: 0.92rem; }
   .map-app--public .text-list__row small, .map-app--public .text-list__row p { font-size: 0.84rem; }
   .map-app--public .mission-picker__search { min-height: 44px; font-size: 1rem; }
+  .map-app--public .mission-views button { min-height: 44px; font-size: 0.88rem; }
+  .map-app--public .map-legend__item.mission-enemies { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .map-app--public .mission-enemies small { font-size: 0.8rem; }
   .map-app--public .mission-row { margin-left: 8px; }
   .map-app--public .mission-row__label small { font-size: 0.8rem; }
   .map-app--public .mission-row__only { min-width: 54px; min-height: 44px; font-size: 0.85rem; }

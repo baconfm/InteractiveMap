@@ -1,5 +1,6 @@
 import { matchesSearch, searchTerm as toSearchTerm } from "../core/search-text.js";
-import { byMission, countItems, isRealMission, missionKind, missionRules } from "../data/games/days-gone/missions.js";
+import { byMission, countItems, isRealMission, missionKind, missionRules, searchNames } from "../data/games/days-gone/missions.js";
+import { MISSION_VIEWS, isEnemy, isInView } from "../data/games/days-gone/mission-changes.js";
 import { createLegendDropdown } from "./LootLegend.js";
 
 const GROUPS = [
@@ -7,6 +8,7 @@ const GROUPS = [
   ["Story job", "Story jobs"],
   ["Camp job", "Camp jobs"],
   ["Ambush camp", "Ambush camps"],
+  ["Open world", "Outside missions"],
   ["Unused", "Not used in the game"],
   ["Unclear", "Mission unclear"],
 ];
@@ -14,15 +16,29 @@ const create = (tag, className, properties = {}) => Object.assign(document.creat
 
 // One checkbox per mission, grouped by kind. Scenes that aren't tied to a real mission start off.
 //   initial  { ids, except }: only these missions, or every mission except these. Undefined for the default.
-export function createMissionPicker({ initial, onMissions }) {
+//   initialView     "launch" or "changes" for the past. initialEnemies turns the enemies on.
+export function createMissionPicker({ initial, initialView, initialEnemies = false, onMissions }) {
   const root = create("section", "focused-tool mission-picker");
   const summary = create("div", "mission-summary", { hidden: true });
   const search = create("input", "mission-picker__search", { type: "search", placeholder: "Find a mission or an item…", ariaLabel: "Find a mission or an item", autocomplete: "off" });
   const actions = create("div", "map-legend__actions mission-picker__actions");
   const list = create("div", "map-legend__group");
   const nothing = create("p", "focused-tool__note", { textContent: "No mission or item with that name.", hidden: true });
-  root.append(summary, search, actions, list, nothing);
+  const views = create("div", "mission-views", { hidden: true });
+  views.setAttribute("role", "group");
+  views.setAttribute("aria-label", "Which version of the game");
+  const viewNote = create("p", "focused-tool__note", { hidden: true });
+  const enemiesLabel = create("label", "map-legend__item mission-enemies", { hidden: true });
+  const enemies = create("input", "", { type: "checkbox", checked: initialEnemies });
+  const enemiesText = create("span", "", { textContent: "Show enemies" });
+  const enemiesCount = create("span", "map-legend__count");
+  enemiesText.append(create("small", "", { textContent: "Ascending From the Underworld only, for now" }));
+  enemiesLabel.append(enemies, enemiesText, enemiesCount);
+  const texts = create("details", "text-list__group mission-texts", { hidden: true });
+  root.append(views, viewNote, enemiesLabel, summary, search, actions, list, nothing, texts);
+  let view = MISSION_VIEWS.some(([id]) => id === initialView) ? initialView : "now";
   const openGroups = new Set();
+  let allEntries = [];
   let entries = [];
   let shown = new Set();
   // The missions that were on before one of them was singled out.
@@ -40,6 +56,24 @@ export function createMissionPicker({ initial, onMissions }) {
     return button;
   }));
   search.addEventListener("input", () => render());
+  enemies.addEventListener("change", () => { updateEntries(); apply(); });
+  views.append(...MISSION_VIEWS.map(([id, textContent]) => {
+    const button = create("button", "", { type: "button", textContent });
+    button.dataset.view = id;
+    button.addEventListener("click", () => { view = id; updateEntries(); apply(); });
+    return button;
+  }));
+
+  const isVisible = (marker) => isInView(marker, view) && (enemies.checked || !isEnemy(marker));
+  // Counts only what this view shows, and leaves out missions that have nothing in it.
+  function updateEntries() {
+    entries = allEntries.map(({ mission, markers }) => ({ mission, markers: markers.filter(isVisible) })).filter(({ markers }) => markers.length);
+    views.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
+    viewNote.textContent = view === "launch" ? "Patch 1.00. Pins marked − were removed later." : "Since patch 1.00: − removed, + added, ≠ changed or moved.";
+    viewNote.hidden = view === "now";
+    enemiesCount.textContent = String(allEntries.flatMap(({ markers }) => markers).filter((marker) => isEnemy(marker) && isInView(marker, view)).length);
+    texts.hidden = view === "now" || !texts.children.length;
+  }
 
   function createCheckbox({ name, detail, count, checked, onToggle }) {
     const label = create("label", "map-legend__item mission-row__label");
@@ -73,7 +107,7 @@ export function createMissionPicker({ initial, onMissions }) {
   function createGroup([kind, name], term) {
     const members = entries.filter(({ mission }) => mission.kind === kind).map((entry) => ({
       ...entry,
-      matching: term && !matchesSearch(`${entry.mission.name} ${entry.mission.camp ?? ""}`, term) ? countItems(entry.markers).filter(({ title }) => matchesSearch(title, term)) : [],
+      matching: term && !matchesSearch(`${entry.mission.name} ${entry.mission.camp ?? ""}`, term) ? countItems(entry.markers).filter(({ title }) => matchesSearch(searchNames(title), term)) : [],
     })).filter(({ mission, matching }) => !term || matching.length || matchesSearch(`${mission.name} ${mission.camp ?? ""}`, term));
     if (!members.length) return [];
     const ids = members.map(({ mission }) => mission.id);
@@ -114,22 +148,45 @@ export function createMissionPicker({ initial, onMissions }) {
   return {
     root,
     setMarkers(markers) {
-      if (entries.length || !markers.length) return;
-      entries = byMission(markers);
-      const ids = entries.map(({ mission }) => mission.id);
-      shown = new Set(initial ? ids.filter((id) => initial.ids.includes(id) !== initial.except) : entries.filter(({ mission }) => isRealMission(mission)).map(({ mission }) => mission.id));
+      if (allEntries.length || !markers.length) return;
+      allEntries = byMission(markers);
+      const ids = allEntries.map(({ mission }) => mission.id);
+      shown = new Set(initial ? ids.filter((id) => initial.ids.includes(id) !== initial.except) : allEntries.filter(({ mission }) => isRealMission(mission)).map(({ mission }) => mission.id));
+      const hasChanges = markers.some(({ change }) => change);
+      views.hidden = !hasChanges;
+      enemiesLabel.hidden = !markers.some(isEnemy);
+      if (!hasChanges) view = "now";
+      updateEntries();
       render();
     },
-    isShown: (id) => shown.has(id),
+    // Changes that have no spot on the map.
+    setTexts(entriesWithText) {
+      texts.replaceChildren(create("summary", "", { textContent: `Other changes (${entriesWithText.length})` }), ...entriesWithText.map(({ title, text }) => {
+        const row = create("div", "text-list__row");
+        row.append(create("strong", "", { textContent: title }), create("p", "focused-tool__note", { textContent: text }));
+        return row;
+      }));
+      updateEntries();
+    },
+    isVisible,
+    isShown: (marker) => shown.has(marker.mission.id) && isVisible(marker),
+    getView: () => view,
+    hasEnemies: () => enemies.checked,
     // Turns one more mission on, for a link to one of its pins.
-    show(id) { shown.add(id); render(); },
+    show(marker) {
+      shown.add(marker.mission.id);
+      if (isEnemy(marker)) enemies.checked = true;
+      if (!isInView(marker, view)) view = "changes";
+      updateEntries();
+      render();
+    },
     only,
     isOnly: (id) => Boolean(before) && shown.has(id),
     showRest,
     // What the share link has to say, as short as possible. Undefined for the default.
     getChoice() {
-      if (entries.every(({ mission }) => shown.has(mission.id) === isRealMission(mission))) return undefined;
-      const off = entries.map(({ mission }) => mission.id).filter((id) => !shown.has(id));
+      if (allEntries.every(({ mission }) => shown.has(mission.id) === isRealMission(mission))) return undefined;
+      const off = allEntries.map(({ mission }) => mission.id).filter((id) => !shown.has(id));
       return off.length < shown.size ? { ids: off, except: true } : { ids: [...shown], except: false };
     },
   };

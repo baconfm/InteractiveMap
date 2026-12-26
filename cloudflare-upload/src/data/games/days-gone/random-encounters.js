@@ -11,11 +11,13 @@ const KINDS = [
   { id: "building", label: "Building Ambush", words: ["building ambush"] },
   { id: "play-dead", label: "Play-dead Ambush", words: ["play-dead"] },
   { id: "ied", label: "IED Ambush", words: ["ied ambush"] },
+  { id: "active-trap", label: "Active trap", words: ["active trap"] },
   { id: "bear-trap", label: "Bear Trap", words: ["bear trap"] },
   { id: "snare", label: "Snare Trap", words: ["snare"] },
   { id: "clothesline", label: "Clothesline Trap", words: ["clothesline"] },
   { id: "trap", label: "Other traps", words: ["trap"] },
   { id: "freaker-car", label: "Freaker in a Car", words: ["freaker in a car"] },
+  { id: "crash", label: "Crash scene", words: ["crash scene"] },
   { id: "marauders", label: "Marauders & Freaks", words: ["marauder", "freak"] },
 ];
 const RESCUES = new Set(["survivor-car", "survivor-house", "survivor-road", "survivor", "hostage"]);

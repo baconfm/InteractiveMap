@@ -340,6 +340,198 @@
       "photos": []
     },
     {
+      "id": "manual-loot-1786879130651",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1684.7145183589994,
+        "y": 2624.563320816831
+      }
+    },
+    {
+      "id": "manual-loot-1786879135036",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1685.810220251098,
+        "y": 2625.795982833095
+      }
+    },
+    {
+      "id": "manual-loot-1786879154390",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1692.1104904565825,
+        "y": 2619.084832255114
+      }
+    },
+    {
+      "id": "manual-loot-1786879165839",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1697.8628992666304,
+        "y": 2616.7564735714454
+      }
+    },
+    {
+      "id": "manual-loot-1786879180058",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1703.4783584019006,
+        "y": 2614.565077624289
+      }
+    },
+    {
+      "id": "manual-loot-1786879186822",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1703.683936940588,
+        "y": 2617.599145742293
+      }
+    },
+    {
+      "id": "manual-loot-1786879191020",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1704.1620588020405,
+        "y": 2615.637959693357
+      }
+    },
+    {
+      "id": "manual-loot-1786879213985",
+      "type": "loot_item",
+      "title": "Can",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1706.683936940588,
+        "y": 2621.799147776798
+      }
+    },
+    {
+      "id": "manual-loot-1786879217653",
+      "type": "loot_item",
+      "title": "Can",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1706.7005995382442,
+        "y": 2622.799147776798
+      }
+    },
+    {
+      "id": "manual-loot-1786879227832",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1707.4172743429317,
+        "y": 2625.999147268172
+      }
+    },
+    {
+      "id": "manual-loot-1786879235099",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1703.2172723084266,
+        "y": 2622.532480092879
+      }
+    },
+    {
+      "id": "manual-loot-1786879241512",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Iron Butte",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1703.3506036072547,
+        "y": 2626.1324811101313
+      }
+    },
+    {
       "id": "manual-loot-1786879548545",
       "type": "loot_item",
       "title": "Remote Bomb",
@@ -762,50 +954,53 @@
     {
       "id": "manual-loot-1787676410346",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1658.576724525941,
         "y": 1919.596996077638
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787676455605",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1772.2906577376536,
         "y": 1933.0355932249224
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787676475426",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1766.8239383326397,
         "y": 1930.90821835591
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787676498910",
@@ -1178,34 +1373,36 @@
     {
       "id": "manual-loot-1787844031221",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1393.9739632785916,
         "y": 2702.1130347770454
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787844035135",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1399.183509686693,
         "y": 2701.331603398766
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787844045164",
@@ -1677,18 +1874,19 @@
     {
       "id": "manual-loot-1787845513555",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1296.544842856463,
         "y": 2459.5905856235745
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787845530282",
@@ -1725,19 +1923,20 @@
     {
       "id": "manual-loot-1787845589707",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1186,
         "y": 2537
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1787845608668",
@@ -1759,18 +1958,19 @@
     {
       "id": "manual-loot-1787845627137",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1169.8781761897962,
         "y": 2547.469369803262
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787845681800",
@@ -2560,18 +2760,19 @@
     {
       "id": "manual-loot-1787846983290",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 885.0316136900583,
         "y": 2565.232322324168
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787847011874",
@@ -2608,18 +2809,19 @@
     {
       "id": "manual-loot-1787847077287",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 958.2134069029489,
         "y": 2528.3383836238095
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787847091226",
@@ -3393,34 +3595,36 @@
     {
       "id": "manual-loot-1787849735460",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1056.9514365008697,
         "y": 3092.853326145418
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787849751785",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1068.769612770401,
         "y": 3099.1412035461344
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787849762685",
@@ -3441,18 +3645,19 @@
     {
       "id": "manual-loot-1787849775239",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1063.5423381935782,
         "y": 3121.1108995910563
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787849786371",
@@ -3473,34 +3678,36 @@
     {
       "id": "manual-loot-1787849838882",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1032.7090150327708,
         "y": 3168.4593810872316
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787849852497",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1024.299916725479,
         "y": 3162.019986454256
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787849875432",
@@ -3522,18 +3729,19 @@
     {
       "id": "manual-loot-1787850505685",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1509.1633640292205,
         "y": 2809.0363226855584
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787850509163",
@@ -3906,34 +4114,36 @@
     {
       "id": "manual-loot-1787850908492",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1549.051645380758,
         "y": 3030.6744364496362
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787850952791",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1526.2948549539187,
         "y": 3026.205142759935
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787850966639",
@@ -3970,18 +4180,19 @@
     {
       "id": "manual-loot-1787850999727",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1510.7645509988406,
         "y": 3031.5839269396224
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1787851140015",
@@ -3991,7 +4202,7 @@
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Under the hood of a car with an alarm. You get the Car Alarm once you've unlocked a recipe that uses one, and scrap before that.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
@@ -4003,35 +4214,36 @@
     {
       "id": "manual-loot-1787851444085",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May spawn as a suppressor.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1652.2193500102694,
         "y": 3124.43631115958
       },
-      "icon": "suppressor-scrap"
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1787851460158",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1646.7648110291495,
         "y": 3133.7544925153743
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787851557677",
@@ -4196,18 +4408,19 @@
     {
       "id": "manual-loot-1787851760243",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Iron Butte",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1677.3146519482364,
         "y": 2884.8763743663208
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787851820727",
@@ -5061,17 +5274,6 @@
   ],
   "locations": [
     {
-      "id": "map-location-1787222374984",
-      "title": "Hostage",
-      "type": "random_encounter",
-      "note": "1 hostage held by 5 Marauders.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
-      "position": {
-        "x": 2486.1814456828624,
-        "y": 2914.5317487762823
-      },
-      "region": "Iron Butte"
-    },
-    {
       "id": "map-location-1787843412040",
       "title": "Sniper Ambush",
       "type": "random_encounter",
@@ -5087,7 +5289,7 @@
       "id": "map-location-1787843977671",
       "title": "Exploding Car Ambush",
       "type": "random_encounter",
-      "note": "5 Rippers\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
+      "note": "5 Rippers\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1396.4050857129535,
@@ -5111,7 +5313,7 @@
       "id": "map-location-1787845808989",
       "title": "Random Encounter",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "",
       "photos": [],
       "position": {
         "x": 666.7771336867296,
@@ -5123,7 +5325,7 @@
       "id": "map-location-1787848943164",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 hostage held by 9 elite Rippers and Ripper bombers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 9 elite Rippers and Ripper bombers.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1162,
@@ -5147,7 +5349,7 @@
       "id": "map-location-1787850339968",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 hostage held by 4 Rippers.\nSpawn conditions: none confirmed for this spot.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 4 Rippers.\nSeen here: in a car, with some freakers hopping.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 1258.6045951237081,
@@ -5170,7 +5372,7 @@
       "id": "old-frog-map-09",
       "title": "West Iron Butte (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 671,
@@ -5182,7 +5384,7 @@
       "id": "old-frog-map-10",
       "title": "Near Iron Butte Ranch (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 1248,

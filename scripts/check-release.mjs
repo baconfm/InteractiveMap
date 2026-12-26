@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { LOOT_LEGEND_GROUPS, hasLegendRow, legendNameFor } from "../src/data/games/days-gone/loot-legend.js";
 import { daysGoneMap } from "../src/data/games/days-gone/map.js";
 import { FOCUSED_MAPS } from "../src/data/games/days-gone/focused-maps.js";
+import { OPTIONAL_LAYERS } from "../src/data/games/days-gone/optional-layers.js";
 import { focusedMapData, focusedMapPage, startPage } from "./build-focused-maps.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -61,8 +62,17 @@ for (const map of FOCUSED_MAPS) {
   if (await readText(`${map.path}index.html`) !== focusedMapPage(template, map)) errors.push(`${map.path}index.html is out of date. Run scripts/build-focused-maps.mjs`);
   if (!bundled.has(`${map.path}index.html`)) errors.push(`${map.path}index.html is missing from cloudflare-upload/`);
 }
+for (const { id, file, count } of OPTIONAL_LAYERS.filter((layer) => layer.count !== undefined)) {
+  const { markers } = await readJson(`${dataRoot}/optional-layers/${file}.json`);
+  if (markers.length !== count) errors.push(`The ${id} layer has ${markers.length} pins, but optional-layers.js says ${count}`);
+}
 const startHtml = await readText("index.html");
 if (startPage(startHtml) !== startHtml) errors.push("The cards on the start page are out of date. Run scripts/build-focused-maps.mjs");
+
+const hordeIds = new Set(snapshot.mapLocations.filter(({ type }) => type === "horde").map(({ id }) => id));
+for (const { id, title, hordeId } of snapshot.mapLocations.filter(({ type }) => type === "horde_cheese")) {
+  if (!hordeIds.has(hordeId)) errors.push(`The cheese spot ${title} (${id}) has no horde. Pick one in the editor`);
+}
 
 const { width, height } = daysGoneMap.size;
 const ids = new Set();

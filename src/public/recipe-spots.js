@@ -32,7 +32,7 @@ export function bestSpots(recipe, markers) {
   const candidates = rarest.map(({ marker }) => {
     const nearby = usable.filter((entry) => distance(entry.marker.position, marker.position) <= SPOT_RADIUS);
     const counts = requirements.map((_, slot) => nearby.filter((entry) => entry.slot === slot).reduce((sum, entry) => sum + (Number(entry.marker.quantity) || 1), 0));
-    return { position: marker.position, region: marker.region, crafts: Math.min(...requirements.map(({ amount }, slot) => Math.floor(counts[slot] / amount))), pickups: nearby.length, radius: SPOT_RADIUS };
+    return { position: marker.position, region: marker.region, crafts: Math.min(...requirements.map(({ amount }, slot) => Math.floor(counts[slot] / amount))), pickups: nearby.length, markers: nearby.map((entry) => entry.marker), contents: requirements.map(({ ids }, slot) => `${ids.map(resourceNameForId).join(" or ")} ×${counts[slot]}`).join(", "), radius: SPOT_RADIUS };
   }).filter(({ crafts }) => crafts > 0).sort((a, b) => b.crafts - a.crafts || b.pickups - a.pickups);
   return candidates.reduce((spots, spot) => (
     spots.length < MAX_SPOTS && spots.every(({ position }) => distance(position, spot.position) > SPOT_RADIUS * 2) ? [...spots, spot] : spots

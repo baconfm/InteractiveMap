@@ -1,4 +1,4 @@
-import { mapIcon } from "./map-icons.js";
+import { activeTrapIcon, mapIcon } from "./map-icons.js";
 import { canonicalLootItemName, renderLootItemIcon } from "./loot-item-icons.js";
 import { herbIcon } from "./herb-icons.js";
 import { herbFor } from "./loot-legend.js";
@@ -25,6 +25,7 @@ const TYPE_ICONS = {
   horde_water: "Horde water",
   loot_location: "Loot place",
   mission_loot: "Mission loot",
+  gun_locker: "Gun locker",
 };
 
 // The choices in the editor's icon list, and the names iconName() finds in a marker's text.
@@ -59,6 +60,7 @@ const ENCOUNTER_ICONS = {
   trap: "Traps",
   "freaker-car": "Freaker in a car",
   marauders: "Marauders",
+  crash: "Crash scene",
   other: "Other",
 };
 
@@ -100,6 +102,9 @@ function withOneTimeSpawnBadge(marker, icon) {
 export function renderDaysGoneMarkerIcon(marker) {
   // Pins of the beta map name their drawing.
   if (marker.art) return mapIcon(marker.art);
+  if (marker.drawing) return mapIcon(marker.drawing) ?? mapIcon("Other");
+  // Its title and note can be about anything, so they must not pick the icon.
+  if (marker.type === "horde_cheese") return mapIcon("Cheese spot");
   if (marker.type === "out_of_bounds") return mapIcon("Out of bounds");
   if (marker.outOfBounds) {
     return `<span class="inaccessible-loot-icon">${renderDaysGoneMarkerIcon({ ...marker, outOfBounds: false })}<b class="inaccessible-loot-icon__badge" aria-label="Out of bounds">!</b></span>`;
@@ -109,6 +114,7 @@ export function renderDaysGoneMarkerIcon(marker) {
   }
   const title = canonicalLootItemName(marker.title);
   const iconTitle = marker.icon === "suppressor-scrap" || (title === "Suppressor" && isOneTimeSpawn(marker)) ? "Suppressor / Scrap" : title;
+  if (marker.type === "random_encounter" && randomEncounterKind(marker) === "active-trap") return activeTrapIcon(marker.trap ?? "Remote Bomb");
   if (marker.type === "random_encounter") return mapIcon(ENCOUNTER_ICONS[randomEncounterKind(marker)] ?? "Other");
   if (marker.type === "spawn_area") return mapIcon(UNIT_ICONS[marker.spawn] ?? marker.spawn) ?? mapIcon("Spawn heatmap");
   if (marker.type === "animal_spawn") return mapIcon(marker.animal) ?? mapIcon("Deer");

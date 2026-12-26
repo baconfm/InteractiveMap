@@ -4,11 +4,12 @@ import { daysGoneMap } from "../data/games/days-gone/map.js";
 import { renderDaysGoneMarkerIcon } from "../data/games/days-gone/marker-icons.js";
 import { RANDOM_ENCOUNTER_KINDS, randomEncounterKind } from "../data/games/days-gone/random-encounters.js";
 import { FOCUSED_MAPS, FULL_MAP, focusedMapFor, resourceIdFor } from "../data/games/days-gone/focused-maps.js";
-import { hasLegendRow, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { LOOT_LEGEND_GROUPS, hasLegendRow, legendNameFor } from "../data/games/days-gone/loot-legend.js";
+import { matchesSearch } from "../core/search-text.js";
 import { MapEngine } from "../map/MapEngine.js";
 import { MapMarkerLayer } from "../map/MapMarkerLayer.js";
 import { bindControls } from "../ui/Controls.js";
-import { createLegendDropdown, createLootLegend } from "./LootLegend.js";
+import { createLegendDropdown, createLootLegend, createMapLink } from "./LootLegend.js";
 import { createFocusedTools } from "./FocusedTools.js";
 import { createFoundPins } from "./found-pins.js";
 import { createMapSwitcher } from "./MapSwitcher.js";
@@ -23,6 +24,10 @@ import { createPictureMapSwitch, drawShapes, pictureMapUrl } from "./picture-map
 import { loadAreas, loadEncounterUnits, loadOptionalLayer, loadPublishedMap, loadUnitSpots } from "./published-markers.js";
 import { OPTIONAL_LAYERS } from "../data/games/days-gone/optional-layers.js";
 import { recipeResources } from "./recipe-spots.js";
+import { createPinFocus } from "./pin-focus.js";
+import { DAYS_GONE_RECIPES } from "../data/games/days-gone/crafting-recipes.js";
+import { drawRoute } from "./mission-route.js";
+import { changeBadge } from "../data/games/days-gone/mission-changes.js";
 
 const assetUrl = (path) => new URL(`../../${path}`, import.meta.url).href;
 const tileTemplateUrl = (template) => assetUrl(template.replace("{x}", "tile-column-placeholder").replace("{y}", "tile-row-placeholder"))
@@ -33,13 +38,16 @@ const DEFAULT_SPLIT_PERCENT = 0.5;
 
 const PLACE_NAMES_SETTING = "days-gone-place-names-v1";
 
+// Type, label and the focused map with only those pins.
 const LOCATION_FILTERS = [
   ["camp", "Camps"],
   ["ambush_camp", "Ambush camps"],
   ["nero_checkpoint", "NERO checkpoints"],
-  ["frog_jump", "Frog jumps"],
-  ["horde", "Hordes"],
+  ["frog_jump", "Frog jumps", "frog-jumps"],
+  ["horde", "Hordes", "hordes"],
+  ["horde_cheese", "Cheese spots", "hordes"],
 ];
+const ENCOUNTERS_LABEL = "Random Encounters";
 
 // The den is the horde's pin. Its feeding and water spots only show while that horde is selected.
 function hordeSpots(horde) {
@@ -74,10 +82,14 @@ function sharedMapState() {
     spawn: params.get("spawn") || "all",
     layers: params.getAll("layer"),
     pin: params.get("pin"),
+    types: params.getAll("show"),
+    find: params.get("find"),
     recipe: params.get("recipe"),
     area: params.get("area"),
     spawns: { units: params.getAll("unit"), night: params.get("time") !== "day", together: params.has("together"), without: params.getAll("without") },
     missions: sharedMissions(params),
+    view: params.get("view"),
+    enemies: params.has("enemies"),
     spot: /^\d+,\d+$/.test(params.get("spot") ?? "") ? params.get("spot").split(",").map(Number) : undefined,
   };
 }
@@ -117,11 +129,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const hasLootRows = !focusedMap?.pinList && !focusedMap?.kindFilter && !focusedMap?.heat && !focusedMap?.missions;
   const found = createFoundPins();
   // Only pins of a map that tracks them can be ticked, such as collectibles and hordes. The full map shows the same ticks.
-  const trackingMapFor = (marker) => (marker.horde ? undefined : FOCUSED_MAPS.find((entry) => entry.trackFound && (!focusedMap || entry === focusedMap) && entry.matches(marker)));
+  const trackingMapFor = (marker) => (marker.horde ? undefined : FOCUSED_MAPS.find((entry) => entry.trackFound && (!focusedMap || entry === focusedMap) && (entry.tracks ?? entry.matches)(marker)));
   const isFound = (marker) => found.has(marker.id) && Boolean(trackingMapFor(marker));
   const foundWordFor = (marker) => trackingMapFor(marker)?.foundWord ?? "found";
   const renderIcon = (marker) => (isFound(marker)
     ? `<span class="found-pin-icon">${renderDaysGoneMarkerIcon(marker)}<b class="found-pin-icon__badge" aria-label="${foundWordFor(marker)}">✓</b></span>`
+    : marker.change && tools.missions && tools.missions.getView() !== "now" ? `<span class="change-icon">${renderDaysGoneMarkerIcon(marker)}${changeBadge(marker)}</span>`
     : renderDaysGoneMarkerIcon(marker));
   const status = document.querySelector("#map-status");
   const readout = document.querySelector("#coordinate-readout");
@@ -165,13 +178,19 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   let publishedMarkers = [];
   let locationMarkers = [];
   let visibleLootMarkers = [];
-  const hiddenLocationTypes = new Set();
+  // The full map starts with loot. Links can switch on more.
+  const startsOff = focusedMap ? { types: [], sections: [] } : FULL_MAP.startsOff;
+  const isTypeOff = (type) => startsOff.types.includes(type) && !sharedState.types.includes(type);
+  const hiddenLocationTypes = new Set(LOCATION_FILTERS.map(([type]) => type).filter(isTypeOff));
+  if (randomEncountersToggle) randomEncountersToggle.checked = !isTypeOff("random_encounter");
   let hiddenKinds = new Set();
   let selectedHorde = null;
   let dataLoaded = false;
   // Pins that come straight from the game files. They share the filter rows of the published pins.
-  const extraLayers = showOptionalLayers ? OPTIONAL_LAYERS.filter(({ id, merged }) => merged && (!focusedMap || focusedMap.extraLayers?.includes(id))) : [];
+  const extraLayers = showOptionalLayers ? OPTIONAL_LAYERS.filter(({ id, merged, onDemand }) => merged && (focusedMap ? focusedMap.extraLayers?.includes(id) : !onDemand)) : [];
+  const waitingLayers = new Set(showOptionalLayers && !focusedMap ? OPTIONAL_LAYERS.filter(({ onDemand }) => onDemand) : []);
   const ownLayers = showOptionalLayers && !focusedMap ? OPTIONAL_LAYERS.filter(({ merged }) => !merged).map((layer) => ({ layer, markers: [], checkbox: document.createElement("input") })) : [];
+  // The pin of a link whose kind is off. It shows alone.
   let linkedHiddenPin;
   let visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
   const setFiltersOpen = (open) => {
@@ -233,6 +252,46 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     combineMatchingBelowZoom: APP_CONFIG.camera.maxZoom,
     combineMatchingRadius: 42,
   });
+  const pinFocus = createPinFocus({
+    layers: engine.layers,
+    mapSize: map.size,
+    note: document.querySelector("#map-focus-note"),
+    renderIcon,
+    onMarkerClick: (marker) => details.show(marker),
+    onClear: () => {
+      if (!pinFocus.current()) return legend.clearSearch();
+      if (pinFocus.current().kind === "area") details.hide();
+      else setFocus();
+    },
+  });
+  const setFocus = (next) => {
+    if (!next && !pinFocus.current()) return;
+    pinFocus.set(next);
+    if (next?.kind !== "spot") tools.markSpot();
+    renderPins();
+    details.refresh();
+  };
+  // The pins that one entry of an area summary stands for.
+  const highlightFor = (cluster, kind, name, text) => {
+    const key = `${cluster.id} ${kind} ${name}`;
+    const recipe = kind === "recipe" && DAYS_GONE_RECIPES.find((entry) => entry.name === name);
+    const resources = recipe && recipeResources(recipe);
+    const fits = {
+      item: (marker) => hasLegendRow(marker) && legendNameFor(marker) === name,
+      type: (marker) => marker.type === name,
+      recipe: (marker) => resources.has(resourceIdFor(marker)),
+    }[kind];
+    const isOn = () => pinFocus.current()?.key === key;
+    return {
+      isOn,
+      toggle: () => {
+        if (isOn()) return setFocus();
+        const markers = cluster.members.filter(fits);
+        setFocus({ key, kind: "area", markers, text: recipe ? `Ingredients for ${name}` : text });
+        engine.fitBounds(boundsOf(markers), { insets: clearArea(), maxZoom: Math.max(engine.camera.zoom, 1.5) });
+      },
+    };
+  };
   // The part of the map that open panels cover, so that pins land beside them.
   const coveredArea = () => {
     const panel = document.querySelector("#marker-details").getBoundingClientRect();
@@ -242,6 +301,9 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   };
   // Also keeps a group of pins clear of the zoom buttons on phones.
   const clearArea = () => (phoneLayout.matches ? { ...coveredArea(), right: 56 } : coveredArea());
+  // A cheese spot and its horde lead to each other.
+  const hordeOf = ({ hordeId }) => hordeId && locationMarkers.find(({ id }) => id === hordeId);
+  const cheeseSpotsOf = ({ id, type }) => (type === "horde" ? locationMarkers.filter(({ hordeId }) => hordeId === id) : []);
   // Close enough for the pin to stand on its own, without zooming out.
   const zoomForPin = (marker) => lootLayer.zoomForOwnPin(marker, Math.max(engine.camera.zoom, marker.viewZoom ?? focusedMap?.pinZoom ?? 1.5));
   const pinLink = (marker) => {
@@ -270,10 +332,13 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     const foundWord = foundWordFor(marker);
     const isOnlyMission = marker.mission && tools.missions?.isOnly(marker.mission.id);
     return [
-      ...(marker.mission && tools.missions ? [{ label: isOnlyMission ? "Show the rest again" : "Only this mission", primary: !isOnlyMission, onClick: () => (isOnlyMission ? tools.missions.showRest() : tools.missions.only(marker.mission.id)) }] : []),
+      ...(marker.mission && tools.missions ? [{ label: isOnlyMission ? "Show the rest again" : marker.mission.kind === "Open world" ? "Only these pins" : "Only this mission", primary: !isOnlyMission, onClick: () => (isOnlyMission ? tools.missions.showRest() : tools.missions.only(marker.mission.id)) }] : []),
       ...(trackingMapFor(marker) ? [{ label: isFound(marker) ? `✓ ${foundWord[0].toUpperCase()}${foundWord.slice(1)}` : `Mark as ${foundWord}`, primary: !isFound(marker), pressed: isFound(marker), onClick: () => toggleFound(marker) }] : []),
+      ...(hordeOf(marker) ? [{ label: "Show the horde", onClick: () => openPin(hordeOf(marker)) }] : []),
+      ...cheeseSpotsOf(marker).map((spot, _, spots) => ({ label: spots.length > 1 ? `Cheese spot: ${spot.title}` : "Show the cheese spot", onClick: () => openPin(spot) })),
       ...(marker.loot ? [{ label: `See its ${marker.loot.count === 1 ? "item" : `${marker.loot.count} items`}`, primary: true, onClick: () => { window.location.href = new URL(`../mission-loot/?missions=${marker.loot.group}`, window.location.href).href; } }] : []),
       ...(marker.alsoOn ? [{ label: `Show on the ${focusedMapFor(marker.alsoOn).label}`, onClick: () => { window.location.href = pictureMapUrl(marker.alsoOn, marker.id); } }] : []),
+      ...(marker.replacedBy ? [{ label: "Show what is here now", onClick: () => { window.location.href = new URL(`../../readonly/?pin=${marker.replacedBy}`, window.location.href).href; } }] : []),
       ...(marker.today ? [{ label: "Show on today's map", onClick: () => { window.location.href = new URL(`../../readonly/?x=${marker.today.x}&y=${marker.today.y}&z=1.5`, window.location.href).href; } }] : []),
       { label: "Copy link", onClick: (button) => copyLink(button, pinLink(marker)) },
     ];
@@ -294,11 +359,16 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     renderHordeSpots();
   };
   const details = createMarkerDetails({
-    layer: lootLayer,
+    layer: { select: (id) => { lootLayer.select(id); pinFocus.select(id); } },
+    getHighlight: highlightFor,
     renderIcon,
     getActions: detailActions,
+    getHordeOf: hordeOf,
     onSelect: (marker) => {
       selectHorde(marker);
+      // The highlight belongs to the open area summary. One of its own pins can be open too.
+      if (pinFocus.current()?.kind === "area" && !(marker && (pinFocus.has(marker) || pinFocus.current().key.startsWith(marker.id)))) setFocus();
+      if (focusedMap?.missions) drawRoute(engine.layers.get("routes"), map.size, marker);
       spawnLayer?.choose(marker);
       if (marker) keepPinVisible(marker);
     },
@@ -318,6 +388,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     initialArea: sharedState.area,
     initialSpawns: sharedState.spawns,
     initialMissions: sharedState.missions,
+    initialView: sharedState.view,
+    initialEnemies: sharedState.enemies,
     onHideFound: (hide) => { hideFound = hide; renderPins(); },
     onSelect: (marker) => showPin(marker),
     onKinds: (hidden) => { hiddenKinds = hidden; details.hide(); renderPins(); },
@@ -337,12 +409,16 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       if (!focus) return;
       mapLegend.scrollTop = 0;
       setFiltersOpen(false);
-      engine.fitBounds(boundsOf(locationMarkers.filter(({ mission }) => mission.id === focus)), { insets: clearArea(), maxZoom: 4 });
+      engine.fitBounds(boundsOf(locationMarkers.filter((marker) => marker.mission.id === focus && isPinShown(marker))), { insets: clearArea(), maxZoom: 4 });
     },
     onRecipe: (recipe) => applyRecipe(recipe),
-    onSpot: ({ position, radius }) => {
-      setFiltersOpen(false);
+    onSpot: (spot, recipe) => {
       details.hide();
+      if (!spot) return setFocus();
+      const { position, radius, crafts, markers, contents } = spot;
+      setFiltersOpen(false);
+      setFocus({ key: "spot", kind: "spot", markers, circle: { position, radius }, text: `${recipe.name}: ${crafts} craft${crafts === 1 ? "" : "s"} in this circle`, detail: contents });
+      tools.markSpot(spot);
       engine.fitBounds({ left: position.x - radius, right: position.x + radius, top: position.y - radius, bottom: position.y + radius }, { insets: coveredArea() });
     },
   });
@@ -398,6 +474,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   // Shows only the ingredients of the recipe, or every ingredient without one.
   const applyRecipe = (recipe, { keepDetails = false } = {}) => {
     if (!keepDetails) details.hide();
+    setFocus();
     if (!recipe) return legend.setState();
     const resources = recipeResources(recipe);
     legend.setState({ titles: [...new Set(publishedMarkers.filter((marker) => resources.has(resourceIdFor(marker))).map(legendNameFor))], spawn: legend.getState().spawn });
@@ -413,7 +490,23 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     showSpawnFilter: !focusedMap || Boolean(focusedMap.spawnFilter),
     showItems: hasLootRows,
     isFound: focusedMap?.trackFound && isFound,
+    startHidden: LOOT_LEGEND_GROUPS.filter(({ section }) => startsOff.sections.includes(section)).flatMap(({ items }) => items),
+    sectionMaps: focusedMap ? {} : { Collectibles: focusedMapFor("collectibles"), Herbs: focusedMapFor("herbs") },
+    countOther: (term) => (focusedMap ? 0 : countLocationMatches(term)),
+    onSearch: (term) => {
+      searchTerm = focusedMap ? "" : term;
+      renderRandomEncounterFilters();
+      renderLocationFilters();
+    },
+    onOnlyMatches: (term) => showOnlyLocations(term),
+    onMatchesShown: async () => {
+      setFiltersOpen(false);
+      details.hide();
+      await locationsReady;
+      if (legend.onlyShows() && shownPins.length) engine.fitBounds(boundsOf(shownPins), { insets: clearArea(), maxZoom: Math.max(engine.camera.zoom, 1.5) });
+    },
     onShowAll: (shown) => {
+      if (shown) loadWaitingLayers();
       LOCATION_FILTERS.forEach(([type]) => { if (shown) hiddenLocationTypes.delete(type); else hiddenLocationTypes.add(type); });
       visibleEncounterKinds = new Set(shown ? RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind) : []);
       if (randomEncountersToggle) randomEncountersToggle.checked = shown;
@@ -430,12 +523,45 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       renderPins();
     },
   });
+  // The rows for places and encounters follow the search like the loot rows do.
+  let searchTerm = "";
+  let locationsBefore;
+  let locationsReady;
+  let shownPins = [];
+  const fitsLabel = (label, term = searchTerm) => !term || matchesSearch(label, term);
+  const encounterKindsFor = (term) => RANDOM_ENCOUNTER_KINDS.filter(([, label]) => fitsLabel(ENCOUNTERS_LABEL, term) || fitsLabel(label, term)).map(([kind]) => kind);
+  const countWaiting = () => [...waitingLayers].reduce((sum, { count }) => sum + count, 0);
+  const countLocationMatches = (term) => {
+    const types = new Set(LOCATION_FILTERS.filter(([, label]) => fitsLabel(label, term)).map(([type]) => type));
+    const kinds = new Set(encounterKindsFor(term));
+    // The kinds of encounters that haven't loaded yet are unknown until then.
+    if (kinds.size) loadWaitingLayers();
+    const inLayers = ownLayers.filter(({ layer }) => fitsLabel(layer.label, term)).reduce((sum, { layer, markers }) => sum + (markers.length || layer.count), 0);
+    return inLayers + locationMarkers.filter((marker) => types.has(marker.type) || (marker.type === "random_encounter" && kinds.has(randomEncounterKind(marker)))).length;
+  };
+  // With a term, only the places and encounters that fit it. Without one, those from before.
+  const showOnlyLocations = (term) => {
+    if (focusedMap || (!term && !locationsBefore)) return;
+    locationsBefore ??= { types: [...hiddenLocationTypes], kinds: visibleEncounterKinds, encounters: randomEncountersToggle.checked, layers: ownLayers.filter(({ checkbox }) => checkbox.checked), pin: linkedHiddenPin };
+    const kinds = term ? encounterKindsFor(term) : [];
+    hiddenLocationTypes.clear();
+    (term ? LOCATION_FILTERS.filter(([, label]) => !fitsLabel(label, term)).map(([type]) => type) : locationsBefore.types).forEach((type) => hiddenLocationTypes.add(type));
+    visibleEncounterKinds = term ? new Set(kinds) : locationsBefore.kinds;
+    randomEncountersToggle.checked = term ? kinds.length > 0 : locationsBefore.encounters;
+    ownLayers.forEach((own) => { own.checkbox.checked = term ? fitsLabel(own.layer.label, term) : locationsBefore.layers.includes(own); });
+    linkedHiddenPin = term ? undefined : locationsBefore.pin;
+    locationsReady = Promise.all([randomEncountersToggle.checked && loadWaitingLayers(), ...ownLayers.filter(({ checkbox }) => checkbox.checked).map((own) => own.load())]);
+    if (!term) locationsBefore = undefined;
+    renderRandomEncounterFilters();
+    renderLocationFilters();
+    renderHordeSpots();
+  };
   const updatePlaceNames = () => placeNames.update(engine.camera.zoom, lootLayer.laidOutMarkers);
   const isEncounterShown = (marker) => showRandomEncounters && randomEncountersToggle?.checked && visibleEncounterKinds.has(randomEncounterKind(marker));
   const isKindShown = (marker) => !hiddenKinds.has(focusedMap?.kindFilter?.(marker));
   const isPinShown = (marker) => {
     if (focusedMap?.heat) return isSpawnPinShown(marker);
-    if (focusedMap?.missions) return tools.missions.isShown(marker.mission.id);
+    if (focusedMap?.missions) return tools.missions.isShown(marker);
     if (hideFound && isFound(marker)) return false;
     if (marker.type === "random_encounter") return isEncounterShown(marker) && isKindShown(marker);
     if (hasLegendRow(marker)) return true;
@@ -443,45 +569,57 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   };
   const renderPins = () => {
     const ownPins = ownLayers.filter(({ checkbox }) => checkbox.checked).flatMap(({ markers }) => markers);
-    if (linkedHiddenPin && !ownPins.some(({ id }) => id === linkedHiddenPin.id)) ownPins.push(linkedHiddenPin);
     const pins = [
       ...visibleLootMarkers.filter(isPinShown),
       ...(showLocations || showRandomEncounters ? locationMarkers.filter((marker) => (showLocations || marker.type === "random_encounter") && isPinShown(marker)) : []),
       ...ownPins,
     ];
-    lootLayer.render(pins);
+    // Extra pins count towards the total. A linked pin of a published kind is in it already.
+    let ownCount = ownPins.length;
+    if (linkedHiddenPin && !pins.some(({ id }) => id === linkedHiddenPin.id)) {
+      pins.push(linkedHiddenPin);
+      if (![...publishedMarkers, ...locationMarkers].some(({ id }) => id === linkedHiddenPin.id)) ownCount += 1;
+    }
+    shownPins = pins;
+    lootLayer.render(pinFocus.take(pins, lootLayer.element));
     updatePlaceNames();
+    const onlyShows = legend.onlyShows();
+    pinFocus.showNote(onlyShows ? { text: `Only “${onlyShows}”: ${pins.length.toLocaleString("en")} pin${pins.length === 1 ? "" : "s"}` } : undefined);
     if (!dataLoaded || focusedMap?.heat) return;
-    const total = publishedMarkers.length + locationMarkers.filter(({ type }) => type !== "fast_travel_arrival").length + ownPins.length;
+    const total = publishedMarkers.length + locationMarkers.filter((marker) => marker.type !== "fast_travel_arrival" && (!focusedMap?.missions || tools.missions.isVisible(marker))).length + ownCount + countWaiting();
     const { spawn } = legend.getState();
     const count = (number) => number.toLocaleString("en");
     // The spawn filter is about loot, so its count leaves out places and encounters.
     if (spawn !== "all") status.textContent = `${count(visibleLootMarkers.length)} of ${count(publishedMarkers.length)} loot pins shown, ${spawn} only`;
     else status.textContent = pins.length === total ? `${count(total)} pins` : `${count(pins.length)} of ${count(total)} pins shown`;
   };
-  const renderHordeSpots = () => locationLayer.render(selectedHorde && !hiddenLocationTypes.has("horde") ? hordeSpots(selectedHorde) : []);
+  const renderHordeSpots = () => locationLayer.render(selectedHorde && (!hiddenLocationTypes.has("horde") || selectedHorde === linkedHiddenPin) ? hordeSpots(selectedHorde) : []);
   randomEncountersToggle?.addEventListener("change", () => {
     // Ticking the row after Hide all brings every kind back.
     if (randomEncountersToggle.checked && !visibleEncounterKinds.size) {
       visibleEncounterKinds = new Set(RANDOM_ENCOUNTER_KINDS.map(([kind]) => kind));
       renderRandomEncounterFilters();
     }
+    if (randomEncountersToggle.checked) loadWaitingLayers();
     renderPins();
   });
 
+  let encountersDropdown;
   if (randomEncounterKindsRoot && randomEncountersToggle) {
     const row = randomEncountersToggle.closest("label");
+    if (!focusedMap) row.querySelector("#random-encounters-icon + span").append(" ", createMapLink(focusedMapFor("random-encounters")));
     const position = document.createComment("");
     row.before(position);
-    position.replaceWith(createLegendDropdown({ label: row, list: randomEncounterKindsRoot, name: "Random Encounters" }));
+    encountersDropdown = createLegendDropdown({ label: row, list: randomEncounterKindsRoot, name: ENCOUNTERS_LABEL, onToggle: (open) => { if (open) loadWaitingLayers(); } });
+    position.replaceWith(encountersDropdown);
   }
   const locationFiltersRoot = document.createElement("div");
   const locationLayersRoot = document.createElement("div");
   randomEncounterKindsRoot?.after(locationFiltersRoot, locationLayersRoot);
   const renderLocationFilters = () => {
-    locationFiltersRoot.replaceChildren(...LOCATION_FILTERS.flatMap(([type, label]) => {
+    locationFiltersRoot.replaceChildren(...LOCATION_FILTERS.flatMap(([type, label, mapId]) => {
       const count = locationMarkers.filter((marker) => marker.type === type).length;
-      if (!showLocations || !count) return [];
+      if (!showLocations || !count || !fitsLabel(label)) return [];
       const item = document.createElement("label");
       item.className = "map-legend__item";
       const checkbox = document.createElement("input");
@@ -489,10 +627,14 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       checkbox.addEventListener("change", () => { checkbox.checked ? hiddenLocationTypes.delete(type) : hiddenLocationTypes.add(type); renderPins(); renderHordeSpots(); });
       const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon({ type, title: label });
       const text = document.createElement("span"); text.textContent = label;
+      if (mapId && !focusedMap) text.append(" ", createMapLink(focusedMapFor(mapId)));
       const badge = document.createElement("span"); badge.className = "map-legend__count"; badge.textContent = String(count);
       item.append(checkbox, icon, text, badge);
       return [item];
     }));
+    ownLayers.forEach(({ layer, row }) => { if (row) row.hidden = !fitsLabel(layer.label); });
+    const hasRows = locationFiltersRoot.children.length > 0 || ownLayers.some(({ row }) => row && !row.hidden) || !encountersDropdown?.hidden;
+    if (!focusedMap) document.querySelector("#map-locations-heading").hidden = !hasRows;
   };
 
   // Adds the pins of the extra layers to the published ones.
@@ -515,8 +657,38 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     updateFocusedTools();
     if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe(), { keepDetails: true });
     const linkedPin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
-    if (linkedPin) showPin(linkedPin, { animate: false });
+    if (linkedPin) openLinkedPin(linkedPin);
     else openHiddenPin();
+  };
+  // Shows a pin, also when its kind is off.
+  const openPin = (pin, options) => {
+    if (!shownPins.some(({ id }) => id === pin.id)) {
+      linkedHiddenPin = pin;
+      renderPins();
+    }
+    showPin(pin, options);
+  };
+  const openLinkedPin = (pin) => (focusedMap ? showPin : openPin)(pin, { animate: false });
+  // Layers that the full map only needs once their pins are ticked, searched for or linked to.
+  let waitingLoad;
+  const loadWaitingLayers = () => {
+    if (!waitingLayers.size) return waitingLoad;
+    waitingLoad ??= (async () => {
+      const layers = [...waitingLayers];
+      try {
+        const pins = (await Promise.all(layers.map(({ file }) => loadOptionalLayer(file)))).flat();
+        layers.forEach((layer) => waitingLayers.delete(layer));
+        locationMarkers = [...locationMarkers, ...pins];
+        renderRandomEncounterFilters();
+        legend.refresh();
+        renderPins();
+      } catch (error) {
+        console.warn(error);
+        waitingLoad = undefined;
+        loadingNote.fail("The random encounters couldn't load.", () => { loadingNote.hide(); loadWaitingLayers(); });
+      }
+    })();
+    return waitingLoad;
   };
   // Layers that don't belong in another row get their own on the full map.
   const createOwnLayerRow = (own) => {
@@ -525,7 +697,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     item.className = "map-legend__item";
     checkbox.type = "checkbox";
     checkbox.dataset.optionalLayer = layer.id;
-    const toggle = async () => {
+    own.row = item;
+    own.load = async () => {
       try {
         if (checkbox.checked && !own.markers.length) own.markers = await loadOptionalLayer(layer.file);
       } catch (error) {
@@ -536,32 +709,39 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       }
       renderPins();
     };
-    checkbox.addEventListener("change", toggle);
+    checkbox.addEventListener("change", own.load);
     const icon = document.createElement("span"); icon.className = "map-legend__icon"; icon.innerHTML = renderDaysGoneMarkerIcon(layer.icon);
     const text = document.createElement("span"); text.textContent = layer.label;
+    if (layer.id === "animals") text.append(" ", createMapLink(focusedMapFor("animals")));
     item.append(checkbox, icon, text);
     locationLayersRoot.append(item);
     if (!sharedState.layers.includes(layer.id)) return;
     checkbox.checked = true;
-    toggle();
+    own.load();
   };
   // A link to a pin of a layer that is off still opens it, and shows that pin alone.
   const openHiddenPin = async () => {
-    if (!showOptionalLayers || !sharedState.pin || focusedMap?.heat || [...publishedMarkers, ...locationMarkers].some(({ id }) => id === sharedState.pin)) return;
-    const layers = await Promise.all(OPTIONAL_LAYERS.filter(({ merged }) => !merged).map(({ file }) => loadOptionalLayer(file).catch(() => [])));
+    if (!showOptionalLayers || !sharedState.pin || focusedMap?.heat || details.current()?.id === sharedState.pin || [...publishedMarkers, ...locationMarkers].some(({ id }) => id === sharedState.pin)) return;
+    const layers = await Promise.all(OPTIONAL_LAYERS.filter((layer) => !layer.merged || waitingLayers.has(layer)).map(({ file }) => loadOptionalLayer(file).catch(() => [])));
     linkedHiddenPin = layers.flat().find(({ id }) => id === sharedState.pin);
     if (!linkedHiddenPin) return;
+    if (linkedHiddenPin.type === "random_encounter") await loadWaitingLayers();
     renderPins();
     showPin(linkedHiddenPin, { animate: false });
   };
 
   const renderRandomEncounterFilters = () => {
     if (!randomEncounterKindsRoot) return;
-    if (randomEncountersCount) randomEncountersCount.textContent = String(locationMarkers.filter((marker) => marker.type === "random_encounter").length);
+    if (randomEncountersCount) randomEncountersCount.textContent = String(locationMarkers.filter((marker) => marker.type === "random_encounter").length + countWaiting());
+    const shownKinds = encounterKindsFor(searchTerm);
+    if (!focusedMap && encountersDropdown) {
+      encountersDropdown.hidden = !shownKinds.length;
+      if (searchTerm && shownKinds.length < RANDOM_ENCOUNTER_KINDS.length) encountersDropdown.setOpen(true);
+    }
     randomEncounterKindsRoot.replaceChildren(...RANDOM_ENCOUNTER_KINDS.flatMap(([kind, label]) => {
       const countKind = (markers) => markers.filter((marker) => marker.type === "random_encounter" && randomEncounterKind(marker) === kind).length;
       const count = countKind(locationMarkers);
-      if (!count) return [];
+      if (!count || !shownKinds.includes(kind)) return [];
       const item = document.createElement("label");
       item.className = "map-legend__item map-legend__item--subfilter";
       const checkbox = document.createElement("input");
@@ -594,10 +774,10 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     const pins = [...publishedMarkers, ...locationMarkers];
     const pin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
     if (pin?.mission && tools.missions && !isPinShown(pin)) {
-      tools.missions.show(pin.mission.id);
+      tools.missions.show(pin);
       renderPins();
     }
-    if (pin) return showPin(pin, { animate: false });
+    if (pin) return openLinkedPin(pin);
     if (sharedState.hasView) return;
     if ((focusedMap?.recipes && !sharedState.recipe) || (focusedMap?.heat && !sharedState.spawns.units.length && !sharedState.spot)) setFiltersOpen(true);
     const shown = focusedMap?.missions ? pins.filter(isPinShown) : pins;
@@ -632,6 +812,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   engine.onCameraChange = (camera) => {
     locationLayer.setZoom(camera.zoom);
     overlayLayer.setZoom(camera.zoom);
+    pinFocus.setView(camera, engine.getViewportSize());
+    if (focusedMap?.missions) engine.layers.get("routes").style.setProperty("--route-scale", String(1 / camera.zoom));
     spawnLayer?.setZoom(camera.zoom);
     if (spawnAreas && spawnPinsShown !== camera.zoom >= SPAWN_PIN_ZOOM) {
       spawnPinsShown = !spawnPinsShown;
@@ -653,7 +835,9 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     url.searchParams.set("x", String(Math.round((width / 2 - x) / zoom)));
     url.searchParams.set("y", String(Math.round((height / 2 - y) / zoom)));
     url.searchParams.set("z", String(Number(zoom.toFixed(3))));
-    if (filters.hasCustomSelection) {
+    const search = legend.onlyShows();
+    if (search) url.searchParams.set("find", search);
+    if (filters.hasCustomSelection && !search) {
       url.searchParams.set("selection", filters.except ? "except" : "custom");
       filters.titles.forEach((title) => url.searchParams.append("item", title));
     }
@@ -669,17 +853,24 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     }
     const missions = tools.missions?.getChoice();
     if (missions) url.searchParams.set(missions.except ? "without-missions" : "missions", missions.ids.join("."));
-    ownLayers.filter(({ checkbox }) => checkbox.checked).forEach(({ layer }) => url.searchParams.append("layer", layer.id));
+    if (tools.missions && tools.missions.getView() !== "now") url.searchParams.set("view", tools.missions.getView());
+    if (tools.missions?.hasEnemies()) url.searchParams.set("enemies", "1");
+    if (!focusedMap && !search) {
+      if (randomEncountersToggle.checked) url.searchParams.append("show", "random_encounter");
+      LOCATION_FILTERS.filter(([type]) => !hiddenLocationTypes.has(type)).forEach(([type]) => url.searchParams.append("show", type));
+    }
+    if (!search) ownLayers.filter(({ checkbox }) => checkbox.checked).forEach(({ layer }) => url.searchParams.append("layer", layer.id));
     if (filters.spawn !== "all") url.searchParams.set("spawn", filters.spawn);
     await copyLink(share, url.href);
   });
 
-  const showPublishedMap = ({ lootMarkers, locationMarkers: nextLocationMarkers }) => {
+  const showPublishedMap = ({ lootMarkers, locationMarkers: nextLocationMarkers, changeTexts }) => {
     publishedMarkers = lootMarkers;
     locationMarkers = nextLocationMarkers;
     legend.setMarkers(lootMarkers);
     legend.setState(sharedState);
     updateFocusedTools();
+    if (changeTexts) tools.missions?.setTexts(changeTexts);
     if (focusedMap?.areas) showAreas();
     if (focusedMap?.picture) loadAreas(focusedMap.layer).then((data) => {
       if (data.texts) tools.setTexts(data.texts);
@@ -697,6 +888,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     renderLocationFilters();
     ownLayers.forEach(createOwnLayerRow);
     dataLoaded = true;
+    if (randomEncountersToggle?.checked) loadWaitingLayers();
+    if (sharedState.find && !focusedMap?.picture) legend.showOnly(sharedState.find);
     renderPins();
     openStartView();
     loadingNote.hide();

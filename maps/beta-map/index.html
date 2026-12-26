@@ -25,7 +25,7 @@
           <span class="brand__title">Days Gone</span>
         </a>
         <details id="map-switcher" class="map-switcher">
-          <summary>Full map</summary>
+          <summary>Full Loot Map</summary>
           <nav aria-label="Choose a map"></nav>
         </details>
         <div class="top-bar__status" aria-live="polite">
@@ -52,6 +52,10 @@
         <div id="map-loading" class="map-loading" role="status">
           <span>Loading pins…</span>
           <button type="button" hidden>Try again</button>
+        </div>
+        <div id="map-focus-note" class="map-focus-note" role="status" hidden>
+          <span></span>
+          <button type="button" aria-label="Show all pins again">×</button>
         </div>
 
         <aside class="map-hud" aria-label="Map information">

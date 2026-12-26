@@ -8,18 +8,18 @@
     <meta name="keywords" content="Days Gone interactive map, Days Gone loot map, Days Gone loot locations, Days Gone weapons, Days Gone crafting materials, Days Gone Oregon map" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://interactivemap.baconfmspeedruns.workers.dev/readonly/" />
-    <meta property="og:title" content="Days Gone Interactive Loot Map" />
+    <meta property="og:title" content="Days Gone Full Loot Map" />
     <meta property="og:description" content="Find Days Gone loot, gear, crafting materials, weapons and one-time pickups on an interactive Oregon map." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://interactivemap.baconfmspeedruns.workers.dev/readonly/" />
     <meta name="twitter:card" content="summary" />
-    <title>Days Gone Interactive Loot Map — Gear &amp; Locations</title>
+    <title>Days Gone Full Loot Map — Interactive Gear &amp; Locations</title>
     <link rel="stylesheet" href="../styles.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Days Gone Interactive Loot Map",
+        "name": "Days Gone Full Loot Map",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
         "isAccessibleForFree": true,
@@ -35,7 +35,7 @@
           <span class="brand__title">Days Gone</span>
         </a>
         <details id="map-switcher" class="map-switcher">
-          <summary>Full map</summary>
+          <summary>Full Loot Map</summary>
           <nav aria-label="Choose a map"></nav>
         </details>
         <div class="top-bar__status" aria-live="polite">
@@ -62,6 +62,10 @@
         <div id="map-loading" class="map-loading" role="status">
           <span>Loading pins…</span>
           <button type="button" hidden>Try again</button>
+        </div>
+        <div id="map-focus-note" class="map-focus-note" role="status" hidden>
+          <span></span>
+          <button type="button" aria-label="Show all pins again">×</button>
         </div>
 
         <aside class="map-hud" aria-label="Map information">

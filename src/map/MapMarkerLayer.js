@@ -19,7 +19,7 @@ const SAME_SPOT = 3;
 const PLACE_DISTANCE = 29;
 
 // Loot, collectibles and random encounters form the groups. Places keep their own pin where there is room for it.
-const isGroupable = (marker) => marker.inaccessible !== true && (hasLegendRow(marker) || marker.type === "random_encounter");
+const isGroupable = (marker) => marker.inaccessible !== true && (hasLegendRow(marker) || marker.type === "random_encounter" || Boolean(marker.mission));
 
 function groupSizeAt(zoom) {
   const share = Math.log(zoom / WIDE_GROUP.zoom) / Math.log(TIGHT_GROUP.zoom / WIDE_GROUP.zoom);
@@ -210,7 +210,7 @@ export class MapMarkerLayer {
     const randomEncounters = members.filter((marker) => marker.type === "random_encounter").length;
     const xs = members.map(({ position }) => position.x);
     const ys = members.map(({ position }) => position.y);
-    const isSameItem = this.keepGroups && members.every(({ title }) => title === members[0].title);
+    const isSameItem = this.keepGroups && members.every((marker) => marker.title === members[0].title && hasLegendRow(marker) && !marker.change);
     return {
       id: `loot-cluster-${members.map((marker) => marker.id).sort().join("-")}`,
       title: `${members.length} pins here`,
@@ -222,6 +222,7 @@ export class MapMarkerLayer {
       bounds: { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) },
       type: "loot_cluster",
       clusterCount: members.length,
+      members,
       ...(isSameItem && { sameItem: members[0].title }),
       ...(members[0].mission && { missions: byMission(members) }),
       ...(members[0].art && { names: members.map(({ title }) => title) }),

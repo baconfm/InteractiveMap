@@ -4,6 +4,10 @@ import { legendNameFor } from "./loot-legend.js";
 //   status  "confirmed" for real missions and jobs. "unused" and "unclear" scenes start off and have their own groups.
 export const isRealMission = ({ status }) => status === "confirmed";
 
+// Names players use for an item, so that the search finds it by them.
+const OTHER_NAMES = { Eliminator: "Desert Eagle" };
+export const searchNames = (title) => `${title} ${OTHER_NAMES[title] ?? ""}`;
+
 export const missionKind = ({ kind, camp }) => (kind === "Unused" ? "Not used in the game" : kind === "Unclear" ? "Mission unclear" : camp ? `Job for ${camp}` : kind);
 
 // When the mission's items are there, one sentence per rule.

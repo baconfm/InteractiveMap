@@ -1,4 +1,5 @@
 import { developerMap, oldPaperMap } from "./map.js";
+import { isCarHood } from "./car-hoods.js";
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
 import { nearestPlace } from "./places.js";
@@ -6,6 +7,8 @@ import { isRescue, randomEncounterLabel } from "./random-encounters.js";
 
 export function resourceIdFor(marker) {
   if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
+  // Nearly every hood gives scrap, so recipes with scrap show them.
+  if (isCarHood(marker)) return "scrap";
   return resourceIdForName(herbFor(marker)?.kind.resource ?? marker.title);
 }
 
@@ -36,11 +39,20 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   countText       the text on the start page card, for maps without pins or with pins that start off
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
+//   tracks          picks the pins that can be ticked off. The default is every pin of the map.
 //   foundWord       the word for a ticked pin. The default is "found".
 //   recipes         shows the recipe picker
 //   spawnFilter     shows the respawnable and one-time buttons
 //   splitZoom       zoom where groups open into pins. Without it, the map uses the reader's own setting.
-export const FULL_MAP = { id: "full", label: "Full map", tagline: "Every pin and every filter.", path: "readonly/", icon: { type: "loot_item", title: "Scrap" } };
+//   startsOff       kinds of pins and filter sections that are off until the reader ticks them, because they have maps of their own
+export const FULL_MAP = {
+  id: "full",
+  label: "Full Loot Map",
+  tagline: "All the loot, with every other pin one tick away.",
+  path: "readonly/",
+  icon: { type: "loot_item", title: "Scrap" },
+  startsOff: { types: ["random_encounter", "camp", "ambush_camp", "nero_checkpoint", "frog_jump", "horde", "horde_cheese"], sections: ["Collectibles"] },
+};
 
 // The lists on the start page, in order.
 export const MAP_GROUPS = [["loot", "Loot and places"], ["spawns", "Enemies, animals and people"]];
@@ -66,8 +78,11 @@ export const FOCUSED_MAPS = [
     title: "Days Gone Horde Map",
     description: "40 Days Gone hordes with their size, spawn conditions, daytime den, and night feeding and water spots. Tick them off as you kill them.",
     icon: { type: "horde", title: "Horde" },
-    matches: (marker) => marker.type === "horde",
+    // A cheese spot is a place to fight a horde from. It names its horde in hordeId.
+    matches: (marker) => ["horde", "horde_cheese"].includes(marker.type),
+    kindFilter: (marker) => (marker.type === "horde_cheese" ? "Cheese spots" : "Hordes"),
     trackFound: true,
+    tracks: (marker) => marker.type === "horde",
     foundWord: "killed",
     pinList: true,
     splitZoom: 6,
@@ -156,7 +171,7 @@ export const FOCUSED_MAPS = [
     id: "mission-loot",
     group: "loot",
     label: "Mission loot",
-    tagline: "Pick a mission and see the items it puts on the map.",
+    tagline: "Pick a mission and see its items, or compare them with launch day.",
     title: "Days Gone Mission Loot Map",
     description: "Items that only appear during a mission, job or ambush camp in Days Gone: pick a mission to see where they are, from ammo and crafting parts to weapons and mission items.",
     icon: { type: "mission_loot" },
@@ -164,7 +179,7 @@ export const FOCUSED_MAPS = [
     layer: "mission-loot",
     missions: true,
     countText: "70 missions",
-    intro: "These items are only there while the mission or job is active, according to the game files.",
+    intro: "These items are only there while the mission or job is active, according to the game files. \"At launch\" shows them as they were in patch 1.00.",
     splitZoom: 6,
   },
   {

@@ -15,6 +15,7 @@ export function dedupeMarkers(markers) {
 
 // A focused map has its own small data file. Without one, its pins are picked from the full map.
 export async function loadPublishedMap({ focusedMap } = {}) {
+  if (focusedMap?.missions) return { lootMarkers: [], ...(await loadMissionPins(focusedMap.layer)) };
   if (focusedMap?.layer) return { lootMarkers: [], locationMarkers: await loadLayerFile(focusedMap.layer) };
   let lootMarkers;
   let locationMarkers = [];
@@ -75,6 +76,23 @@ async function fetchLayerFile(name) {
 function loadLayerFile(name) {
   if (!layerFiles.has(name)) layerFiles.set(name, fetchLayerFile(name).catch((error) => { layerFiles.delete(name); throw error; }));
   return layerFiles.get(name);
+}
+
+// Mission loot, plus the enemies and what changed since launch. Without that second file the loot still shows.
+async function loadMissionPins(name) {
+  const [loot, changes] = await Promise.all([loadLayerFile(name), loadAreas("mission-changes").catch((error) => { console.warn(error); })]);
+  if (!changes) return { locationMarkers: loot };
+  const missions = new Map(loot.map(({ mission }) => [mission.id, mission]));
+  // Missions without loot come right after another one. The rest closes the list.
+  changes.missions.forEach(({ after, ...mission }, index) => missions.set(mission.id, { ...mission, order: after ? missions.get(after).order + 0.1 : 1000 + index }));
+  const added = new Set(changes.added);
+  return {
+    locationMarkers: dedupeMarkers([
+      ...loot.map((marker) => (added.has(marker.id) ? { ...marker, change: "added" } : marker)),
+      ...changes.markers.map((marker) => ({ ...marker, mission: missions.get(marker.mission), oneTimeSpawn: false })),
+    ]),
+    changeTexts: changes.texts,
+  };
 }
 
 // Likelihood areas for a focused map, by kind.

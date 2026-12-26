@@ -1,3 +1,5 @@
+import { CAR_HOOD } from "./car-hoods.js";
+
 // Named collectibles share one legend row per kind instead of one row per title.
 const COLLECTIBLE_KINDS = {
   collectible_historical: "Historical Markers",
@@ -43,11 +45,12 @@ export const LOOT_LEGEND_GROUPS = [
   { id: "healing", section: "Supplies", label: "Healing & stamina", items: ["Bandage", "Health Cocktail", "Medkit", "Stamina Cocktail"] },
   { id: "ammo-fuel", section: "Supplies", label: "Ammo & fuel", items: ["Ammo Tin", "Gas Can"] },
   { id: "suppressors", section: "Supplies", label: "Suppressors", items: ["Suppressor", "Primary Suppressor", "Sidearm Suppressor", "Special Suppressor"] },
+  { id: "car-hoods", section: "Supplies", label: CAR_HOOD, items: [CAR_HOOD] },
   { id: "parts", section: "Crafting materials", label: "Hardware & parts", items: ["Scrap", "2x4", "Airbag", "Nails", "Pipe", "Saw Blade", "Spark Igniter"] },
   { id: "chemicals", section: "Crafting materials", label: "Chemicals", items: ["Kerosene", "Gun Powder", "Nest Residue", "Poison", "Polystyrene", "Sterilizer"] },
   { id: "household", section: "Crafting materials", label: "Household items", items: ["Bottle", "Alarm Clock", "Can", "Growler", "Rag"] },
-  { id: "melee", section: "Weapons", label: "Melee weapons", items: ["Baseball Bat", "Fire Axe", "Hatchet", "Liston Knife", "Machete", "Pickaxe", "Ripper Axe", "Sledgehammer", "Superior Axe", "Superior Mace"] },
-  { id: "firearms", section: "Weapons", label: "Firearms", items: ["US556", ".22 Repeater", "Growler Minigun", "M40", "SAF", "SAP9", "Sawed Off"] },
+  { id: "melee", section: "Weapons", label: "Melee weapons", items: ["Baseball Bat", "Fire Axe", "Hatchet", "Liston Knife", "Machete", "Pickaxe", "Ripper Axe", "Ripper Blade", "Sledgehammer", "Superior Axe", "Superior Mace"] },
+  { id: "firearms", section: "Weapons", label: "Firearms", items: ["US556", ".22 Repeater", "Crowdbreaker", "Growler Minigun", "M40", "SAF", "SAP9", "Sawed Off"] },
   { id: "explosives", section: "Weapons", label: "Fire & explosives", items: ["Molotov", "Grenade", "Pipe Bomb"] },
   { id: "traps", section: "Weapons", label: "Mines & traps", items: ["Prox Mine", "Bear Trap", "IED Trap", "Prox Bomb", "Remote Bomb"] },
   { id: "distractions", section: "Weapons", label: "Distractions", items: ["Attractor", "Attractor Bomb", "Car Alarm", "Flashbang", "Smoke Bomb"] },

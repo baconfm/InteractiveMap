@@ -20,6 +20,2693 @@
       "photos": []
     },
     {
+      "id": "manual-loot-1786803704641",
+      "type": "loot_item",
+      "title": "Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1858.7023803006498,
+        "y": 1599.8136733822357
+      }
+    },
+    {
+      "id": "manual-loot-1786803721783",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1872.9023823351552,
+        "y": 1619.0136728736095
+      }
+    },
+    {
+      "id": "manual-loot-1786803750393",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1884.9690454414376,
+        "y": 1629.8803364885182
+      }
+    },
+    {
+      "id": "manual-loot-1786803764985",
+      "type": "loot_item",
+      "title": "Medkit",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1891.369044424185,
+        "y": 1639.0136677873463
+      }
+    },
+    {
+      "id": "manual-loot-1786803785077",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1898.7693950251564,
+        "y": 1622.5983054834956
+      }
+    },
+    {
+      "id": "manual-loot-1786803814359",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1910,
+        "y": 1584
+      },
+      "vehicle": "car"
+    },
+    {
+      "id": "manual-loot-1786803832366",
+      "type": "loot_item",
+      "title": "Medkit",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1910,
+        "y": 1581
+      }
+    },
+    {
+      "id": "manual-loot-1786803849481",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Under a car hood. May spawn as a suppressor.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1912.9782762826733,
+        "y": 1574.4610424858577
+      },
+      "icon": "suppressor-scrap"
+    },
+    {
+      "id": "manual-loot-1786803879754",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Mayweed",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1916,
+        "y": 1575
+      }
+    },
+    {
+      "id": "manual-loot-1786803906103",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Crowberry",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1918,
+        "y": 1554
+      }
+    },
+    {
+      "id": "manual-loot-1786803929464",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1936.7754520562278,
+        "y": 1566.0583782899505
+      }
+    },
+    {
+      "id": "manual-loot-1786803936337",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1936.0434063525913,
+        "y": 1565.415590124377
+      }
+    },
+    {
+      "id": "manual-loot-1786803947556",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1935.04662699132,
+        "y": 1571.3951955738103
+      }
+    },
+    {
+      "id": "manual-loot-1786804021428",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1936,
+        "y": 1575
+      }
+    },
+    {
+      "id": "manual-loot-1786804029163",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1939,
+        "y": 1575
+      }
+    },
+    {
+      "id": "manual-loot-1786804038061",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1942,
+        "y": 1574
+      }
+    },
+    {
+      "id": "manual-loot-1786804158407",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1950.2094845494523,
+        "y": 1581.270369021654
+      }
+    },
+    {
+      "id": "manual-loot-1786804166624",
+      "type": "loot_item",
+      "title": "Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1944.4761496902402,
+        "y": 1595.4037003204821
+      }
+    },
+    {
+      "id": "manual-loot-1786804170370",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1943.2261496902402,
+        "y": 1598.4703659698962
+      }
+    },
+    {
+      "id": "manual-loot-1786804176281",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1946.6094809890683,
+        "y": 1598.0703669871489
+      }
+    },
+    {
+      "id": "manual-loot-1786804199962",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1924.1428112706437,
+        "y": 1618.0036962514716
+      }
+    },
+    {
+      "id": "manual-loot-1786804210662",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1918.2094769200578,
+        "y": 1616.270363935391
+      },
+      "vehicle": "car"
+    },
+    {
+      "id": "manual-loot-1786804240040",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1938,
+        "y": 1616
+      },
+      "vehicle": "pickup"
+    },
+    {
+      "id": "manual-loot-1786804266580",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1943.0761430780983,
+        "y": 1596.270363935391
+      }
+    },
+    {
+      "id": "manual-loot-1786804279554",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1935.5428077102597,
+        "y": 1587.0036937083403
+      }
+    },
+    {
+      "id": "manual-loot-1786804286569",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1932.342808218886,
+        "y": 1587.6703603750068
+      }
+    },
+    {
+      "id": "manual-loot-1786804405763",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1927.4761446039772,
+        "y": 1600.0703619008857
+      }
+    },
+    {
+      "id": "manual-loot-1786804421071",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1923.876141043593,
+        "y": 1591.4703608836332
+      }
+    },
+    {
+      "id": "manual-loot-1786804467374",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1921,
+        "y": 1594
+      }
+    },
+    {
+      "id": "manual-loot-1786804476372",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1918,
+        "y": 1595
+      }
+    },
+    {
+      "id": "manual-loot-1786804483096",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1922.6928092361386,
+        "y": 1592.9370255157946
+      }
+    },
+    {
+      "id": "manual-loot-1786804508726",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1909.1428112706437,
+        "y": 1598.2036906565825
+      }
+    },
+    {
+      "id": "manual-loot-1786804518441",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1909.2761451126034,
+        "y": 1601.2703613922595
+      }
+    },
+    {
+      "id": "manual-loot-1786804530262",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1911.6761440953508,
+        "y": 1608.1370250071684
+      }
+    },
+    {
+      "id": "manual-loot-1786804534341",
+      "type": "loot_item",
+      "title": "Growler",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1912.6761440953508,
+        "y": 1609.803691673835
+      }
+    },
+    {
+      "id": "manual-loot-1786804541139",
+      "type": "loot_item",
+      "title": "Saw Blade",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1914.7602101162654,
+        "y": 1609.2335922564396
+      }
+    },
+    {
+      "id": "manual-loot-1786804650883",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1919.6094759028053,
+        "y": 1601.5370265330473
+      }
+    },
+    {
+      "id": "manual-loot-1786804671995",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1923,
+        "y": 1601
+      },
+      "vehicle": "pickup"
+    },
+    {
+      "id": "manual-loot-1786804713640",
+      "type": "loot_item",
+      "title": "Gun Powder",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1927,
+        "y": 1607
+      }
+    },
+    {
+      "id": "manual-loot-1786804721609",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1926.893543958225,
+        "y": 1607.4335917478134
+      }
+    },
+    {
+      "id": "manual-loot-1786804731726",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1924.8761435867245,
+        "y": 1608.4036926910876
+      }
+    },
+    {
+      "id": "manual-loot-1786804788220",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1940.2094769200578,
+        "y": 1613.6036921824614
+      }
+    },
+    {
+      "id": "manual-loot-1786804817521",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1977.0761532506242,
+        "y": 1611.7370336538154
+      }
+    },
+    {
+      "id": "manual-loot-1786804855732",
+      "type": "loot_item",
+      "title": "Sidearm Suppressor",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1984,
+        "y": 1612
+      }
+    },
+    {
+      "id": "manual-loot-1786804933603",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2012,
+        "y": 1607
+      },
+      "vehicle": "suv"
+    },
+    {
+      "id": "manual-loot-1786804965618",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2015,
+        "y": 1604
+      }
+    },
+    {
+      "id": "manual-loot-1786805022479",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2012.0094876012101,
+        "y": 1589.137032636563
+      }
+    },
+    {
+      "id": "manual-loot-1786805115197",
+      "type": "loot_item",
+      "title": "Car Alarm",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Under the hood of a car with an alarm. You get the Car Alarm once you've unlocked a recipe that uses one, and scrap before that.",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1984,
+        "y": 1568
+      }
+    },
+    {
+      "id": "manual-loot-1786805132612",
+      "type": "loot_item",
+      "title": "Baseball Bat",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1977.809485566705,
+        "y": 1579.67036546127
+      }
+    },
+    {
+      "id": "manual-loot-1786805141506",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1976.8928189000383,
+        "y": 1574.67036546127
+      }
+    },
+    {
+      "id": "manual-loot-1786805153346",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1972.409484040826,
+        "y": 1577.737031110684
+      }
+    },
+    {
+      "id": "manual-loot-1786805164504",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1980.2761501988664,
+        "y": 1587.67036546127
+      }
+    },
+    {
+      "id": "manual-loot-1786805176732",
+      "type": "loot_item",
+      "title": "Attractor",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1986.676149181614,
+        "y": 1583.6036947255927
+      }
+    },
+    {
+      "id": "manual-loot-1786805185822",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2003.5357168803357,
+        "y": 1568.019059294263
+      }
+    },
+    {
+      "id": "manual-loot-1786805192379",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1985.4261491816137,
+        "y": 1581.1370250071684
+      }
+    },
+    {
+      "id": "manual-loot-1786805281478",
+      "type": "loot_item",
+      "title": "Health Cocktail",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2001.3618397671517,
+        "y": 1572.605712691827
+      }
+    },
+    {
+      "id": "manual-loot-1786805305401",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2009.6761415522194,
+        "y": 1567.2036957428454
+      }
+    },
+    {
+      "id": "manual-loot-1786805318133",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2013.2761425694719,
+        "y": 1564.6036947255927
+      }
+    },
+    {
+      "id": "manual-loot-1786805347371",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2018.1428061843808,
+        "y": 1559.8703624095122
+      }
+    },
+    {
+      "id": "manual-loot-1786805380904",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2017,
+        "y": 1563
+      }
+    },
+    {
+      "id": "manual-loot-1786805405137",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2018.7428122878964,
+        "y": 1560.1370300934313
+      }
+    },
+    {
+      "id": "manual-loot-1786805422396",
+      "type": "loot_item",
+      "title": "Saw Blade",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2017,
+        "y": 1555
+      }
+    },
+    {
+      "id": "manual-loot-1786805440861",
+      "type": "loot_item",
+      "title": "Stamina Cocktail",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2013.5428102533913,
+        "y": 1552.0036962514716
+      }
+    },
+    {
+      "id": "manual-loot-1786805472479",
+      "type": "loot_item",
+      "title": "Sidearm Suppressor",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1987,
+        "y": 1560
+      }
+    },
+    {
+      "id": "manual-loot-1786805490436",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1987,
+        "y": 1557
+      }
+    },
+    {
+      "id": "manual-loot-1786805509223",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1984,
+        "y": 1553
+      }
+    },
+    {
+      "id": "manual-loot-1786805525911",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Mayweed",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1972.0094748855527,
+        "y": 1545.2036957428454
+      }
+    },
+    {
+      "id": "manual-loot-1786805531283",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1974.4094764114316,
+        "y": 1540.0036937083403
+      }
+    },
+    {
+      "id": "manual-loot-1786805539509",
+      "type": "loot_item",
+      "title": "Baseball Bat",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1979.7428122878964,
+        "y": 1544.0036937083403
+      }
+    },
+    {
+      "id": "manual-loot-1786805548689",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1977.0761430780983,
+        "y": 1538.0036937083403
+      }
+    },
+    {
+      "id": "manual-loot-1786805555449",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1979.4094789545632,
+        "y": 1537.1370275502998
+      }
+    },
+    {
+      "id": "manual-loot-1786805568478",
+      "type": "loot_item",
+      "title": "Molotov",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1975.2094769200578,
+        "y": 1532.4703608836332
+      }
+    },
+    {
+      "id": "manual-loot-1786805582428",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1983.2761425694719,
+        "y": 1532.5370265330473
+      }
+    },
+    {
+      "id": "manual-loot-1786805590501",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Mayweed",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1990.5428127965226,
+        "y": 1535.7370260244209
+      }
+    },
+    {
+      "id": "manual-loot-1786805598431",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1991.9428117792702,
+        "y": 1538.4703583405017
+      }
+    },
+    {
+      "id": "manual-loot-1786805609972",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1994.3428107620175,
+        "y": 1531.6036896393298
+      }
+    },
+    {
+      "id": "manual-loot-1786805646363",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2026.809475394179,
+        "y": 1509.403690147956
+      }
+    },
+    {
+      "id": "manual-loot-1786805665896",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2039.5428077102597,
+        "y": 1525.1370250071684
+      }
+    },
+    {
+      "id": "manual-loot-1786805672804",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2037.4094713251686,
+        "y": 1523.6703578318754
+      }
+    },
+    {
+      "id": "manual-loot-1786805690126",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2041.6761390090878,
+        "y": 1527.5370239899157
+      }
+    },
+    {
+      "id": "manual-loot-1786805712646",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2044.942806693007,
+        "y": 1529.2703563059965
+      }
+    },
+    {
+      "id": "manual-loot-1786805727521",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2037.9173204152617,
+        "y": 1535.9306956811122
+      }
+    },
+    {
+      "id": "manual-loot-1786805738301",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2043,
+        "y": 1531
+      }
+    },
+    {
+      "id": "manual-loot-1786805762826",
+      "type": "loot_item",
+      "title": "Pipe",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2054,
+        "y": 1540
+      }
+    },
+    {
+      "id": "manual-loot-1786805806899",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 2,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2054.4094713251684,
+        "y": 1535.6036896393298
+      }
+    },
+    {
+      "id": "manual-loot-1786805838992",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2054,
+        "y": 1536
+      }
+    },
+    {
+      "id": "manual-loot-1786805850837",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 2,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2050,
+        "y": 1542
+      }
+    },
+    {
+      "id": "manual-loot-1786805861044",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 2,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2052,
+        "y": 1541
+      }
+    },
+    {
+      "id": "manual-loot-1786805897770",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2058.676144095351,
+        "y": 1529.1370199209052
+      }
+    },
+    {
+      "id": "manual-loot-1786805952571",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2067,
+        "y": 1537
+      }
+    },
+    {
+      "id": "manual-loot-1786805965608",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2067.1594764114316,
+        "y": 1538.5370214467841
+      }
+    },
+    {
+      "id": "manual-loot-1786805979354",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2070,
+        "y": 1535
+      }
+    },
+    {
+      "id": "manual-loot-1786805991468",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2078,
+        "y": 1550
+      }
+    },
+    {
+      "id": "manual-loot-1786806006899",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2062,
+        "y": 1555
+      }
+    },
+    {
+      "id": "manual-loot-1786806052003",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2019,
+        "y": 1584
+      }
+    },
+    {
+      "id": "manual-loot-1786806199892",
+      "type": "loot_item",
+      "title": "Baseball Bat",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1913,
+        "y": 1624
+      }
+    },
+    {
+      "id": "manual-loot-1786806400407",
+      "type": "collectible_cairn",
+      "title": "Cairn",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1898,
+        "y": 1776
+      }
+    },
+    {
+      "id": "manual-loot-1786806436500",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Arrowhead",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2032.3651865994354,
+        "y": 1814.522618706753
+      }
+    },
+    {
+      "id": "manual-loot-1786806441013",
+      "type": "collectible_plant",
+      "title": "Collectible Plant",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Species: Arrowhead",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2034.5199524690258,
+        "y": 1794.4832936536272
+      }
+    },
+    {
+      "id": "manual-loot-1786806450228",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2036,
+        "y": 1808
+      }
+    },
+    {
+      "id": "manual-loot-1786806470195",
+      "type": "loot_item",
+      "title": "Machete",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2049,
+        "y": 1804
+      }
+    },
+    {
+      "id": "manual-loot-1786806551972",
+      "type": "loot_item",
+      "title": "Growler",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1994.4617815180309,
+        "y": 1677.5567452149337
+      }
+    },
+    {
+      "id": "manual-loot-1786806605739",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2074.749480505732,
+        "y": 1689.1962040473582
+      }
+    },
+    {
+      "id": "manual-loot-1786806676850",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2083.1494845747425,
+        "y": 1690.2628747830352
+      }
+    },
+    {
+      "id": "manual-loot-1786806760397",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2123.1818646633565,
+        "y": 1829.7338800821508
+      }
+    },
+    {
+      "id": "manual-loot-1786806803151",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2120,
+        "y": 1836
+      }
+    },
+    {
+      "id": "manual-loot-1786806891696",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2199,
+        "y": 1828
+      }
+    },
+    {
+      "id": "manual-loot-1786806934682",
+      "type": "loot_item",
+      "title": "Saw Blade",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2235,
+        "y": 1799
+      }
+    },
+    {
+      "id": "manual-loot-1786807005787",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2232.5642370141663,
+        "y": 1794.0993019178436
+      }
+    },
+    {
+      "id": "manual-loot-1786807020197",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2236.097858466411,
+        "y": 1809.4116340856428
+      }
+    },
+    {
+      "id": "manual-loot-1786807025981",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2237.913735203119,
+        "y": 1804.7001512971624
+      }
+    },
+    {
+      "id": "manual-loot-1786807035600",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2243,
+        "y": 1812
+      }
+    },
+    {
+      "id": "manual-loot-1786807075354",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2239,
+        "y": 1789
+      }
+    },
+    {
+      "id": "manual-loot-1786807093342",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2249.9144438515914,
+        "y": 1787.8207618792178
+      }
+    },
+    {
+      "id": "manual-loot-1786807129053",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2249.6644438515914,
+        "y": 1787.5540967384302
+      }
+    },
+    {
+      "id": "manual-loot-1786807175277",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2249.997777184925,
+        "y": 1787.8874300717634
+      }
+    },
+    {
+      "id": "manual-loot-1786807226634",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2251,
+        "y": 1801
+      }
+    },
+    {
+      "id": "manual-loot-1786807238881",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2251,
+        "y": 1803
+      }
+    },
+    {
+      "id": "manual-loot-1786807248794",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2252,
+        "y": 1798
+      }
+    },
+    {
+      "id": "manual-loot-1786807262383",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2250.756775571495,
+        "y": 1806.7892047235425
+      }
+    },
+    {
+      "id": "manual-loot-1786807268932",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2247.823441220909,
+        "y": 1806.9892067580477
+      }
+    },
+    {
+      "id": "manual-loot-1786807406046",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2244,
+        "y": 1801
+      }
+    },
+    {
+      "id": "manual-loot-1786807415039",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2243.55677353699,
+        "y": 1798.5892052321688
+      }
+    },
+    {
+      "id": "manual-loot-1786807527064",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2274.4503457996107,
+        "y": 1885.2797413057722
+      }
+    },
+    {
+      "id": "manual-loot-1786807533451",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2275.0503417306004,
+        "y": 1887.6130746391054
+      }
+    },
+    {
+      "id": "manual-loot-1786807537774",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2276.9836760811863,
+        "y": 1879.0130736218528
+      }
+    },
+    {
+      "id": "manual-loot-1786807546623",
+      "type": "loot_item",
+      "title": "Poison",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2281.8503422392264,
+        "y": 1881.7464084810651
+      }
+    },
+    {
+      "id": "manual-loot-1786807556085",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2282.9836760811863,
+        "y": 1884.7464084810651
+      }
+    },
+    {
+      "id": "manual-loot-1786807559509",
+      "type": "loot_item",
+      "title": "Growler",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2284.650342747853,
+        "y": 1880.4797407971457
+      }
+    },
+    {
+      "id": "manual-loot-1786807591107",
+      "type": "loot_item",
+      "title": "Hatchet",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2289,
+        "y": 1892
+      }
+    },
+    {
+      "id": "manual-loot-1786807663456",
+      "type": "loot_item",
+      "title": "Machete",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2256.7773135278076,
+        "y": 1648.489050904354
+      }
+    },
+    {
+      "id": "manual-loot-1786807672633",
+      "type": "loot_item",
+      "title": "Gas Can",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2252,
+        "y": 1645
+      }
+    },
+    {
+      "id": "manual-loot-1786807679392",
+      "type": "loot_item",
+      "title": "Baseball Bat",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2248.1296133693813,
+        "y": 1645.2897243421373
+      }
+    },
+    {
+      "id": "manual-loot-1786807696451",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2241.848480502273,
+        "y": 1641.356073400418
+      }
+    },
+    {
+      "id": "manual-loot-1786807707021",
+      "type": "loot_item",
+      "title": "Bottle",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2247.5296174383916,
+        "y": 1652.023056658218
+      }
+    },
+    {
+      "id": "manual-loot-1786807810198",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2162,
+        "y": 1518
+      }
+    },
+    {
+      "id": "manual-loot-1786807824835",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2158,
+        "y": 1519
+      },
+      "vehicle": "car"
+    },
+    {
+      "id": "manual-loot-1786807856505",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2143,
+        "y": 1535
+      }
+    },
+    {
+      "id": "manual-loot-1786807905461",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2255.2049896034946,
+        "y": 1534.8477950847382
+      }
+    },
+    {
+      "id": "manual-loot-1786807951696",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2263,
+        "y": 1465
+      }
+    },
+    {
+      "id": "manual-loot-1786807958745",
+      "type": "loot_item",
+      "title": "Hatchet",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2262,
+        "y": 1459
+      }
+    },
+    {
+      "id": "manual-loot-1786808044768",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2257,
+        "y": 1603
+      }
+    },
+    {
+      "id": "manual-loot-1786808061329",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2264,
+        "y": 1610
+      }
+    },
+    {
+      "id": "manual-loot-1786808075828",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2262.985630633485,
+        "y": 1606.7081806958092
+      }
+    },
+    {
+      "id": "manual-loot-1786808096111",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2269,
+        "y": 1619
+      }
+    },
+    {
+      "id": "manual-loot-1786808109973",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2277,
+        "y": 1616
+      }
+    },
+    {
+      "id": "manual-loot-1786808125957",
+      "type": "loot_item",
+      "title": "Spark Igniter",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2291,
+        "y": 1630
+      }
+    },
+    {
+      "id": "manual-loot-1786808130517",
+      "type": "loot_item",
+      "title": "Polystyrene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 2299,
+        "y": 1634
+      }
+    },
+    {
+      "id": "manual-loot-1786808167622",
+      "type": "loot_item",
+      "title": "Ammo Tin",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 2305,
+        "y": 1629
+      }
+    },
+    {
+      "id": "manual-loot-1786819652426",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1674,
+        "y": 1618
+      },
+      "vehicle": "pickup"
+    },
+    {
+      "id": "manual-loot-1786819659336",
+      "type": "loot_item",
+      "title": "Car Hood",
+      "location": "sometimes spawns as scrap",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1665.8098373905789,
+        "y": 1634.722816858052
+      },
+      "vehicle": "pickup"
+    },
+    {
+      "id": "manual-loot-1786819667661",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1677.4396741299322,
+        "y": 1634.7049019928068
+      }
+    },
+    {
+      "id": "manual-loot-1786819670536",
+      "type": "loot_item",
+      "title": "2x4",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1668.743176827428,
+        "y": 1619.0561501913853
+      }
+    },
+    {
+      "id": "manual-loot-1786819679588",
+      "type": "loot_item",
+      "title": "Airbag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1668.2098516321155,
+        "y": 1622.1894865764764
+      }
+    },
+    {
+      "id": "manual-loot-1786819719998",
+      "type": "loot_item",
+      "title": "Bandage",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1669.743176827428,
+        "y": 1616.2561522258904
+      }
+    },
+    {
+      "id": "manual-loot-1786819725500",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": true,
+      "position": {
+        "x": 1663.743176827428,
+        "y": 1636.3894835247186
+      }
+    },
+    {
+      "id": "manual-loot-1786820443369",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1323.5341478526004,
+        "y": 1637.8152749215087
+      }
+    },
+    {
+      "id": "manual-loot-1786820447751",
+      "type": "loot_item",
+      "title": "Scrap",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1324.134153956116,
+        "y": 1641.148608254842
+      }
+    },
+    {
+      "id": "manual-loot-1786820459764",
+      "type": "loot_item",
+      "title": "Baseball Bat",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1324.334145818095,
+        "y": 1623.0152756844482
+      }
+    },
+    {
+      "id": "manual-loot-1786820789771",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1317.5941095054154,
+        "y": 1621.6830409491197
+      }
+    },
+    {
+      "id": "manual-loot-1786820794933",
+      "type": "loot_item",
+      "title": "Sterilizer",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1314.310774137577,
+        "y": 1625.8163722479478
+      }
+    },
+    {
+      "id": "manual-loot-1786820807051",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1315.2174771169232,
+        "y": 1624.681942351115
+      }
+    },
+    {
+      "id": "manual-loot-1786820817198",
+      "type": "loot_item",
+      "title": "Nails",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1315.8246613936437,
+        "y": 1632.869150791532
+      }
+    },
+    {
+      "id": "manual-loot-1786820822246",
+      "type": "loot_item",
+      "title": "Kerosene",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1316,
+        "y": 1631
+      },
+      "photos": [
+        "/assets/photos/01.png"
+      ]
+    },
+    {
+      "id": "manual-loot-1786820827389",
+      "type": "loot_item",
+      "title": "Alarm Clock",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1313.1477610088616,
+        "y": 1630.1024857058196
+      }
+    },
+    {
+      "id": "manual-loot-1786826075192",
+      "type": "loot_item",
+      "title": "Rag",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1421.1198678350775,
+        "y": 1580.5960481463878
+      }
+    },
+    {
+      "id": "manual-loot-1786826166218",
+      "type": "collectible_plant",
+      "title": "Cedar Sapling",
+      "location": "Manual placement",
+      "region": "Belknap",
+      "grid": "Manual",
+      "category": "Manual placement",
+      "note": "Added manually",
+      "quantity": 1,
+      "oneTimeSpawn": false,
+      "position": {
+        "x": 1262,
+        "y": 1462
+      },
+      "photos": [
+        "/assets/photos/05.jpg"
+      ]
+    },
+    {
       "id": "manual-loot-1786826256272",
       "type": "loot_item",
       "title": "Can",
@@ -643,19 +3330,20 @@
     {
       "id": "manual-loot-1786870188027",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 895,
         "y": 1451
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786870199707",
@@ -692,19 +3380,20 @@
     {
       "id": "manual-loot-1786870234841",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 902,
         "y": 1447
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786870242219",
@@ -1030,36 +3719,38 @@
     {
       "id": "manual-loot-1786870759550",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Only there at some points in the story.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 949,
         "y": 930
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1786870778586",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Only there at some points in the story.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 948,
         "y": 937
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786870827590",
@@ -1353,19 +4044,20 @@
     {
       "id": "manual-loot-1786871458016",
       "type": "loot_item",
-      "title": "Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Only there at some points in the story.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1011,
         "y": 954
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1786871470329",
@@ -1386,18 +4078,19 @@
     {
       "id": "manual-loot-1786871494429",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "Only there at some points in the story.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1027.0098673112552,
         "y": 950.3658216840031
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1786871541842",
@@ -1757,18 +4450,19 @@
     {
       "id": "manual-loot-1786872647498",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1065.758828596845,
         "y": 575.4718961219431
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786872661559",
@@ -3215,18 +5909,19 @@
     {
       "id": "manual-loot-1786876691070",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1365.0267038010284,
         "y": 616.6327489103952
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1786876773593",
@@ -3280,18 +5975,19 @@
     {
       "id": "manual-loot-1786876839236",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1434.3060279772615,
         "y": 577.5599009733462
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1786876852395",
@@ -3456,34 +6152,36 @@
     {
       "id": "manual-loot-1786876980005",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1429.1060157702302,
         "y": 617.4265696745181
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1786876990432",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1425.6393511380686,
         "y": 626.4265696745181
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1786877028954",
@@ -4032,34 +6730,36 @@
     {
       "id": "manual-loot-1786994802100",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2135.777691789317,
         "y": 675.9405252683458
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786994812518",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2134.4140545009054,
         "y": 662.8344665118353
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786994827314",
@@ -4080,18 +6780,19 @@
     {
       "id": "manual-loot-1786994872808",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2115.5504172124943,
         "y": 681.3193145342963
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786994881021",
@@ -4320,18 +7021,19 @@
     {
       "id": "manual-loot-1786995162541",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2025.1716482915956,
         "y": 690.334468419184
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786995170596",
@@ -4624,18 +7326,19 @@
     {
       "id": "manual-loot-1786995466286",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1989.385634533815,
         "y": 722.5152535045524
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1786995488597",
@@ -4656,18 +7359,19 @@
     {
       "id": "manual-loot-1786995511433",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1984.5376939825037,
         "y": 742.3579700247573
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786995532765",
@@ -5088,18 +7792,19 @@
     {
       "id": "manual-loot-1786996914191",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1933.047806626732,
         "y": 684.5842787055105
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1786996924151",
@@ -5248,18 +7953,19 @@
     {
       "id": "manual-loot-1786997095076",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1899.341190695135,
         "y": 679.2220130006871
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1786997145028",
@@ -5504,18 +8210,19 @@
     {
       "id": "manual-loot-1786997336586",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1871.021308929243,
         "y": 712.2130715399345
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1786997357254",
@@ -6768,19 +9475,19 @@
     {
       "id": "manual-loot-1787590685021",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May spawn as a suppressor.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2036.1794735675685,
         "y": 1408.1904230900393
       },
-      "icon": "suppressor-scrap"
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787590705140",
@@ -6817,19 +9524,19 @@
     {
       "id": "manual-loot-1787590752272",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May spawn as a suppressor.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2020.4658466807775,
         "y": 1411.5410373612729
       },
-      "icon": "suppressor-scrap"
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787590769442",
@@ -6851,19 +9558,19 @@
     {
       "id": "manual-loot-1787590786808",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May spawn as a suppressor.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 2001.640096965608,
         "y": 1414.7228509192155
       },
-      "icon": "suppressor-scrap"
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787590800510",
@@ -7332,19 +10039,20 @@
     {
       "id": "manual-loot-1787591276568",
       "type": "loot_item",
-      "title": "Sidearm Suppressor",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1949,
         "y": 1340
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787591303398",
@@ -7354,7 +10062,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7373,7 +10081,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7392,7 +10100,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7411,7 +10119,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7427,7 +10135,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7443,7 +10151,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7475,7 +10183,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7491,7 +10199,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7507,7 +10215,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7523,7 +10231,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7539,7 +10247,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7555,7 +10263,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7571,7 +10279,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7587,7 +10295,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7619,7 +10327,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7635,7 +10343,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7651,7 +10359,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7667,7 +10375,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7683,7 +10391,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7699,7 +10407,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7715,7 +10423,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7731,7 +10439,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7747,7 +10455,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7763,7 +10471,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7779,7 +10487,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7795,7 +10503,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7811,7 +10519,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7827,7 +10535,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7843,7 +10551,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7859,7 +10567,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7891,7 +10599,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7907,7 +10615,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -7923,7 +10631,7 @@
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "May Spawn as Scrap.",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -8030,18 +10738,19 @@
     {
       "id": "manual-loot-1787592735180",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1598.2165235204725,
         "y": 1058.6417238887186
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787592743984",
@@ -8094,18 +10803,19 @@
     {
       "id": "manual-loot-1787592773501",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1569.153687316628,
         "y": 1069.4279202521782
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787592787527",
@@ -8142,34 +10852,36 @@
     {
       "id": "manual-loot-1787592827744",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1530.802753502641,
         "y": 1067.929831556793
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787592829630",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1530.802753502641,
         "y": 1057.4432509208243
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787592846342",
@@ -8407,18 +11119,19 @@
     {
       "id": "manual-loot-1787593314417",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
-        "x": 1404.6641600855928,
-        "y": 1040.5149019700107
-      }
+        "x": 1409.1716,
+        "y": 1048.4619
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787593347326",
@@ -8439,18 +11152,19 @@
     {
       "id": "manual-loot-1787593361087",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1391.7806536296987,
         "y": 1050.4022511509982
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787593366511",
@@ -8487,34 +11201,36 @@
     {
       "id": "manual-loot-1787593388954",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1383.091767358674,
         "y": 1042.0129906653958
-      }
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787593403074",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1374.4028810876491,
         "y": 1053.2486156490572
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787593417132",
@@ -8551,34 +11267,19 @@
     {
       "id": "manual-loot-1787593443512",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
-        "x": 1369.6090093319349,
-        "y": 1041.5635721031256
-      }
-    },
-    {
-      "id": "manual-loot-1787593456134",
-      "type": "loot_item",
-      "title": "Suppressor",
-      "location": "Manual placement",
-      "region": "Belknap",
-      "grid": "Manual",
-      "category": "Manual placement",
-      "note": "Added manually",
-      "quantity": 1,
-      "oneTimeSpawn": true,
-      "position": {
-        "x": 1358.3733944062053,
-        "y": 1058.342103132262
-      }
+        "x": 1386.3527,
+        "y": 1051.1764
+      },
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787593464946",
@@ -8615,19 +11316,20 @@
     {
       "id": "manual-loot-1787593482394",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1357,
         "y": 1041
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "car"
     },
     {
       "id": "manual-loot-1787596337915",
@@ -8795,18 +11497,19 @@
     {
       "id": "manual-loot-1787597145987",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1634.1003811289663,
         "y": 831.2769311956941
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787597157349",
@@ -9021,19 +11724,20 @@
     {
       "id": "manual-loot-1787598279499",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1702,
         "y": 651
       },
-      "photos": []
+      "photos": [],
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787599184694",
@@ -9070,18 +11774,19 @@
     {
       "id": "manual-loot-1787599218357",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1417.749077369244,
         "y": 699.7492113835582
-      }
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1787599229621",
@@ -9102,18 +11807,19 @@
     {
       "id": "manual-loot-1787599242825",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
         "x": 1403.2627855442254,
         "y": 686.9610308303248
-      }
+      },
+      "vehicle": "pickup"
     },
     {
       "id": "manual-loot-1787599263066",
@@ -9134,18 +11840,19 @@
     {
       "id": "manual-loot-1787599284401",
       "type": "loot_item",
-      "title": "Scrap",
+      "title": "Car Hood",
       "location": "Manual placement",
       "region": "Belknap",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Added manually",
+      "note": "",
       "quantity": 1,
       "oneTimeSpawn": true,
       "position": {
-        "x": 1397.2021776340691,
-        "y": 690.7489082310409
-      }
+        "x": 1400.4987,
+        "y": 699.0086
+      },
+      "vehicle": "suv"
     },
     {
       "id": "manual-loot-1789207253422",
@@ -10048,7 +12755,7 @@
       "id": "map-location-1786994077344",
       "title": "Survivor(s)",
       "type": "random_encounter",
-      "note": "Generally dead\nSpawn conditions: unknown.",
+      "note": "Generally dead",
       "position": {
         "x": 2224.932594468124,
         "y": 632.2074493061178
@@ -10093,7 +12800,7 @@
       "id": "map-location-1787589848467",
       "title": "Bike Crash",
       "type": "random_encounter",
-      "note": "Driving optional, Gas Canister, Bandage and a Body\nSpawn conditions: unknown.",
+      "note": "Driving optional, Gas Canister, Bandage and a Body",
       "position": {
         "x": 2189.372366201122,
         "y": 1145.9773210206574
@@ -10118,7 +12825,7 @@
       "id": "map-location-1787596326293",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.\nSpawn conditions: none confirmed for this spot.",
+      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.",
       "photos": [],
       "position": {
         "x": 1486.942500468484,
@@ -10190,7 +12897,7 @@
       "id": "map-location-1790360498896",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "Spawn conditions: unknown.",
+      "note": "",
       "photos": [],
       "position": {
         "x": 1459.403389545264,
@@ -10368,7 +13075,7 @@
       "id": "old-frog-map-01",
       "title": "Northwest Belknap (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 1010,
@@ -10380,7 +13087,7 @@
       "id": "old-frog-map-02",
       "title": "Northeast Belknap (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 2195,
@@ -10392,7 +13099,7 @@
       "id": "old-frog-map-05",
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 2041,
@@ -10404,7 +13111,7 @@
       "id": "old-frog-map-06",
       "title": "Southwest Belknap (approximate)",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 1095,
@@ -10416,7 +13123,7 @@
       "id": "old-frog-map-08",
       "title": "South Belknap ×2 (approximate)",
       "type": "frog_jump",
-      "note": "2 jumps around here. Approximate spot from an old frog map. Not confirmed in the game yet.",
+      "note": "2 jumps around here. Approximate spot from an old frog map.",
       "photos": [],
       "position": {
         "x": 1917,

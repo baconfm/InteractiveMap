@@ -3,6 +3,7 @@ import { daysGoneMap } from "./data/games/days-gone/map.js";
 import { canonicalLootItemName, LOOT_ITEM_NAMES, renderLootItemIcon } from "./data/games/days-gone/loot-item-icons.js";
 import { isOneTimeSpawn } from "./data/games/days-gone/loot-rules.js";
 import { renderDaysGoneMarkerIcon } from "./data/games/days-gone/marker-icons.js";
+import { regionForPosition } from "./data/games/days-gone/regions.js";
 import { loadRouteQueue } from "./data/games/days-gone/route-objectives.js";
 import { MapEngine } from "./map/MapEngine.js";
 import { MapMarkerLayer } from "./map/MapMarkerLayer.js";
@@ -142,20 +143,6 @@ mapLineLayer.render(mapLineStore.getAll());
 initializeLootMarkers();
 lootEditor.type.replaceChildren(...LOOT_ITEM_NAMES.map((name) => new Option(name, name)));
 const MAP_REGIONS = ["Cascades", "Belknap", "Lost Lake", "Iron Butte", "Crater Lake", "Highway 97"];
-const LOST_LAKE_BOUNDARIES = {
-  cascadesExit: { x: 3284, y: 2304 }, highway97Exit: { x: 2720, y: 3687 },
-  ironButteExits: [{ x: 1845, y: 2446 }, { x: 1797, y: 2732 }, { x: 1817, y: 2902 }],
-};
-const regionForPosition = (position) => {
-  if (position.x < 2604 && position.y >= 3291) return "Crater Lake";
-  if (position.y >= LOST_LAKE_BOUNDARIES.cascadesExit.y && position.y <= LOST_LAKE_BOUNDARIES.highway97Exit.y) {
-    return position.x < Math.min(...LOST_LAKE_BOUNDARIES.ironButteExits.map((exit) => exit.x)) ? "Iron Butte" : "Lost Lake";
-  }
-  if (position.y >= LOST_LAKE_BOUNDARIES.highway97Exit.y) return position.x < 2604 ? "Crater Lake" : "Highway 97";
-  if (position.x >= 521 && position.x <= 1837 && position.y >= 1776 && position.y <= 3277) return "Iron Butte";
-  if (position.x <= 2320 && position.y <= 1940) return "Belknap";
-  return null;
-};
 lootEditor.region.replaceChildren(...MAP_REGIONS.map((region) => new Option(region, region)));
 document.querySelector("#marker-icon").replaceChildren(...[
   ["auto", "Automatic"], ["plant", "Plant"], ["mushroom", "Mushroom"], ["collectibles", "Collectible"],
@@ -323,8 +310,10 @@ function moveMapLocationMarker(marker, event) {
   const end = () => {
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", end);
-    if (moved) document.querySelector("#map-status").textContent = `${marker.title} moved`;
-    else {
+    if (moved) {
+      followRegion(mapLocationStore, marker);
+      document.querySelector("#map-status").textContent = `${marker.title} moved`;
+    } else {
       mapLocationEditor?.edit(marker);
       mapLocationLayer.select(marker.id);
       toggleLocationEditor(true);
@@ -332,6 +321,13 @@ function moveMapLocationMarker(marker, event) {
   };
   window.addEventListener("pointermove", move);
   window.addEventListener("pointerup", end, { once: true });
+}
+
+// A pin that was dragged into another region gets that region. Otherwise it keeps the one it has.
+function followRegion(store, { id, position: start }) {
+  const { position } = store.getAll().find((marker) => marker.id === id);
+  const region = regionForPosition(position);
+  if (region !== regionForPosition(start)) store.update(id, { region });
 }
 
 // Moves the pin by the pointer's travel, so grabbing it off-centre does not make it jump.
@@ -364,8 +360,10 @@ function moveLootMarker(marker, event) {
   const finish = () => {
     window.removeEventListener("pointermove", move);
     window.removeEventListener("pointerup", finish);
-    if (moved) document.querySelector("#map-status").textContent = `${marker.title} moved`;
-    else selectLootMarker(marker.id);
+    if (moved) {
+      followRegion(lootStore, marker);
+      document.querySelector("#map-status").textContent = `${marker.title} moved`;
+    } else selectLootMarker(marker.id);
   };
 
   window.addEventListener("pointermove", move);
@@ -447,7 +445,7 @@ function refreshLootEditor() {
   lootEditor.quantityValue.value = lootEditor.quantity.value;
   lootEditor.notes.value = marker.note ?? "";
   lootEditor.photos.value = (marker.photos ?? []).join("\n");
-  lootEditor.region.value = MAP_REGIONS.includes(marker.region) ? marker.region : "Cascades";
+  lootEditor.region.value = MAP_REGIONS.includes(marker.region) ? marker.region : regionForPosition(marker.position);
   lootEditor.inaccessible.checked = marker.inaccessible === true;
   lootEditor.inaccessible.disabled = false;
   lootEditor.oneTime.checked = isOneTimeSpawn(marker);
@@ -544,7 +542,7 @@ function placeManualLoot(position) {
     type: manualMarkerType(title),
     title,
     location,
-    region: regionForPosition(position) ?? "Cascades",
+    region: regionForPosition(position),
     grid: "Manual",
     category: "Manual placement",
     note: lootEditor.notes.value.trim(),
@@ -808,6 +806,9 @@ mapLocationEditor = new MapLocationEditor({
     note: document.querySelector("#map-location-note"),
     photos: document.querySelector("#map-location-photos"),
     arrival: document.querySelector("#map-location-arrival"),
+    cheese: document.querySelector("#map-location-cheese"),
+    horde: document.querySelector("#map-location-horde"),
+    testedOn: document.querySelector("#map-location-tested-on"),
     place: document.querySelector("#place-map-location"),
     cancel: document.querySelector("#cancel-map-location"),
     save: document.querySelector("#save-map-location"),

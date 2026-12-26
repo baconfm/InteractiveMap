@@ -1,5 +1,8 @@
+import { CAR_HOOD } from "./car-hoods.js";
+
 const DEFAULT_ONE_TIME_SPAWN_ITEMS = new Set([
   "Ammo Tin",
+  CAR_HOOD,
 ]);
 const NEW_GAME_PLUS_ONLY_ITEMS = new Set([
   "Growler Minigun",
@@ -19,20 +22,18 @@ function spawnSentence(line) {
   if (!list) return line;
   const milestones = { after: [], before: [] };
   const states = [];
-  let unidentified = "";
   for (const condition of list.split("; ")) {
     const milestone = condition.match(/^(after|before) /)?.[1];
     if (milestone) milestones[milestone].push(condition);
     else if (/^between \d/.test(condition)) states.push(condition);
     else if (condition === "on foot, off the bike") states.push("while you are on foot");
     else if (condition === "riding the bike") states.push("while you are riding the bike");
-    else if (condition === "one unidentified requirement") unidentified = " There is one more requirement that is not known.";
-    else return line;
+    else if (condition !== "one unidentified requirement") return line;
   }
   const steps = [...milestones.after, ...milestones.before];
   if (steps.length + states.length === 0) return line;
   const story = steps.length > 2 ? `${steps.slice(0, -1).join(", ")} and ${steps.at(-1)}` : steps.join(" and ");
-  return `Can spawn ${[story, ...states].filter(Boolean).join(", ")}.${unidentified}${rest}`;
+  return `Can spawn ${[story, ...states].filter(Boolean).join(", ")}.${rest}`;
 }
 
 // The note as players see it. The full text stays in the data and the editor.

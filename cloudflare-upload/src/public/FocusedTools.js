@@ -34,7 +34,11 @@ function createPinList({ found, foundWord, labelFor = ({ title }) => title, onSe
   return {
     root,
     update(markers) {
-      const sorted = [...markers].sort((a, b) => a.region.localeCompare(b.region) || labelFor(a).localeCompare(labelFor(b)));
+      const byId = new Map(markers.map((marker) => [marker.id, marker]));
+      // A cheese spot comes right after its horde.
+      const ownerOf = (marker) => byId.get(marker.hordeId) ?? marker;
+      const sorted = [...markers].sort((a, b) => ownerOf(a).region.localeCompare(ownerOf(b).region) || labelFor(ownerOf(a)).localeCompare(labelFor(ownerOf(b)))
+        || (ownerOf(a) !== a) - (ownerOf(b) !== b) || labelFor(a).localeCompare(labelFor(b)));
       const totals = sorted.reduce((counts, marker) => counts.set(marker.region + labelFor(marker), (counts.get(marker.region + labelFor(marker)) ?? 0) + 1), new Map());
       const used = new Map();
       let region;
@@ -49,8 +53,9 @@ function createPinList({ found, foundWord, labelFor = ({ title }) => title, onSe
         button.append(icon, create("span", "", { textContent: totals.get(key) > 1 ? `${label} ${used.get(key)}` : label }));
         if (found?.has(marker.id)) button.append(create("b", "focused-pin__found", { textContent: "✓", ariaLabel: foundWord }));
         button.addEventListener("click", () => onSelect(marker));
-        if (region === marker.region) return [button];
-        region = marker.region;
+        button.classList.toggle("focused-pin--child", ownerOf(marker) !== marker);
+        if (region === ownerOf(marker).region) return [button];
+        region = ownerOf(marker).region;
         return [create("h2", "", { textContent: region }), button];
       }));
     },
@@ -114,6 +119,8 @@ function createKindFilter({ kindOf, onKinds }) {
       latest = markers;
       const kinds = new Map();
       markers.forEach((marker) => kinds.set(kindOf(marker), [...(kinds.get(kindOf(marker)) ?? []), marker]));
+      // One kind leaves nothing to choose.
+      root.hidden = kinds.size < 2;
       const setAll = (shown) => { hidden.clear(); if (!shown) [...kinds.keys()].forEach((kind) => hidden.add(kind)); this.update(latest); onKinds(new Set(hidden)); };
       const actions = create("div", "map-legend__actions");
       actions.append(...[["Show all", true], ["Hide all", false]].map(([textContent, shown]) => {
@@ -144,6 +151,8 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
   const result = create("div", "focused-recipe__result");
   root.append(label, result);
   let markers = [];
+  // The spot that is outlined on the map.
+  let shownSpot;
   const render = () => {
     const recipe = recipeById(select.value);
     result.replaceChildren();
@@ -154,12 +163,14 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
       result.append(create("p", "focused-tool__note", { textContent: "No single spot has every ingredient. Check the map for the closest ones." }));
       return;
     }
-    result.append(create("h2", "", { textContent: "Best spots to gather everything" }), ...spots.map((spot) => {
+    result.append(create("h2", "", { textContent: "Best spots to gather everything" }), ...spots.flatMap((spot) => {
       const place = nearestPlace(spot.position);
+      const isOnMap = spot.position === shownSpot;
       const button = create("button", "focused-pin", { type: "button" });
       button.append(create("b", "focused-spot__count", { textContent: `${spot.crafts} craft${spot.crafts === 1 ? "" : "s"}` }), create("span", "", { textContent: `${place ? `Near ${place.name}` : spot.region}, ${spot.pickups} pickups` }));
-      button.addEventListener("click", () => onSpot(spot));
-      return button;
+      button.setAttribute("aria-pressed", String(isOnMap));
+      button.addEventListener("click", () => onSpot(isOnMap ? undefined : spot, recipe));
+      return [button, ...(isOnMap ? [create("p", "focused-tool__note", { textContent: `In the circle: ${spot.contents}` })] : [])];
     }));
   };
   select.addEventListener("change", () => { render(); onRecipe(recipeById(select.value)); });
@@ -167,6 +178,14 @@ function createRecipePicker({ initialRecipe, onRecipe, onSpot }) {
     root,
     update(nextMarkers) { markers = nextMarkers; render(); },
     getRecipe: () => recipeById(select.value),
+    markSpot(spot) {
+      if (shownSpot === spot?.position) return;
+      const hadFocus = result.contains(document.activeElement);
+      shownSpot = spot?.position;
+      render();
+      // The buttons are new, so the one that was used gets the keyboard focus back.
+      if (hadFocus) result.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    },
   };
 }
 
@@ -220,7 +239,7 @@ function createColorLegend(groups) {
 }
 
 // Builds the tools a focused map asks for, above its filters.
-export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, initialView, initialEnemies, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
   const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
   const colors = map.colors && createColorLegend(map.colors);
   const credit = map.credit && { root: create("p", "focused-tool__note focused-tool__credit", { textContent: map.credit.text }) };
@@ -234,14 +253,14 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
-  const missions = map.missions && createMissionPicker({ initial: initialMissions, onMissions });
+  const missions = map.missions && createMissionPicker({ initial: initialMissions, initialView, initialEnemies, onMissions });
   const texts = map.textList && createTextList({ onSelect: (id) => onSelect(listed.find((marker) => marker.id === id)) });
   const tools = [intro, colors, progress, recipes, areas, spawns, missions, kinds, texts, pins, credit].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));
   root.hidden = !tools.length;
   return {
     update({ lootMarkers, locationMarkers }) {
-      progress?.update([...locationMarkers, ...lootMarkers]);
+      progress?.update([...locationMarkers, ...lootMarkers].filter(map.tracks ?? (() => true)));
       recipes?.update(lootMarkers);
       kinds?.update(locationMarkers);
       missions?.setMarkers(locationMarkers);
@@ -249,6 +268,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
       updatePins();
     },
     getRecipe: () => recipes?.getRecipe(),
+    markSpot: (spot) => recipes?.markSpot(spot),
     setAreas: (kinds) => areas?.setAreas(kinds),
     setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
     getArea: () => areas?.getArea(),

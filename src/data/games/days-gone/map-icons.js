@@ -26,3 +26,11 @@ export function mapIcon(name) {
   const body = MAP_ICON_ART[name];
   return body ? svgImage(name, body, "-1.5 -1.5 35 35") : undefined;
 }
+
+const RED_MARK = '<path d="M21.5 1h7l-1.4 13h-4.2Z" fill="#e0261b" stroke="#fff" stroke-width="1.6"/><circle cx="25" cy="18.8" r="2.7" fill="#e0261b" stroke="#fff" stroke-width="1.6"/>';
+
+/** An item that is armed instead of loot: its own drawing with a red exclamation mark. */
+export function activeTrapIcon(itemName) {
+  const body = MAP_ICON_ART[itemName];
+  return body ? svgImage(`Active trap: ${itemName}`, `<g transform="translate(-1.5 7.5) scale(.78)">${body}</g>${RED_MARK}`, "-1.5 -1.5 35 35") : undefined;
+}
