@@ -11,7 +11,7 @@ const KINDS = [
   { id: "building", label: "Building Ambush", words: ["building ambush"] },
   { id: "play-dead", label: "Play-dead Ambush", words: ["play-dead"] },
   { id: "ied", label: "IED Ambush", words: ["ied ambush"] },
-  { id: "active-trap", label: "Active trap", words: ["active trap"] },
+  { id: "remote-bombs", label: "Remote Bombs", words: ["remote bomb"] },
   { id: "bear-trap", label: "Bear Trap", words: ["bear trap"] },
   { id: "snare", label: "Snare Trap", words: ["snare"] },
   { id: "clothesline", label: "Clothesline Trap", words: ["clothesline"] },

@@ -12327,8 +12327,10 @@
       "id": "map-location-1788601532535",
       "title": "Lost Lake Gas Station",
       "type": "frog_jump",
-      "note": "",
-      "photos": [],
+      "note": "Stand on top of the snack machine, the left one of the two vending machines, facing the wall. The right spot is half a step back from where Deacon is in the picture, a little to the left.",
+      "photos": [
+        "/assets/photos/frog-jump-lost-lake-gas-station.jpg"
+      ],
       "position": {
         "x": 3234.638943295873,
         "y": 2523.293991779364
@@ -12509,6 +12511,100 @@
         "x": 3136.1,
         "y": 3222
       }
+    },
+    {
+      "id": "frog-jump-planter-shermans-camp",
+      "title": "Wooden Planter in Sherman's Camp",
+      "type": "frog_jump",
+      "note": "Stand on the big square wooden planter by the building corner, facing north.",
+      "photos": [],
+      "position": {
+        "x": 3434.9,
+        "y": 2597.6
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-shed-roof-blue-house",
+      "title": "Shed Roof by the Blue House",
+      "type": "frog_jump",
+      "note": "Climb from the washers on the left onto the roof of the small metal shed. Face the house wall.",
+      "photos": [
+        "/assets/photos/frog-jump-shed-roof-blue-house.jpg"
+      ],
+      "position": {
+        "x": 3448.9,
+        "y": 2349.1
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-lumber-stack-old-sawmill",
+      "title": "Lumber Stack at the Old Sawmill",
+      "type": "frog_jump",
+      "note": "Hard to pull off. Stand on the lumber stack, near its right end. Face the taller pile next to it, north-northeast. Deacon snaps hard into cover, so you have to do it while moving.",
+      "photos": [],
+      "position": {
+        "x": 3179,
+        "y": 3249
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-military-boxes-sawmill-nero",
+      "title": "Military Boxes at the Sawmill NERO Tent",
+      "type": "frog_jump",
+      "note": "Stand on the left one of the two military boxes, facing the tent. Aim over the left shoulder.",
+      "photos": [
+        "/assets/photos/frog-jump-military-boxes-sawmill-nero.jpg"
+      ],
+      "position": {
+        "x": 3104.1,
+        "y": 3321.6
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-military-boxes-sawmill-truck",
+      "title": "Military Boxes by the Sawmill Truck",
+      "type": "frog_jump",
+      "note": "Stand on the two military boxes in front of the truck, next to the fence.",
+      "photos": [
+        "/assets/photos/frog-jump-military-boxes-sawmill-truck.jpg"
+      ],
+      "position": {
+        "x": 3119.6,
+        "y": 3311.2
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-lumber-stack-green-tarp",
+      "title": "Lumber Stack by the Green Tarp",
+      "type": "frog_jump",
+      "note": "Stand on the lumber stack by the red sawmill building, facing the taller pile under the green tarp.",
+      "photos": [
+        "/assets/photos/frog-jump-lumber-stack-green-tarp.jpg"
+      ],
+      "position": {
+        "x": 3177.4,
+        "y": 3266.3
+      },
+      "region": "Lost Lake"
+    },
+    {
+      "id": "frog-jump-pickup-barrier-wapinitia",
+      "title": "Pickup at the Makeshift Barrier",
+      "type": "frog_jump",
+      "note": "Stand on the covered bed of the pickup, near the tailgate. Face the makeshift barrier it's backed up to.",
+      "photos": [
+        "/assets/photos/frog-jump-pickup-barrier.jpg"
+      ],
+      "position": {
+        "x": 2395.9,
+        "y": 3406.8
+      },
+      "region": "Lost Lake"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T13:42:49.743Z",
+  "generatedAt": "2026-12-27T22:11:31.412Z",
   "regions": [
     {
       "id": "cascades",
@@ -21,7 +21,7 @@
       "label": "Lost Lake",
       "path": "assets/games/days-gone/regions/lost-lake.json",
       "markerCount": 749,
-      "locationCount": 23
+      "locationCount": 30
     },
     {
       "id": "iron-butte",
@@ -74,7 +74,7 @@
       "id": "frog-jumps",
       "path": "assets/games/days-gone/regions/maps/frog-jumps.json",
       "markerCount": 0,
-      "locationCount": 41
+      "locationCount": 48
     },
     {
       "id": "crafting",

@@ -1,4 +1,4 @@
-import { activeTrapIcon, mapIcon } from "./map-icons.js";
+import { mapIcon } from "./map-icons.js";
 import { canonicalLootItemName, renderLootItemIcon } from "./loot-item-icons.js";
 import { herbIcon } from "./herb-icons.js";
 import { herbFor } from "./loot-legend.js";
@@ -55,6 +55,7 @@ const ENCOUNTER_ICONS = {
   "play-dead": "Play-dead ambush",
   ied: "IED ambush",
   "bear-trap": "Bear trap ambush",
+  "remote-bombs": "Remote Bomb",
   snare: "Snare trap",
   clothesline: "Traps",
   trap: "Traps",
@@ -76,8 +77,7 @@ const ENCOUNTER_ICONS = {
 const LOOT_BADGE = '<b class="encounter-loot-icon__badge" role="img" aria-label="Has loot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1.5h10v3H1z M1.7 5.5h3.1v1.7h2.4V5.5h3.1v5H1.7z"/></svg></b>';
 
 function encounterIcon(marker) {
-  const kind = randomEncounterKind(marker);
-  const icon = kind === "active-trap" ? activeTrapIcon(marker.trap ?? "Remote Bomb") : mapIcon(ENCOUNTER_ICONS[kind] ?? "Other");
+  const icon = mapIcon(ENCOUNTER_ICONS[randomEncounterKind(marker)] ?? "Other");
   return hasEncounterLoot(marker) ? `<span class="encounter-loot-icon">${icon}${LOOT_BADGE}</span>` : icon;
 }
 
