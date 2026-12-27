@@ -3,7 +3,7 @@ import { canonicalLootItemName, renderLootItemIcon } from "./loot-item-icons.js"
 import { herbIcon } from "./herb-icons.js";
 import { herbFor } from "./loot-legend.js";
 import { isOneTimeSpawn } from "./loot-rules.js";
-import { randomEncounterKind } from "./random-encounters.js";
+import { hasEncounterLoot, randomEncounterKind } from "./random-encounters.js";
 
 const TYPE_ICONS = {
   collectible_historical: "Historical Markers",
@@ -72,6 +72,15 @@ const ENCOUNTER_ICONS = {
   other: "Other",
 };
 
+// A small gold box in the corner of encounters that have loot.
+const LOOT_BADGE = '<b class="encounter-loot-icon__badge" role="img" aria-label="Has loot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1.5h10v3H1z M1.7 5.5h3.1v1.7h2.4V5.5h3.1v5H1.7z"/></svg></b>';
+
+function encounterIcon(marker) {
+  const kind = randomEncounterKind(marker);
+  const icon = kind === "active-trap" ? activeTrapIcon(marker.trap ?? "Remote Bomb") : mapIcon(ENCOUNTER_ICONS[kind] ?? "Other");
+  return hasEncounterLoot(marker) ? `<span class="encounter-loot-icon">${icon}${LOOT_BADGE}</span>` : icon;
+}
+
 function iconName(marker) {
   const text = `${marker.type} ${marker.title} ${marker.note}`.toLocaleLowerCase();
   if (marker.type === "trophy") return "trophy";
@@ -122,8 +131,7 @@ export function renderDaysGoneMarkerIcon(marker) {
   }
   const title = canonicalLootItemName(marker.title);
   const iconTitle = marker.icon === "suppressor-scrap" || (title === "Suppressor" && isOneTimeSpawn(marker)) ? "Suppressor / Scrap" : title;
-  if (marker.type === "random_encounter" && randomEncounterKind(marker) === "active-trap") return activeTrapIcon(marker.trap ?? "Remote Bomb");
-  if (marker.type === "random_encounter") return mapIcon(ENCOUNTER_ICONS[randomEncounterKind(marker)] ?? "Other");
+  if (marker.type === "random_encounter") return encounterIcon(marker);
   if (marker.type === "spawn_area") return mapIcon(UNIT_ICONS[marker.spawn] ?? marker.spawn) ?? mapIcon("Spawn heatmap");
   if (marker.type === "animal_spawn") return mapIcon(marker.animal) ?? mapIcon("Deer");
   if (marker.sameItem) return `<span class="loot-stack-icon">${renderLootItemIcon(marker.sameItem)}<b class="loot-stack-icon__count">${marker.clusterCount}</b></span>`;

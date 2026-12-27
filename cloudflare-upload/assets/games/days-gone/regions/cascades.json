@@ -10686,7 +10686,7 @@
       "id": "map-location-1787207064972",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "4 hostages held by 6 Marauders.\nSeen here: 2 survivors and 4 Marauders on a bike.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "4 hostages held by 6 Marauders.\nSeen here: 2 survivors and 4 Marauders on a bike.\nLoot here: SAP9, bandage ×2, scrap, bottle, can, rag, Sidearm Suppressor.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "position": {
         "x": 2778,
         "y": 543.6
@@ -10719,7 +10719,7 @@
       "id": "map-location-1787588530849",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders: 1 sniper and 3 others.\nSpawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "position": {
         "x": 1244.8164752289988,
         "y": 4755.012971263068
@@ -10730,7 +10730,7 @@
       "id": "map-location-1787681553096",
       "title": "Snare Trap",
       "type": "random_encounter",
-      "note": "Spotted during night",
+      "note": "3 Marauders.\nSpotted during night",
       "photos": [],
       "position": {
         "x": 2471.438359893537,
@@ -10742,7 +10742,7 @@
       "id": "map-location-1787682907214",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders: 1 sniper and 3 others.\nSpawn conditions: before clearing the Spruce Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2326.412093101771,
@@ -10754,7 +10754,7 @@
       "id": "map-location-1787683477149",
       "title": "Snare Trap",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time.\nPlays once.",
+      "note": "8 Marauders. 4 at the snare and 4 at the small camp it leads to.\nSpawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time.\nPlays once.",
       "photos": [],
       "position": {
         "x": 2466.814136480005,
@@ -10990,7 +10990,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Newts at first mission crazy willies.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-cascades-tower-block-building.jpg"
+      ],
       "position": {
         "x": 2462.6591063487076,
         "y": 1252.9979111449445
@@ -11002,7 +11004,9 @@
       "title": "West Cascades tower ×2 (approximate)",
       "type": "frog_jump",
       "note": "2 jumps around here. Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-cascades-tower-tin-shed.jpg"
+      ],
       "position": {
         "x": 2432.6591012624444,
         "y": 1268.9069941934472
@@ -11042,6 +11046,60 @@
       "position": {
         "x": 3752,
         "y": 748.3
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-crate-cinder-blocks-horse-creek",
+      "title": "Crate on Cinder Blocks near Horse Creek",
+      "type": "frog_jump",
+      "note": "Stand on the wooden crate on the cinder blocks, facing south-southeast, with the 2.2 m drop on Deacon's left.",
+      "photos": [],
+      "position": {
+        "x": 3170.9,
+        "y": 1593.5
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-double-crate-first-frog",
+      "title": "Low Double Crate by the First Frog Jump",
+      "type": "frog_jump",
+      "note": "Stand on the low double crate, facing northwest, a little further away from the wall. There's a drop of just under 1 m on both sides.\nFound by prediction from the game files.",
+      "photos": [
+        "/assets/photos/frog-jump-double-crate-first-frog.jpg"
+      ],
+      "position": {
+        "x": 3252.4,
+        "y": 1610.9
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-caldera-hydro-dam",
+      "title": "Caldera Hydro Dam",
+      "type": "frog_jump",
+      "note": "Two launch places in the same spot: one is pretty easy, the other is hell mode.\nThe easy one: crouch in the raised concrete trough along the big pipe, against the tall concrete block, at the block's corner.\nFrom the game files: face east-northeast, with the 1 m drop on Deacon's right.\nFound by prediction from the game files.",
+      "photos": [
+        "/assets/photos/frog-jump-caldera-hydro-dam-easy.jpg"
+      ],
+      "position": {
+        "x": 3316.6,
+        "y": 1179.2
+      },
+      "region": "Cascades"
+    },
+    {
+      "id": "frog-jump-double-crate-firewood-shed",
+      "title": "Double Crate by the Firewood Shed",
+      "type": "frog_jump",
+      "note": "Stand in the middle of the double crate against the firewood shed, facing the shed.",
+      "photos": [
+        "/assets/photos/frog-jump-double-crate-firewood-shed.jpg"
+      ],
+      "position": {
+        "x": 2887.2,
+        "y": 1706
       },
       "region": "Cascades"
     }

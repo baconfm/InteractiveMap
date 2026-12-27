@@ -92,6 +92,7 @@ function sharedMapState() {
     missions: sharedMissions(params),
     view: params.get("view"),
     enemies: params.has("enemies"),
+    loot: params.has("loot"),
     spot: /^\d+,\d+$/.test(params.get("spot") ?? "") ? params.get("spot").split(",").map(Number) : undefined,
   };
 }
@@ -392,9 +393,11 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     initialMissions: sharedState.missions,
     initialView: sharedState.view,
     initialEnemies: sharedState.enemies,
+    initialLoot: sharedState.loot,
     onHideFound: (hide) => { hideFound = hide; renderPins(); },
     onSelect: (marker) => showPin(marker),
     onKinds: (hidden) => { hiddenKinds = hidden; details.hide(); renderPins(); },
+    onLootOnly: () => { details.hide(); renderPins(); },
     onArea: (kind) => { const area = areas?.animals[kind]; areaLayer.show(area?.cells, areas?.cellSize); },
     onSpawns: ({ chosen, night, view }) => {
       spawnLayer.show(view.cells);
@@ -561,11 +564,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   const updatePlaceNames = () => placeNames.update(engine.camera.zoom, lootLayer.laidOutMarkers);
   const isEncounterShown = (marker) => showRandomEncounters && randomEncountersToggle?.checked && visibleEncounterKinds.has(randomEncounterKind(marker));
   const isKindShown = (marker) => !hiddenKinds.has(focusedMap?.kindFilter?.(marker));
+  const isLootShown = (marker) => !tools.isLootOnly() || focusedMap.lootFilter(marker);
   const isPinShown = (marker) => {
     if (focusedMap?.heat) return isSpawnPinShown(marker);
     if (focusedMap?.missions) return tools.missions.isShown(marker);
     if (hideFound && isFound(marker)) return false;
-    if (marker.type === "random_encounter") return isEncounterShown(marker) && isKindShown(marker);
+    if (marker.type === "random_encounter") return isEncounterShown(marker) && isKindShown(marker) && isLootShown(marker);
     if (hasLegendRow(marker)) return true;
     return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && isKindShown(marker);
   };
@@ -673,6 +677,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   };
   const openLinkedPin = (pin) => {
     if (!isKindShown(pin)) tools.showKind(focusedMap.kindFilter(pin));
+    if (!isLootShown(pin)) tools.showWithoutLoot();
     return (focusedMap ? showPin : openPin)(pin, { animate: false });
   };
   // Layers that the full map only needs once their pins are ticked, searched for or linked to.
@@ -861,6 +866,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (missions) url.searchParams.set(missions.except ? "without-missions" : "missions", missions.ids.join("."));
     if (tools.missions && tools.missions.getView() !== "now") url.searchParams.set("view", tools.missions.getView());
     if (tools.missions?.hasEnemies()) url.searchParams.set("enemies", "1");
+    if (tools.isLootOnly()) url.searchParams.set("loot", "1");
     if (!focusedMap && !search) {
       if (randomEncountersToggle.checked) url.searchParams.append("show", "random_encounter");
       LOCATION_FILTERS.filter(([type]) => !hiddenLocationTypes.has(type)).forEach(([type]) => url.searchParams.append("show", type));
@@ -890,7 +896,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (randomEncountersFilter) randomEncountersFilter.hidden = !hasLocations;
     document.querySelector("#map-locations-heading").hidden = !hasLocations;
     randomEncountersToggle?.closest(".map-legend__dropdown")?.toggleAttribute("hidden", !hasEncounters);
-    if (randomEncountersIcon && randomEncounters[0]) randomEncountersIcon.innerHTML = renderDaysGoneMarkerIcon(randomEncounters[0]);
+    if (randomEncountersIcon && randomEncounters[0]) randomEncountersIcon.innerHTML = renderDaysGoneMarkerIcon({ ...randomEncounters[0], note: "" });
     renderRandomEncounterFilters();
     renderLocationFilters();
     ownLayers.forEach(createOwnLayerRow);

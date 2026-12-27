@@ -101,6 +101,23 @@ function createAreaPicker({ initialArea, onArea }) {
   };
 }
 
+// Narrows the pins down to the ones with loot.
+function createLootFilter({ initial, hasLoot, onChange }) {
+  const root = create("section", "focused-tool");
+  const label = create("label", "focused-progress__hide");
+  const checkbox = create("input", "", { type: "checkbox", checked: initial });
+  const count = create("span", "map-legend__count");
+  checkbox.addEventListener("change", () => onChange());
+  label.append(checkbox, "Has loot", count);
+  root.append(label, create("small", "focused-tool__note", { textContent: "Items or bodies you can search. These pins have a small gold box on their icon." }));
+  return {
+    root,
+    isOn: () => checkbox.checked,
+    turnOff() { checkbox.checked = false; onChange(); },
+    update(markers) { count.textContent = String(markers.filter(hasLoot).length); },
+  };
+}
+
 // One checkbox per kind, such as one per animal.
 function createKindFilter({ kindOf, startHidden = [], onKinds }) {
   const root = create("section", "focused-tool");
@@ -139,7 +156,8 @@ function createKindFilter({ kindOf, startHidden = [], onKinds }) {
         const checkbox = create("input", "", { type: "checkbox", checked: !hidden.has(kind) });
         checkbox.addEventListener("change", () => { if (checkbox.checked) hidden.delete(kind); else hidden.add(kind); onKinds(new Set(hidden)); });
         const icon = create("span", "map-legend__icon");
-        icon.innerHTML = renderDaysGoneMarkerIcon(members[0]);
+        // The row stands for the whole kind, so it leaves out the loot mark of a single encounter.
+        icon.innerHTML = renderDaysGoneMarkerIcon(members[0].type === "random_encounter" ? { ...members[0], note: "" } : members[0]);
         label.append(checkbox, icon, create("span", "", { textContent: kind }), create("span", "map-legend__count", { textContent: String(members.length) }));
         return label;
       }));
@@ -245,7 +263,7 @@ function createColorLegend(groups) {
 }
 
 // Builds the tools a focused map asks for, above its filters.
-export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, initialView, initialEnemies, onHideFound, onSelect, onKinds, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, initialView, initialEnemies, initialLoot, onHideFound, onSelect, onKinds, onLootOnly, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
   const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
   const colors = map.colors && createColorLegend(map.colors);
   const credit = map.credit && { root: create("p", "focused-tool__note focused-tool__credit", { textContent: map.credit.text }) };
@@ -254,21 +272,26 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const pins = map.pinList && createPinList({ found, foundWord: map.foundWord ?? "found", labelFor: map.pinLabel, onSelect });
   const recipes = map.recipes && createRecipePicker({ initialRecipe, onRecipe, onSpot });
   let listed = [];
+  let locations = [];
   let hiddenKinds = new Set(map.hiddenKinds);
   const updatePins = () => pins?.update(listed.filter((marker) => !hiddenKinds.has(map.kindFilter?.(marker))));
   const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, startHidden: map.hiddenKinds, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
+  const updateKinds = () => kinds?.update(loot?.isOn() ? locations.filter(map.lootFilter) : locations);
+  const loot = map.lootFilter && createLootFilter({ initial: initialLoot, hasLoot: map.lootFilter, onChange: () => { updateKinds(); onLootOnly(); } });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
   const missions = map.missions && createMissionPicker({ initial: initialMissions, initialView, initialEnemies, onMissions });
   const texts = map.textList && createTextList({ onSelect: (id) => onSelect(listed.find((marker) => marker.id === id)) });
-  const tools = [intro, colors, progress, recipes, areas, spawns, missions, kinds, texts, pins, credit].filter(Boolean);
+  const tools = [intro, colors, progress, recipes, areas, spawns, missions, loot, kinds, texts, pins, credit].filter(Boolean);
   root.replaceChildren(...tools.map((tool) => tool.root));
   root.hidden = !tools.length;
   return {
     update({ lootMarkers, locationMarkers }) {
       progress?.update([...locationMarkers, ...lootMarkers].filter(map.tracks ?? (() => true)));
       recipes?.update(lootMarkers);
-      kinds?.update(locationMarkers);
+      locations = locationMarkers;
+      loot?.update(locationMarkers);
+      updateKinds();
       missions?.setMarkers(locationMarkers);
       listed = [...locationMarkers, ...lootMarkers];
       updatePins();
@@ -277,6 +300,8 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
     markSpot: (spot) => recipes?.markSpot(spot),
     setAreas: (kinds) => areas?.setAreas(kinds),
     setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
+    isLootOnly: () => Boolean(loot?.isOn()),
+    showWithoutLoot: () => loot?.turnOff(),
     showKind: (kind) => kinds?.show(kind),
     getArea: () => areas?.getArea(),
     getSpawns: () => spawns?.getChoice(),

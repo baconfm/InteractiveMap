@@ -14174,7 +14174,7 @@
       "id": "map-location-1788001664008",
       "title": "Marauders n Freaks",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "4 Marauders and 4 Swarmers.\nLoot here: rag, sterilizer.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 2648.8032511807364,
@@ -14186,7 +14186,7 @@
       "id": "map-location-1788026134395",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "1 hostage held by 4 Marauders.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
+      "note": "1 hostage held by 4 Marauders.\nLoot here: scrap.\nAlso listed, may not apply: between 05:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 2281.7847857029146,
@@ -14198,7 +14198,7 @@
       "id": "map-location-1788079409951",
       "title": "Snare Trap",
       "type": "random_encounter",
-      "note": "",
+      "note": "3 Swarmers.",
       "photos": [],
       "position": {
         "x": 3510.9771811758833,
@@ -14210,7 +14210,7 @@
       "id": "map-location-1788081103311",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Aspen Butte Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders. Can include a flamethrower Marauder.\nSpawn conditions: before clearing the Aspen Butte Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [
         "https://youtube.com/shorts/Id5ou1SyndQ"
       ],
@@ -14224,7 +14224,7 @@
       "id": "map-location-1788087568709",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Bare Bay Ambush Camp (10% chance after); after killing the Friendship Ridge Horde.\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders. Can include a flamethrower Marauder.\nSpawn conditions: before clearing the Bare Bay Ambush Camp (10% chance after); after killing the Friendship Ridge Horde.\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2993.0589967388164,
@@ -14248,7 +14248,7 @@
       "id": "map-location-1790494953390",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders: 1 sniper and 3 others.\nSpawn conditions: before clearing the Cascade Lakes Railway Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2930.177104346594,

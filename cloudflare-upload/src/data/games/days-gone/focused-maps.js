@@ -3,7 +3,7 @@ import { isCarHood } from "./car-hoods.js";
 import { DAYS_GONE_RECIPES, resourceIdForName } from "./crafting-recipes.js";
 import { herbFor } from "./loot-legend.js";
 import { nearestPlace } from "./places.js";
-import { HIDDEN_ENCOUNTER_LABELS, isRescue, randomEncounterLabel } from "./random-encounters.js";
+import { HIDDEN_ENCOUNTER_LABELS, hasEncounterLoot, isRescue, randomEncounterLabel } from "./random-encounters.js";
 
 export function resourceIdFor(marker) {
   if (marker.type !== "loot_item" && !marker.type?.startsWith("collectible_")) return undefined;
@@ -115,6 +115,7 @@ export const FOCUSED_MAPS = [
     extraLayers: ["encounters"],
     kindFilter: randomEncounterLabel,
     hiddenKinds: HIDDEN_ENCOUNTER_LABELS,
+    lootFilter: hasEncounterLoot,
     intro: "Spots where an encounter can happen. Not every spot is active each time you pass.",
     splitZoom: 6,
   },

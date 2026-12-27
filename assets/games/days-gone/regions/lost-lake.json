@@ -12198,7 +12198,7 @@
       "id": "map-location-1786987899706",
       "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Survivor stuck in a car with Freakers around it.\nSpotted During Night\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with 7 Swarmers around it.\nSpotted During Night\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3572.42533863096,
         "y": 2080.625130846587
@@ -12209,7 +12209,7 @@
       "id": "map-location-1787222239602",
       "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Survivor stuck in a car with Freakers around it.\nGenerally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with 4 Swarmers around it.\nGenerally tends to spawn after unlocking Lost Lake camp, so worth checking while heading to Sherman's camp for the Liston knife.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 3180.9533162011635,
         "y": 2588.098232102413
@@ -12243,7 +12243,7 @@
       "id": "map-location-1787931291432",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "2x Marauder\nSpawn conditions: before clearing the Berley Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders: 1 sniper and 3 others.\nSeen here: 2 Marauders.\nSpawn conditions: before clearing the Berley Lake Ambush Camp (10% chance after).\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 2042.3213315037403,
@@ -12255,7 +12255,7 @@
       "id": "map-location-1787937391239",
       "title": "Sniper Ambush",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Deerborn Ambush Camp (10% chance after); after clearing the Sherman's Camp Infestation; after killing the Sherman's Camp Horde.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike; after clearing the Freaker nests in this area.",
+      "note": "3 Marauders: 1 sniper and 2 others.\nSpawn conditions: before clearing the Deerborn Ambush Camp (10% chance after); after clearing the Sherman's Camp Infestation; after killing the Sherman's Camp Horde.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike; after clearing the Freaker nests in this area.",
       "photos": [],
       "position": {
         "x": 3448.7256711020186,
@@ -12351,7 +12351,7 @@
       "id": "map-location-1789487485162",
       "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "2 survivors attacked by Marauders on the road.\nSpawn conditions: before clearing the Deerborn Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
+      "note": "2 survivors attacked by 4 Marauders on the road.\nSpawn conditions: before clearing the Deerborn Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "photos": [],
       "position": {
         "x": 3676.626294181583,

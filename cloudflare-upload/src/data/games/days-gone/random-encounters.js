@@ -22,7 +22,7 @@ const KINDS = [
   { id: "hunting", label: "Hunting party", words: ["hunting party"] },
   { id: "grab", label: "Grab ambush", words: ["grab ambush"] },
   { id: "newt-loot", label: "Newt hiding at loot", words: ["newt hiding", "hidden newt"] },
-  { id: "freakers", label: "Freaker group", words: ["swarmers", "newts", "feeding at a nest", "freak show", "freaker group"] },
+  { id: "freakers", label: "Freaker group", words: ["swarmers", "newts", "feeding at a nest", "freak show", "freaker group", "rager"] },
   { id: "camp-attack", label: "Camp under attack", words: ["camp under attack"] },
   { id: "supplies", label: "Supplies when you run low", words: ["supplies when"] },
   { id: "deer", label: "Deer crossing the road", words: ["deer crossing"] },
@@ -42,6 +42,9 @@ function kindFor(marker) {
   return KINDS.find(({ words }) => words.some((word) => title.includes(word))) ?? OTHER;
 }
 
+// The note of an encounter lists its loot on a line like "Loot here: medkit, scrap. 2 searchable bodies."
+const LOOT_LINE = /^(Loot here:|\d+ searchable bod(y|ies)\b)/m;
+export const hasEncounterLoot = (marker) => marker.type === "random_encounter" && LOOT_LINE.test(marker.note ?? "");
 export const randomEncounterKind = (marker) => kindFor(marker).id;
 export const isRescue = (marker) => marker.type === "random_encounter" && RESCUES.has(kindFor(marker).id);
 export const randomEncounterLabel = (marker) => kindFor(marker).label;

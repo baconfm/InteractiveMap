@@ -13296,7 +13296,7 @@
       "id": "map-location-1786997004540",
       "title": "Survivors attacked on the road",
       "type": "random_encounter",
-      "note": "2 survivors attacked by Marauders on the road.\n4 Marauders on Bike\nSpotted during night\nSpawn conditions: before clearing the Bear Creek Hot Springs Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
+      "note": "2 survivors attacked by 4 Marauders on the road.\n4 Marauders on Bike\nSpotted during night\nSpawn conditions: before clearing the Bear Creek Hot Springs Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time.",
       "position": {
         "x": 1943.8711037943362,
         "y": 663.2759076759174
@@ -13308,7 +13308,7 @@
       "id": "map-location-1787586149247",
       "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a house with 5 Swarmers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1945.1695149665927,
         "y": 677.0946696906034
@@ -13319,7 +13319,7 @@
       "id": "map-location-1787586185872",
       "title": "Survivor trapped in a house",
       "type": "random_encounter",
-      "note": "Survivor stuck in a house with Freakers outside.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a house with 7 Swarmers outside.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 2012.2461683578356,
         "y": 709.4221468447721
@@ -13330,7 +13330,7 @@
       "id": "map-location-1787589848467",
       "title": "Bike Crash",
       "type": "random_encounter",
-      "note": "Driving optional, Gas Canister, Bandage and a Body",
+      "note": "Driving optional.\nLoot here: gas can, bandage. 1 searchable body.",
       "position": {
         "x": 2189.372366201122,
         "y": 1145.9773210206574
@@ -13341,7 +13341,7 @@
       "id": "map-location-1787594034610",
       "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with 4 Swarmers around it.\nSpawn conditions: none set for this spot in the game files.",
       "position": {
         "x": 1664.7314061241052,
         "y": 1022.5379180888433
@@ -13355,7 +13355,7 @@
       "id": "map-location-1787596326293",
       "title": "Hostage",
       "type": "random_encounter",
-      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.",
+      "note": "Held by 2 Marauders.\n1 during night time, up to two during day time.\n2 searchable bodies.",
       "photos": [],
       "position": {
         "x": 1486.942500468484,
@@ -13379,7 +13379,7 @@
       "id": "map-location-1788088548472",
       "title": "Clothesline Trap",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Black Crater Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
+      "note": "2 Rippers.\n1 searchable body.\nSpawn conditions: before clearing the Black Crater Ambush Camp (10% chance after).\nAlso listed, may not apply: between 08:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1290.6653056727716,
@@ -13391,7 +13391,7 @@
       "id": "map-location-1788088555134",
       "title": "Survivor trapped in a car",
       "type": "random_encounter",
-      "note": "Survivor stuck in a car with Freakers around it.\nSpawn conditions: none set for this spot in the game files.",
+      "note": "Survivor stuck in a car with 3 Swarmers around it.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1247.0819723394384,
@@ -13403,7 +13403,7 @@
       "id": "map-location-1789208594059",
       "title": "Marauders and Freaks",
       "type": "random_encounter",
-      "note": "Spawn conditions: none set for this spot in the game files.",
+      "note": "3 Marauders and 5 Swarmers. A third group can join the fight.\nSpawn conditions: none set for this spot in the game files.",
       "photos": [],
       "position": {
         "x": 1656.3620888276475,
@@ -13415,7 +13415,7 @@
       "id": "map-location-1790360426875",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "Spawn conditions: before clearing the Belknap Caves Ambush Camp (10% chance after); after clearing the Crazy Willie's Infestation.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
+      "note": "4 Marauders: 1 sniper and 3 others.\nSpawn conditions: before clearing the Belknap Caves Ambush Camp (10% chance after); after clearing the Crazy Willie's Infestation.\nAlso listed, may not apply: between 05:00 and 16:00 game time; riding the bike.",
       "photos": [],
       "position": {
         "x": 1945.3544785485904,
@@ -13427,7 +13427,7 @@
       "id": "map-location-1790360498896",
       "title": "Sniper",
       "type": "random_encounter",
-      "note": "",
+      "note": "4 Rippers: 1 sniper and 3 others.",
       "photos": [],
       "position": {
         "x": 1459.403389545264,
@@ -13630,7 +13630,9 @@
       "title": "Southwest Belknap (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-blue-truck-red-dumper.jpg"
+      ],
       "position": {
         "x": 1110.4040425618489,
         "y": 1518.4646453857422
@@ -13642,7 +13644,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Newts at first mission crazy willies.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-crazy-willies-carport-crate.jpg"
+      ],
       "position": {
         "x": 2050.0927237381406,
         "y": 1529.1361807649375
@@ -13654,7 +13658,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Newts at first mission crazy willies.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-crazy-willies-tin-shed-crate.jpg"
+      ],
       "position": {
         "x": 1960.1432405024634,
         "y": 1584.6412288809859
@@ -13666,7 +13672,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Newts at first mission crazy willies.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-crazy-willies-silver-sedan.jpg"
+      ],
       "position": {
         "x": 1932.971523176617,
         "y": 1577.1664770906211
@@ -13678,7 +13686,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Newts at first mission crazy willies.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-crazy-willies-shed-roof.jpg"
+      ],
       "position": {
         "x": 1920.2442536860572,
         "y": 1590.3987972403609
@@ -13690,7 +13700,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-belknap-gift-shop-crate.jpg"
+      ],
       "position": {
         "x": 2019.8005933466886,
         "y": 1373.901348449225
@@ -13702,7 +13714,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-belknap-gift-shop-dumpster.jpg"
+      ],
       "position": {
         "x": 1994.5,
         "y": 1379.9
@@ -13714,7 +13728,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-belknap-rock-ledge.jpg"
+      ],
       "position": {
         "x": 2006.1137189570402,
         "y": 1238.699339883958
@@ -13726,7 +13742,9 @@
       "title": "Belknap Caves (approximate)",
       "type": "frog_jump",
       "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-ripper-camp-green-tent.jpg"
+      ],
       "position": {
         "x": 886.0543829945809,
         "y": 1598.4050120077234
@@ -13738,7 +13756,9 @@
       "title": "Rest in Peace Picnic Table",
       "type": "frog_jump",
       "note": "On the picnic table pushed against the green-roofed \"REST IN PEACE\" board. Crouch on the end by the board.\nThe first frog jump found by prediction from the game files. Tested in 1.07.",
-      "photos": [],
+      "photos": [
+        "/assets/photos/frog-jump-rest-in-peace-table.jpg"
+      ],
       "position": {
         "x": 862.7,
         "y": 1592.5
@@ -13814,6 +13834,34 @@
       "position": {
         "x": 967.3,
         "y": 538
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-buried-suv-tunnel",
+      "title": "Half-Buried SUV in the Tunnel",
+      "type": "frog_jump",
+      "note": "Stand on the roof of the half-buried SUV inside the brick road tunnel, at the end against the trailer, facing the trailer.",
+      "photos": [
+        "/assets/photos/frog-jump-buried-suv-tunnel.jpg"
+      ],
+      "position": {
+        "x": 2260.9,
+        "y": 1602.5
+      },
+      "region": "Belknap"
+    },
+    {
+      "id": "frog-jump-dumpster-by-windows",
+      "title": "Dumpster by the Windows",
+      "type": "frog_jump",
+      "note": "Very hard to trigger. Stand on the left one of the two dumpsters, facing the wall with the windows. The picture shows the place, not the exact position.",
+      "photos": [
+        "/assets/photos/frog-jump-dumpster-by-windows.jpg"
+      ],
+      "position": {
+        "x": 2021.8,
+        "y": 734.9
       },
       "region": "Belknap"
     }

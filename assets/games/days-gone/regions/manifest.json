@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T23:36:28.930Z",
+  "generatedAt": "2026-12-27T13:42:49.743Z",
   "regions": [
     {
       "id": "cascades",
       "label": "Cascades",
       "path": "assets/games/days-gone/regions/cascades.json",
       "markerCount": 677,
-      "locationCount": 29
+      "locationCount": 33
     },
     {
       "id": "belknap",
       "label": "Belknap",
       "path": "assets/games/days-gone/regions/belknap.json",
       "markerCount": 813,
-      "locationCount": 41
+      "locationCount": 43
     },
     {
       "id": "lost-lake",
@@ -74,7 +74,7 @@
       "id": "frog-jumps",
       "path": "assets/games/days-gone/regions/maps/frog-jumps.json",
       "markerCount": 0,
-      "locationCount": 35
+      "locationCount": 41
     },
     {
       "id": "crafting",
