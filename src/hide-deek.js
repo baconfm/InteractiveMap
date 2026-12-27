@@ -17,7 +17,17 @@ const roundTimer = document.querySelector("#hide-deek-round-timer");
 const gameTitle = document.querySelector("#hide-deek-game-title");
 const gameMessage = document.querySelector("#hide-deek-game-message");
 const nextButton = document.querySelector("#hide-deek-next");
+const roundLabel = document.querySelector("#hide-deek-round-label");
+const panelLabel = document.querySelector("#hide-deek-panel-label");
+const modeButton = document.querySelector("#hide-deek-mode");
+const final = document.querySelector("#hide-deek-final");
+const finalScore = document.querySelector("#hide-deek-final-score");
+const finalRounds = document.querySelector("#hide-deek-final-rounds");
+const MATCH_ROUNDS = 10;
+const MIN_PLACE_DISTANCE = 100;
 let candidates = [];
+// A best-of-ten game: { rounds, spares, results }. Null in endless mode.
+let match = null;
 let round;
 let thinkingInterval;
 let roundInterval;
@@ -59,7 +69,15 @@ function renderRoundMedia(value) {
   const image = document.createElement("img");
   image.src = value;
   image.alt = "Mystery Days Gone map location";
-  image.onerror = () => { thinking.textContent = "This round media could not be loaded. Start another round."; };
+  image.onerror = () => {
+    if (round?.phase !== "thinking" || media.firstChild !== image) return;
+    if (match?.spares.length) {
+      match.rounds[match.results.length] = match.spares.shift();
+      beginThinking();
+      return;
+    }
+    thinking.textContent = "This round media could not be loaded. Start another round.";
+  };
   media.replaceChildren(image);
 }
 
@@ -119,11 +137,77 @@ async function loadCandidates() {
   if (!candidates.length) throw new Error("No marker photos have been published yet.");
 }
 
+function shuffled(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
+
+// Ten different places: never the same marker twice, and far apart while there are enough places.
+function pickMatch() {
+  const unique = [...new Map(shuffled(candidates).map((candidate) => [candidate.marker.id, candidate])).values()];
+  const picked = [];
+  const near = [];
+  unique.forEach((candidate) => {
+    const { x, y } = candidate.marker.position;
+    const isFar = picked.every(({ marker }) => Math.hypot(marker.position.x - x, marker.position.y - y) >= MIN_PLACE_DISTANCE);
+    (isFar ? picked : near).push(candidate);
+  });
+  const ordered = [...picked, ...near];
+  return { rounds: ordered.slice(0, MATCH_ROUNDS), spares: ordered.slice(MATCH_ROUNDS), results: [] };
+}
+
+const formatPoints = (points) => points.toLocaleString("en-US");
+const matchTotal = () => match.results.reduce((total, result) => total + result.score, 0);
+
+function startMatch() {
+  match = pickMatch();
+  beginThinking();
+}
+
+function startEndless() {
+  match = null;
+  beginThinking();
+}
+
+function showFinal() {
+  mapShell.hidden = true;
+  final.hidden = false;
+  finalScore.textContent = `${formatPoints(matchTotal())} / ${formatPoints(match.rounds.length * 1000)} points`;
+  finalRounds.replaceChildren(...match.results.map((result, index) => {
+    const row = document.createElement("li");
+    [`Round ${index + 1}`, `${formatPoints(result.distance)} units away`, formatPoints(result.score)].forEach((text) => {
+      const cell = document.createElement("span");
+      cell.textContent = text;
+      row.append(cell);
+    });
+    return row;
+  }));
+  final.querySelector("h1").focus();
+}
+
+function showNext() {
+  if (match && match.results.length >= match.rounds.length) showFinal();
+  else beginThinking();
+}
+
 function beginThinking() {
   clearInterval(thinkingInterval);
   clearInterval(roundInterval);
   resultLayer.render([]);
-  round = { ...candidates[Math.floor(Math.random() * candidates.length)], phase: "thinking", thinkingEndsAt: Date.now() + 60_000 };
+  const candidate = match ? match.rounds[match.results.length] : candidates[Math.floor(Math.random() * candidates.length)];
+  const progress = match ? `Best of ten · Round ${match.results.length + 1} of ${match.rounds.length}` : "";
+  roundLabel.textContent = match ? `${progress} · ${formatPoints(matchTotal())} points` : "Round starts now";
+  panelLabel.textContent = progress || "Hide & Deek";
+  modeButton.textContent = match ? "Quit best of ten" : "Play best of ten";
+  gameTitle.textContent = "Find the photo location";
+  gameMessage.textContent = "Click the map to lock in your guess.";
+  nextButton.textContent = "Next round";
+  final.hidden = true;
+  round = { ...candidate, phase: "thinking", thinkingEndsAt: Date.now() + 60_000 };
   renderRoundMedia(round.image);
   intro.hidden = false;
   mapShell.hidden = true;
@@ -160,19 +244,28 @@ function guess(position) {
   clearInterval(roundInterval);
   const elapsed = Math.max(0, (Date.now() - (round.guessEndsAt - 300_000)) / 1000);
   const distance = Math.round(Math.hypot(position.x - round.marker.position.x, position.y - round.marker.position.y));
-  const diagonal = Math.hypot(map.size.width, map.size.height);
-  const accuracy = Math.round(700 * Math.max(0, 1 - distance / diagonal));
-  const speed = elapsed < 300 ? Math.round(300 * (1 - elapsed / 300)) : 0;
+  // Full accuracy within 10 units, then a steep drop. Speed only pays off for a close guess.
+  const closeness = Math.exp(-Math.max(0, distance - 10) / 250);
+  const accuracy = Math.round(700 * closeness);
+  const speed = Math.round(300 * closeness * Math.max(0, 1 - elapsed / 300));
   const score = accuracy + speed;
   round = { ...round, phase: "answered" };
   resultLayer.render([{ id: "guess", title: "Your guess", position, kind: "guess" }, { id: "answer", title: "Correct location", position: round.marker.position, kind: "answer" }]);
   renderResultLine(position, round.marker.position);
   gameTitle.textContent = `${score} / 1000 points`;
   gameMessage.textContent = `${distance} map units away · ${accuracy} accuracy + ${speed} speed. Green is correct; gold is your guess.`;
+  if (match) {
+    match.results.push({ distance, score });
+    gameMessage.textContent += ` Total: ${formatPoints(matchTotal())} of ${formatPoints(match.rounds.length * 1000)}.`;
+    if (match.results.length >= match.rounds.length) nextButton.textContent = "See final score";
+  }
   nextButton.hidden = false;
 }
 
 goButton.addEventListener("click", revealMap);
-nextButton.addEventListener("click", beginThinking);
-try { await loadCandidates(); beginThinking(); } catch (error) { thinking.textContent = error.message; goButton.disabled = true; }
+nextButton.addEventListener("click", showNext);
+modeButton.addEventListener("click", () => (match ? startEndless() : startMatch()));
+document.querySelector("#hide-deek-again").addEventListener("click", startMatch);
+document.querySelector("#hide-deek-endless").addEventListener("click", startEndless);
+try { await loadCandidates(); beginThinking(); } catch (error) { thinking.textContent = error.message; goButton.disabled = true; modeButton.disabled = true; }
 bindControls(engine);
