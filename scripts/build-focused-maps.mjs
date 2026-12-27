@@ -66,7 +66,7 @@ function extraPinCount(map) {
     .filter((marker) => map === FULL_MAP || map.matches(marker)).length;
 }
 
-// The full map leads the page. The focused maps are small links below it, and the maps with their own picture close the page.
+// The full map leads the page, then the Hide & Deek game. The focused maps are small links below them, and the maps with their own picture close the page.
 export function startPage(html) {
   const card = (map) => `            <a class="map-card" href="${map.path}" data-map-card="${map.id}">
               ${cardIcon(map)}
@@ -85,6 +85,10 @@ ${FOCUSED_MAPS.filter(({ group }) => group === id).map(card).join("\n")}
         <a class="full-map-card" href="${FULL_MAP.path}" data-map-card="${FULL_MAP.id}">
           <span class="full-map-card__text"><strong>${escapeHtml(FULL_MAP.label)}</strong><span>${escapeHtml(FULL_MAP.tagline)}</span>${cardCount(FULL_MAP)}</span>
           <span class="full-map-card__button">Open the map</span>
+        </a>
+        <a class="full-map-card beta-map-card game-card" href="hide-deek/">
+          <span class="full-map-card__text"><strong>Hide &amp; Deek</strong><span>See a place from the game, then find it on the map.</span><span class="map-card__count">Best of ten or endless</span></span>
+          <span class="full-map-card__button">Play</span>
         </a>
         <div class="map-cards">
 ${groups}

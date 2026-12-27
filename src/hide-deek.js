@@ -20,6 +20,9 @@ const nextButton = document.querySelector("#hide-deek-next");
 const roundLabel = document.querySelector("#hide-deek-round-label");
 const panelLabel = document.querySelector("#hide-deek-panel-label");
 const modeButton = document.querySelector("#hide-deek-mode");
+const start = document.querySelector("#hide-deek-start");
+const startMessage = document.querySelector("#hide-deek-start-message");
+const startButtons = [...start.querySelectorAll("button")];
 const final = document.querySelector("#hide-deek-final");
 const finalScore = document.querySelector("#hide-deek-final-score");
 const finalRounds = document.querySelector("#hide-deek-final-rounds");
@@ -173,6 +176,20 @@ function startEndless() {
   beginThinking();
 }
 
+function showStart() {
+  clearInterval(thinkingInterval);
+  clearInterval(roundInterval);
+  round = null;
+  match = null;
+  // Stops a clue video that is still playing.
+  media.replaceChildren();
+  intro.hidden = true;
+  mapShell.hidden = true;
+  final.hidden = true;
+  start.hidden = false;
+  start.querySelector("h1").focus();
+}
+
 function showFinal() {
   mapShell.hidden = true;
   final.hidden = false;
@@ -202,10 +219,11 @@ function beginThinking() {
   const progress = match ? `Best of ten · Round ${match.results.length + 1} of ${match.rounds.length}` : "";
   roundLabel.textContent = match ? `${progress} · ${formatPoints(matchTotal())} points` : "Round starts now";
   panelLabel.textContent = progress || "Hide & Deek";
-  modeButton.textContent = match ? "Quit best of ten" : "Play best of ten";
+  modeButton.textContent = match ? "Quit best of ten" : "Choose another mode";
   gameTitle.textContent = "Find the photo location";
   gameMessage.textContent = "Click the map to lock in your guess.";
   nextButton.textContent = "Next round";
+  start.hidden = true;
   final.hidden = true;
   round = { ...candidate, phase: "thinking", thinkingEndsAt: Date.now() + 60_000 };
   renderRoundMedia(round.image);
@@ -264,8 +282,15 @@ function guess(position) {
 
 goButton.addEventListener("click", revealMap);
 nextButton.addEventListener("click", showNext);
-modeButton.addEventListener("click", () => (match ? startEndless() : startMatch()));
+modeButton.addEventListener("click", showStart);
+document.querySelector("#hide-deek-start-ten").addEventListener("click", startMatch);
+document.querySelector("#hide-deek-start-endless").addEventListener("click", startEndless);
 document.querySelector("#hide-deek-again").addEventListener("click", startMatch);
-document.querySelector("#hide-deek-endless").addEventListener("click", startEndless);
-try { await loadCandidates(); beginThinking(); } catch (error) { thinking.textContent = error.message; goButton.disabled = true; modeButton.disabled = true; }
+document.querySelector("#hide-deek-final-mode").addEventListener("click", showStart);
+try {
+  await loadCandidates();
+  startButtons.forEach((button) => { button.disabled = false; });
+} catch (error) {
+  startMessage.textContent = error.message;
+}
 bindControls(engine);

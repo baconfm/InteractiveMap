@@ -101,8 +101,8 @@ function createAreaPicker({ initialArea, onArea }) {
   };
 }
 
-// Narrows the pins down to the ones with loot.
-function createLootFilter({ initial, hasLoot, onChange }) {
+// Narrows the pins down to the ones with loot, and shows that loot at its own spots.
+function createLootFilter({ initial, hasLoot, initialSpots, onChange, onSpots }) {
   const root = create("section", "focused-tool");
   const label = create("label", "focused-progress__hide");
   const checkbox = create("input", "", { type: "checkbox", checked: initial });
@@ -110,9 +110,18 @@ function createLootFilter({ initial, hasLoot, onChange }) {
   checkbox.addEventListener("change", () => onChange());
   label.append(checkbox, "Has loot", count);
   root.append(label, create("small", "focused-tool__note", { textContent: "Items or bodies you can search. These pins have a small gold box on their icon." }));
+  const spots = create("input", "", { type: "checkbox", checked: initialSpots });
+  if (onSpots) {
+    const spotsLabel = create("label", "focused-progress__hide");
+    spots.addEventListener("change", () => onSpots());
+    spotsLabel.append(spots, "Show random encounter loot");
+    root.append(spotsLabel, create("small", "focused-tool__note", { textContent: "Zoom in to see each item where it lies." }));
+  }
   return {
     root,
     isOn: () => checkbox.checked,
+    hasSpots: () => Boolean(onSpots) && spots.checked,
+    showSpots() { spots.checked = true; onSpots(); },
     turnOff() { checkbox.checked = false; onChange(); },
     update(markers) { count.textContent = String(markers.filter(hasLoot).length); },
   };
@@ -263,7 +272,7 @@ function createColorLegend(groups) {
 }
 
 // Builds the tools a focused map asks for, above its filters.
-export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, initialView, initialEnemies, initialLoot, onHideFound, onSelect, onKinds, onLootOnly, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
+export function createFocusedTools({ map, root, found, initialRecipe, initialArea, initialSpawns, initialMissions, initialView, initialEnemies, initialLoot, initialLootSpots, onHideFound, onSelect, onKinds, onLootOnly, onLootSpots, onArea, onSpawns, onSpawnSpot, onStrength, onMissions, onRecipe, onSpot }) {
   const intro = map.intro && { root: create("p", "focused-tool__note", { textContent: map.intro }) };
   const colors = map.colors && createColorLegend(map.colors);
   const credit = map.credit && { root: create("p", "focused-tool__note focused-tool__credit", { textContent: map.credit.text }) };
@@ -277,7 +286,7 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
   const updatePins = () => pins?.update(listed.filter((marker) => !hiddenKinds.has(map.kindFilter?.(marker))));
   const kinds = map.kindFilter && createKindFilter({ kindOf: map.kindFilter, startHidden: map.hiddenKinds, onKinds: (hidden) => { hiddenKinds = hidden; updatePins(); onKinds(hidden); } });
   const updateKinds = () => kinds?.update(loot?.isOn() ? locations.filter(map.lootFilter) : locations);
-  const loot = map.lootFilter && createLootFilter({ initial: initialLoot, hasLoot: map.lootFilter, onChange: () => { updateKinds(); onLootOnly(); } });
+  const loot = map.lootFilter && createLootFilter({ initial: initialLoot, hasLoot: map.lootFilter, initialSpots: initialLootSpots, onChange: () => { updateKinds(); onLootOnly(); }, onSpots: map.lootSpots && onLootSpots });
   const areas = map.areas && createAreaPicker({ initialArea, onArea: (kind) => { kinds?.showOnly(kind); onArea(kind); } });
   const spawns = map.heat && createSpawnPicker({ initial: initialSpawns, onSpawns, onSpot: onSpawnSpot, onStrength });
   const missions = map.missions && createMissionPicker({ initial: initialMissions, initialView, initialEnemies, onMissions });
@@ -302,6 +311,8 @@ export function createFocusedTools({ map, root, found, initialRecipe, initialAre
     setSpawns: (nextAreas) => spawns?.setSpawns(nextAreas),
     isLootOnly: () => Boolean(loot?.isOn()),
     showWithoutLoot: () => loot?.turnOff(),
+    hasLootSpots: () => Boolean(loot?.hasSpots()),
+    showLootSpots: () => loot?.showSpots(),
     showKind: (kind) => kinds?.show(kind),
     getArea: () => areas?.getArea(),
     getSpawns: () => spawns?.getChoice(),

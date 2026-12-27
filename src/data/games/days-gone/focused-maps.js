@@ -38,6 +38,8 @@ const isHerbOrSapling = (marker) => ["collectible_plant", "collectible_mushroom"
 //   pinZoom         how close opening a pin zooms in, for a map that gets blurry at the usual 1.5
 //   hiddenKinds     kinds that are off until the reader ticks them
 //   countText       the text on the start page card, for maps without pins or with pins that start off
+//   lootFilter      picks the pins with loot, for the "Has loot" checkbox
+//   lootSpots       an optional layer with that loot, each item at its own spot. It gets a checkbox too.
 //   intro           a short text above the tools
 //   trackFound      lets people tick pins off. Only for things that never respawn.
 //   tracks          picks the pins that can be ticked off. The default is every pin of the map.
@@ -116,6 +118,7 @@ export const FOCUSED_MAPS = [
     kindFilter: randomEncounterLabel,
     hiddenKinds: HIDDEN_ENCOUNTER_LABELS,
     lootFilter: hasEncounterLoot,
+    lootSpots: "encounter-loot",
     intro: "Spots where an encounter can happen. Not every spot is active each time you pass.",
     splitZoom: 6,
   },

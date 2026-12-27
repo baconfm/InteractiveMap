@@ -18,7 +18,7 @@ const SHARED_ICONS = {
   "MG45": "Machine gun", "MG 55": "Machine gun", "IDF PUP": "US556", "Lil' Stubby": "Sawed Off", "SMP9": "SAP9", "Badlands Big Game": "M40", "RSF60": "Machine gun", "Submachine Gun Ammo": "Ammo Tin",
   "Boozer's Shotgun": "Shotgun", "Combat Shotgun": "Shotgun", "Crowdbreaker": "Shotgun", "Eliminator": "SAP9",
   "Superior Baseball Bat": "Baseball Bat", "Lawn Mower Machete": "Machete", "Small Pickaxe": "Pickaxe", "Fence Post": "2x4",
-  "Bayonet Blade": "Liston Knife", "Bayonet Tube": "Pipe", "Oil Can Suppressor": "Sidearm Suppressor", "Napalm Molotov": "Molotov",
+  "Bayonet Blade": "Liston Knife", "Bayonet Tube": "Pipe", "Oil Can Suppressor": "Sidearm Suppressor", "Oil Filter Suppressor": "Sidearm Suppressor", "Tactical 9": "SAP9", "Lever-Action Rifle": ".22 Repeater", "2x4 Axe": "Fire Axe", "Focus Cocktail": "Stamina Cocktail", "Napalm Molotov": "Molotov",
   "Dynamite Crate": "Dynamite", "Detonation Cords": "Detonation cord", "Whiskey": "Bottle", "Weaver's Polystyrene Cups": "Polystyrene",
   "Bag of Yeast": "Gun Powder", "Bag of Silicate": "Gun Powder", "Test Kit": "Lab flask", "Microcentrifuge": "Lab flask",
   "Safe Combination": "Frontier Motel Safe Combination", "Camp Pioneer Keys": "Keys", "Lucky Lad's Mine Keys": "Keys",

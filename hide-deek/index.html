@@ -32,7 +32,21 @@
         <div class="brand"><span class="brand__eyebrow">Map Challenge</span><span class="brand__title">Hide &amp; Deek</span><span class="brand__subtitle">Days Gone Geo Guesser</span></div>
         <a class="editor-toggle" href="../readonly/">Back to loot map</a>
       </header>
-      <section id="hide-deek-intro" class="hide-deek-intro" aria-live="polite">
+      <section id="hide-deek-start" class="hide-deek-intro">
+        <div class="hide-deek-start">
+          <h1 tabindex="-1">Hide &amp; Deek</h1>
+          <p id="hide-deek-start-message">You see a place from Days Gone. Find it on the map.</p>
+          <button id="hide-deek-start-ten" class="full-map-card hide-deek-start__ten" type="button" disabled>
+            <span class="full-map-card__text"><strong>Best of ten</strong><span>Ten different places, one final score.</span><span class="map-card__count">Up to 10,000 points</span></span>
+            <span class="full-map-card__button">Play ten rounds</span>
+          </button>
+          <button id="hide-deek-start-endless" class="full-map-card beta-map-card hide-deek-start__endless" type="button" disabled>
+            <span class="full-map-card__text"><strong>Endless</strong><span>One place after another, for as long as you like.</span></span>
+            <span class="full-map-card__button">Play endless</span>
+          </button>
+        </div>
+      </section>
+      <section id="hide-deek-intro" class="hide-deek-intro" aria-live="polite" hidden>
         <div class="hide-deek-intro__card">
           <span id="hide-deek-round-label" class="map-hud__label">Round starts now</span>
           <h1>Where is this?</h1>
@@ -40,7 +54,7 @@
           <p id="hide-deek-thinking">Think time: 1:00</p>
           <p>When the timer ends, find the location on the map. Go early whenever you are ready.</p>
           <button id="hide-deek-go" type="button">Go to map</button>
-          <button id="hide-deek-mode" class="hide-deek-secondary" type="button">Play best of ten</button>
+          <button id="hide-deek-mode" class="hide-deek-secondary" type="button">Choose another mode</button>
         </div>
       </section>
       <section id="hide-deek-final" class="hide-deek-intro" hidden>
@@ -49,7 +63,7 @@
           <h1 id="hide-deek-final-score" tabindex="-1"></h1>
           <ol id="hide-deek-final-rounds" class="hide-deek-final-rounds"></ol>
           <button id="hide-deek-again" type="button">Play another ten</button>
-          <button id="hide-deek-endless" class="hide-deek-secondary" type="button">Play endless rounds</button>
+          <button id="hide-deek-final-mode" class="hide-deek-secondary" type="button">Choose another mode</button>
         </div>
       </section>
       <section id="map-shell" class="map-shell" aria-label="Hide and Deek map" hidden>

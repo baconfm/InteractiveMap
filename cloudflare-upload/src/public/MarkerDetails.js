@@ -91,7 +91,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
   };
 
   // An entry of an area summary. Choosing it shows where those pins are.
-  const chip = (kind, name, text) => ({ text, highlight: getHighlight?.(current, kind, name, text) });
+  const chip = (kind, name, text) => ({ text, highlight: !current.encounters && getHighlight?.(current, kind, name, text) });
   const markHighlights = () => highlightButtons.forEach(({ button, highlight }) => button.setAttribute("aria-pressed", String(highlight.isOn())));
 
   const renderActions = () => {
@@ -116,7 +116,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
       const isLoot = marker.type === "loot_stack" || hasLegendRow(marker);
       // Named collectibles show their kind. Everything else shows its filter group.
       const label = kind !== marker.title ? kind : isLoot ? legendGroupFor(marker).label : "";
-      const spawnLabel = marker.art ? marker.label : marker.mission ? missionKind(marker.mission) : locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
+      const spawnLabel = marker.art ? marker.label : marker.mission ? missionKind(marker.mission) : marker.encounters ? "Random encounter loot" : locationLabels[marker.type] ?? (isNewGamePlusOnly(marker) ? "New Game+ only"
         : marker.outOfBounds ? "Out of bounds"
         : marker.inaccessible === true ? "Inaccessible loot · see access notes"
         : marker.sameSpot ? "All at this spot"
@@ -124,16 +124,16 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
         : marker.type === "loot_stack" ? "Nearby matching pickups"
           : isOneTimeSpawn(marker) ? "One-time spawn" : "Respawnable item");
       icon.innerHTML = renderIcon(marker);
-      type.textContent = !marker.mission && !marker.art && label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
+      type.textContent = !marker.mission && !marker.art && !marker.encounters && label && label !== marker.title ? `${label} · ${spawnLabel}` : spawnLabel;
       title.textContent = herb?.name ?? marker.title;
       description.replaceChildren();
       highlightButtons = [];
       if (marker.about) description.append(...betaRows(marker));
       else if (marker.type === "spawn_area") description.append(...spawnRows(marker));
       else if (marker.type === "loot_cluster") {
-        description.append(listSettings);
+        if (!marker.encounters) description.append(listSettings);
         if (marker.missions) description.append(...missionSections(marker.missions, summarySection));
-        else if (marker.items.length) description.append(summarySection("Nearby loot", marker.items.map(({ title: itemTitle, count }) => chip("item", itemTitle, `${itemTitle} ×${count}`))));
+        else if (marker.items.length) description.append(summarySection(marker.encounters ? "Loot" : "Nearby loot", marker.items.map(({ title: itemTitle, count }) => chip("item", itemTitle, `${itemTitle} ×${count}`))));
         if (!marker.missions && marker.craftable?.length) description.append(summarySection("Craftable here", marker.craftable.map((name) => chip("recipe", name, name))));
         if (marker.randomEncounters) description.append(summarySection("Random encounters", [chip("type", "random_encounter", `Random encounter ×${marker.randomEncounters}`)], "marker-details__chips--encounters"));
         if (marker.names?.length) description.append(summarySection("Pins here", marker.names));
@@ -156,6 +156,7 @@ export function createMarkerDetails({ layer, renderIcon = renderDaysGoneMarkerIc
         const history = hordeHistory(marker);
         if (history) description.append(Object.assign(document.createElement("em"), { className: "horde-history", textContent: history }));
       }
+      if (marker.encounters) description.append(Object.assign(document.createElement("section"), { textContent: "Only there while the encounter is." }));
       const attachments = Array.isArray(marker.photos) ? marker.photos : [];
       photos.replaceChildren(...attachments.map((url, index) => {
         const link = document.createElement("a");

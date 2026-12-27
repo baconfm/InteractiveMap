@@ -7,6 +7,7 @@ import { FOCUSED_MAPS, FULL_MAP, focusedMapFor, resourceIdFor } from "../data/ga
 import { LOOT_LEGEND_GROUPS, hasLegendRow, legendNameFor } from "../data/games/days-gone/loot-legend.js";
 import { matchesSearch } from "../core/search-text.js";
 import { MapEngine } from "../map/MapEngine.js";
+import { EncounterLootLayer, LOOT_SPOT_ZOOM } from "../map/EncounterLootLayer.js";
 import { MapMarkerLayer } from "../map/MapMarkerLayer.js";
 import { bindControls } from "../ui/Controls.js";
 import { createLegendDropdown, createLootLegend, createMapLink } from "./LootLegend.js";
@@ -93,6 +94,7 @@ function sharedMapState() {
     view: params.get("view"),
     enemies: params.has("enemies"),
     loot: params.has("loot"),
+    lootSpots: params.get("loot-spots") !== "0",
     spot: /^\d+,\d+$/.test(params.get("spot") ?? "") ? params.get("spot").split(",").map(Number) : undefined,
   };
 }
@@ -180,6 +182,8 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   let hideFound = false;
   let publishedMarkers = [];
   let locationMarkers = [];
+  // The loot of random encounters, on the map that shows it at its own spots.
+  let encounterLoot = [];
   let visibleLootMarkers = [];
   // The full map starts with loot. Links can switch on more.
   const startsOff = focusedMap ? { types: [], sections: [] } : FULL_MAP.startsOff;
@@ -255,6 +259,11 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     combineMatchingBelowZoom: APP_CONFIG.camera.maxZoom,
     combineMatchingRadius: 42,
   });
+  const encounterLootLayer = focusedMap?.lootSpots && new EncounterLootLayer(engine.layers.register({ id: "encounter-loot", zIndex: 4 }), map.size, {
+    renderIcon,
+    getPins: () => lootLayer.laidOutMarkers.map(({ position }) => position),
+    onMarkerClick: (marker) => details.show(marker),
+  });
   const pinFocus = createPinFocus({
     layers: engine.layers,
     mapSize: map.size,
@@ -307,6 +316,17 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
   // A cheese spot and its horde lead to each other.
   const hordeOf = ({ hordeId }) => hordeId && locationMarkers.find(({ id }) => id === hordeId);
   const cheeseSpotsOf = ({ id, type }) => (type === "horde" ? locationMarkers.filter(({ hordeId }) => hordeId === id) : []);
+  const lootSpotsOf = ({ id, type }) => (type === "random_encounter" ? encounterLoot.filter(({ encounters }) => encounters.includes(id)) : []);
+  // Zooms in on the loot of an encounter.
+  const showLootSpots = (spots) => {
+    if (!tools.hasLootSpots()) tools.showLootSpots();
+    engine.fitBounds(boundsOf(spots), { insets: clearArea(), maxZoom: Math.max(engine.camera.zoom, 5) });
+  };
+  const openEncounterOf = async ({ encounters }) => {
+    await loadWaitingLayers();
+    const encounter = locationMarkers.find(({ id }) => encounters.includes(id));
+    if (encounter) openPin(encounter);
+  };
   // Close enough for the pin to stand on its own, without zooming out.
   const zoomForPin = (marker) => lootLayer.zoomForOwnPin(marker, Math.max(engine.camera.zoom, marker.viewZoom ?? focusedMap?.pinZoom ?? 1.5));
   const pinLink = (marker) => {
@@ -330,6 +350,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     details.refresh();
   };
   const detailActions = (marker) => {
+    if (marker.encounters) return [
+      ...(marker.type === "loot_cluster" && marker.encounters.length > 1
+        ? marker.encounters.map((id) => locationMarkers.find((pin) => pin.id === id)).filter(Boolean).map((pin) => ({ label: `Show ${pin.title}`, onClick: () => openPin(pin) }))
+        : [{ label: "Show the encounter", onClick: () => openEncounterOf(marker) }]),
+      ...(marker.type === "loot_cluster" ? [] : [{ label: "Copy link", onClick: (button) => copyLink(button, pinLink(marker)) }]),
+    ];
     if (marker.type === "loot_cluster") return marker.sameSpot ? [] : [{ label: "Zoom in here", primary: true, onClick: () => zoomToCluster(marker) }];
     if (marker.type === "loot_stack" || marker.horde) return [];
     const foundWord = foundWordFor(marker);
@@ -337,6 +363,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     return [
       ...(marker.mission && tools.missions ? [{ label: isOnlyMission ? "Show the rest again" : marker.mission.kind === "Open world" ? "Only these pins" : "Only this mission", primary: !isOnlyMission, onClick: () => (isOnlyMission ? tools.missions.showRest() : tools.missions.only(marker.mission.id)) }] : []),
       ...(trackingMapFor(marker) ? [{ label: isFound(marker) ? `✓ ${foundWord[0].toUpperCase()}${foundWord.slice(1)}` : `Mark as ${foundWord}`, primary: !isFound(marker), pressed: isFound(marker), onClick: () => toggleFound(marker) }] : []),
+      ...(lootSpotsOf(marker).length ? [{ label: "Show its loot", primary: true, onClick: () => showLootSpots(lootSpotsOf(marker)) }] : []),
       ...(hordeOf(marker) ? [{ label: "Show the horde", onClick: () => openPin(hordeOf(marker)) }] : []),
       ...cheeseSpotsOf(marker).map((spot, _, spots) => ({ label: spots.length > 1 ? `Cheese spot: ${spot.title}` : "Show the cheese spot", onClick: () => openPin(spot) })),
       ...(marker.loot ? [{ label: `See its ${marker.loot.count === 1 ? "item" : `${marker.loot.count} items`}`, primary: true, onClick: () => { window.location.href = new URL(`../mission-loot/?missions=${marker.loot.group}`, window.location.href).href; } }] : []),
@@ -362,7 +389,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     renderHordeSpots();
   };
   const details = createMarkerDetails({
-    layer: { select: (id) => { lootLayer.select(id); pinFocus.select(id); } },
+    layer: { select: (id) => { lootLayer.select(id); encounterLootLayer?.select(id); pinFocus.select(id); } },
     getHighlight: highlightFor,
     renderIcon,
     getActions: detailActions,
@@ -394,10 +421,15 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     initialView: sharedState.view,
     initialEnemies: sharedState.enemies,
     initialLoot: sharedState.loot,
+    initialLootSpots: sharedState.lootSpots,
     onHideFound: (hide) => { hideFound = hide; renderPins(); },
     onSelect: (marker) => showPin(marker),
     onKinds: (hidden) => { hiddenKinds = hidden; details.hide(); renderPins(); },
     onLootOnly: () => { details.hide(); renderPins(); },
+    onLootSpots: () => {
+      if (details.current()?.encounters) details.hide();
+      renderEncounterLoot();
+    },
     onArea: (kind) => { const area = areas?.animals[kind]; areaLayer.show(area?.cells, areas?.cellSize); },
     onSpawns: ({ chosen, night, view }) => {
       spawnLayer.show(view.cells);
@@ -573,6 +605,12 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (hasLegendRow(marker)) return true;
     return marker.type !== "fast_travel_arrival" && !hiddenLocationTypes.has(marker.type) && isKindShown(marker);
   };
+  // Loot shows together with its encounter.
+  const renderEncounterLoot = () => {
+    if (!encounterLootLayer) return;
+    const shown = new Set(shownPins.map(({ id }) => id));
+    encounterLootLayer.render(tools.hasLootSpots() ? encounterLoot.filter(({ encounters }) => encounters.some((id) => shown.has(id))) : []);
+  };
   const renderPins = () => {
     const ownPins = ownLayers.filter(({ checkbox }) => checkbox.checked).flatMap(({ markers }) => markers);
     const pins = [
@@ -588,6 +626,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     }
     shownPins = pins;
     lootLayer.render(pinFocus.take(pins, lootLayer.element));
+    renderEncounterLoot();
     updatePlaceNames();
     const onlyShows = legend.onlyShows();
     pinFocus.showNote(onlyShows ? { text: `Only “${onlyShows}”: ${pins.length.toLocaleString("en")} pin${pins.length === 1 ? "" : "s"}` } : undefined);
@@ -665,7 +704,23 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (tools.getRecipe() && !sharedState.titles) applyRecipe(tools.getRecipe(), { keepDetails: true });
     const linkedPin = sharedState.pin && pins.find(({ id }) => id === sharedState.pin);
     if (linkedPin) openLinkedPin(linkedPin);
-    else openHiddenPin();
+    if (encounterLootLayer) await loadEncounterLoot();
+    if (!linkedPin) openHiddenPin();
+  };
+  // Loads after the pins, so that they never wait for it.
+  const loadEncounterLoot = async () => {
+    try {
+      encounterLoot = await loadOptionalLayer(focusedMap.lootSpots);
+    } catch (error) { return console.warn(error); }
+    renderEncounterLoot();
+    details.refresh();
+    const linked = encounterLoot.find(({ id }) => id === sharedState.pin);
+    if (!linked) return;
+    const encounter = locationMarkers.find(({ id }) => linked.encounters.includes(id));
+    if (encounter && !isKindShown(encounter)) tools.showKind(focusedMap.kindFilter(encounter));
+    if (!tools.hasLootSpots()) tools.showLootSpots();
+    details.show(linked);
+    engine.centerOn(linked.position, Math.max(engine.camera.zoom, LOOT_SPOT_ZOOM * 2), { insets: coveredArea(), animate: false });
   };
   // Shows a pin, also when its kind is off.
   const openPin = (pin, options) => {
@@ -831,6 +886,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
       renderPins();
     }
     lootLayer.setView(camera, engine.getViewportSize());
+    encounterLootLayer?.setView(camera, engine.getViewportSize());
     updatePlaceNames();
   };
   bindControls(engine);
@@ -867,6 +923,7 @@ export function initMapApplication({ onReady, onMapClick, showLocations = false,
     if (tools.missions && tools.missions.getView() !== "now") url.searchParams.set("view", tools.missions.getView());
     if (tools.missions?.hasEnemies()) url.searchParams.set("enemies", "1");
     if (tools.isLootOnly()) url.searchParams.set("loot", "1");
+    if (encounterLootLayer && !tools.hasLootSpots()) url.searchParams.set("loot-spots", "0");
     if (!focusedMap && !search) {
       if (randomEncountersToggle.checked) url.searchParams.append("show", "random_encounter");
       LOCATION_FILTERS.filter(([type]) => !hiddenLocationTypes.has(type)).forEach(([type]) => url.searchParams.append("show", type));
