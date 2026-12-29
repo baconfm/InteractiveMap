@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T22:11:31.412Z",
+  "generatedAt": "2026-12-28T17:33:33.748Z",
   "regions": [
     {
       "id": "cascades",
@@ -28,7 +28,7 @@
       "label": "Iron Butte",
       "path": "assets/games/days-gone/regions/iron-butte.json",
       "markerCount": 348,
-      "locationCount": 11
+      "locationCount": 16
     },
     {
       "id": "crater-lake",
@@ -74,7 +74,7 @@
       "id": "frog-jumps",
       "path": "assets/games/days-gone/regions/maps/frog-jumps.json",
       "markerCount": 0,
-      "locationCount": 48
+      "locationCount": 53
     },
     {
       "id": "crafting",
@@ -122,7 +122,7 @@
       "id": "dev-map",
       "path": "assets/games/days-gone/optional-layers/dev-map.json",
       "markerCount": 0,
-      "locationCount": 56
+      "locationCount": 57
     }
   ]
 }

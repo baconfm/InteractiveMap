@@ -5831,13 +5831,15 @@
     },
     {
       "id": "old-frog-map-10",
-      "title": "Near Iron Butte Ranch (approximate)",
+      "title": "Pickup and Overturned Car near Iron Butte Ranch",
       "type": "frog_jump",
-      "note": "Approximate spot from an old frog map.",
-      "photos": [],
+      "note": "You need to walk off the cars to launch. Start at the front of the blue pickup, next to the overturned blue car.",
+      "photos": [
+        "/assets/photos/frog-jump-cars-iron-butte-ranch.jpg"
+      ],
       "position": {
-        "x": 1248,
-        "y": 2958
+        "x": 1216.4,
+        "y": 2966.3
       },
       "region": "Iron Butte"
     },
@@ -5850,6 +5852,76 @@
       "position": {
         "x": 1366.7,
         "y": 1724.8
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-crate-sundew-warehouse",
+      "title": "Wooden Crate at the Sundew Warehouse",
+      "type": "frog_jump",
+      "note": "Stand on the tall wooden crate, near its right end. Face the metal warehouse wall, east-southeast.",
+      "photos": [
+        "/assets/photos/frog-jump-crate-sundew-warehouse.jpg"
+      ],
+      "position": {
+        "x": 1499.8,
+        "y": 2478.7
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-graffiti-dumpster-iron-butte",
+      "title": "Dumpster by the Graffiti Wall",
+      "type": "frog_jump",
+      "note": "Stand on the dumpster with the sloping lid, near its left end. Face the graffiti wall, east.",
+      "photos": [
+        "/assets/photos/frog-jump-graffiti-dumpster-iron-butte.jpg"
+      ],
+      "position": {
+        "x": 1543.8,
+        "y": 2838.3
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-military-boxes-nero-trailer",
+      "title": "Military Boxes at the NERO Trailer",
+      "type": "frog_jump",
+      "note": "Stand on the two-high stack of military boxes, near its left end. Face the trailer, east-northeast.",
+      "photos": [
+        "/assets/photos/frog-jump-military-boxes-nero-trailer.jpg"
+      ],
+      "position": {
+        "x": 1680.6,
+        "y": 2839.3
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-military-boxes-second-nero-trailer",
+      "title": "Military Boxes at the Second NERO Trailer",
+      "type": "frog_jump",
+      "note": "Stand on the two-high part of the military boxes, near its left end. Face the trailer, east-northeast.",
+      "photos": [
+        "/assets/photos/frog-jump-military-boxes-second-nero-trailer.jpg"
+      ],
+      "position": {
+        "x": 1673.5,
+        "y": 2863.8
+      },
+      "region": "Iron Butte"
+    },
+    {
+      "id": "frog-jump-low-military-box-nero-trailers",
+      "title": "Low Military Box near the NERO Trailers",
+      "type": "frog_jump",
+      "note": "You survive this launch. Stand on the single low box at the end of the two-high military box stack. The upper box is the wall, so face it, northwest.",
+      "photos": [
+        "/assets/photos/frog-jump-low-military-box-nero-trailers.jpg"
+      ],
+      "position": {
+        "x": 1696.7,
+        "y": 2859.6
       },
       "region": "Iron Butte"
     }

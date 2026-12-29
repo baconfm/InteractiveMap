@@ -1,4 +1,5 @@
 import { APP_CONFIG } from "./core/config.js";
+import { hideDeekRounds } from "./data/games/days-gone/hide-deek-rounds.js";
 import { daysGoneMap } from "./data/games/days-gone/map.js";
 import { MapEngine } from "./map/MapEngine.js";
 import { MapMarkerLayer } from "./map/MapMarkerLayer.js";
@@ -129,7 +130,7 @@ async function loadCandidates() {
   const manifest = await manifestResponse.json();
   const snapshots = await Promise.all(manifest.regions.map(async (region) => (await fetch(assetUrl(region.path), { cache: "no-store" })).json()));
   const seenVideos = new Set();
-  candidates = snapshots.flatMap((snapshot) => [...(snapshot.markers ?? []), ...(snapshot.locations ?? [])])
+  candidates = [...snapshots.flatMap((snapshot) => [...(snapshot.markers ?? []), ...(snapshot.locations ?? [])]), ...hideDeekRounds]
     .flatMap((marker) => (marker.photos ?? []).map((image) => ({ marker, image })))
     .filter((candidate) => {
       const embedUrl = youtubeEmbedUrl(candidate.image);
@@ -218,6 +219,7 @@ function beginThinking() {
   const candidate = match ? match.rounds[match.results.length] : candidates[Math.floor(Math.random() * candidates.length)];
   const progress = match ? `Best of ten · Round ${match.results.length + 1} of ${match.rounds.length}` : "";
   roundLabel.textContent = match ? `${progress} · ${formatPoints(matchTotal())} points` : "Round starts now";
+  if (candidate.marker.version) roundLabel.textContent += ` · Version ${candidate.marker.version} only`;
   panelLabel.textContent = progress || "Hide & Deek";
   modeButton.textContent = match ? "Quit best of ten" : "Choose another mode";
   gameTitle.textContent = "Find the photo location";
@@ -272,6 +274,7 @@ function guess(position) {
   renderResultLine(position, round.marker.position);
   gameTitle.textContent = `${score} / 1000 points`;
   gameMessage.textContent = `${distance} map units away · ${accuracy} accuracy + ${speed} speed. Green is correct; gold is your guess.`;
+  if (round.marker.version) gameMessage.textContent += ` ${round.marker.title}, only in version ${round.marker.version}.`;
   if (match) {
     match.results.push({ distance, score });
     gameMessage.textContent += ` Total: ${formatPoints(matchTotal())} of ${formatPoints(match.rounds.length * 1000)}.`;
