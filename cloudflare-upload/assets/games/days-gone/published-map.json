@@ -60978,7 +60978,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -60994,7 +60994,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61010,7 +61010,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61026,7 +61026,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61058,7 +61058,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61074,7 +61074,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61090,7 +61090,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61170,7 +61170,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61234,7 +61234,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61346,7 +61346,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61410,7 +61410,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -61442,7 +61442,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -72810,7 +72810,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -72827,7 +72827,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -72912,7 +72912,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -72929,7 +72929,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -133479,7 +133479,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133495,7 +133495,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133511,7 +133511,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133527,7 +133527,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133559,7 +133559,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133575,7 +133575,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133591,7 +133591,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133671,7 +133671,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133735,7 +133735,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133847,7 +133847,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133911,7 +133911,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -133943,7 +133943,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -145311,7 +145311,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -145328,7 +145328,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -145413,7 +145413,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -145430,7 +145430,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -205980,7 +205980,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -205996,7 +205996,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206012,7 +206012,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206028,7 +206028,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206060,7 +206060,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206076,7 +206076,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206092,7 +206092,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206172,7 +206172,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206236,7 +206236,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206348,7 +206348,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206412,7 +206412,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -206444,7 +206444,7 @@
       "region": "Highway 97",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "Species: Water Hemlock",
+      "note": "Species: Water Hemlock\nYou can only pick it from the job \"I've Got a Plan\" on.\nEasiest during that job: it sends you out to collect this plant.",
       "quantity": 1,
       "oneTimeSpawn": false,
       "position": {
@@ -217812,7 +217812,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -217829,7 +217829,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"It's a Long Story\".\nEasiest after \"Riders Sent to Find You\": then you can take Skizzo's two items in the same camp too.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -217914,7 +217914,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -217931,7 +217931,7 @@
       "region": "Lost Lake",
       "grid": "Manual",
       "category": "Manual placement",
-      "note": "",
+      "note": "You can take it after the mission \"Riders Sent to Find You\".\nEasiest right after that mission. Boozer's two items are in the same camp.",
       "quantity": 1,
       "oneTimeSpawn": true,
       "icon": "collectibles",
@@ -221607,5 +221607,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T16:41:18.078Z"
+  "generatedAt": "2027-01-01T17:47:39.759Z"
 }
