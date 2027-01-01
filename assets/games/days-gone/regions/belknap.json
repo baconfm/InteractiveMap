@@ -13472,7 +13472,7 @@
       "id": "game-horde-b045",
       "title": "Shadow Lake Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
       "position": {
         "x": 2181.73,
         "y": 304.92
@@ -13491,7 +13491,7 @@
       "id": "game-horde-b072",
       "title": "Marion Forks Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
       "position": {
         "x": 2024.5,
         "y": 902.23
@@ -13510,7 +13510,7 @@
       "id": "game-horde-b090",
       "title": "Lava Arch Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
       "position": {
         "x": 1690.4,
         "y": 1132.54
@@ -13529,7 +13529,7 @@
       "id": "game-horde-b098",
       "title": "Belknap Crater Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
       "position": {
         "x": 2125.24,
         "y": 1150.22
@@ -13548,7 +13548,7 @@
       "id": "game-horde-b138",
       "title": "Twin Craters Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Belknap Caves Ambush Camp.",
       "position": {
         "x": 2196.63,
         "y": 1922.07
@@ -13567,7 +13567,7 @@
       "id": "game-horde-b290",
       "title": "Patjens Lakes Horde",
       "type": "horde",
-      "note": "Size: 100 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "note": "Size: 100 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
       "position": {
         "x": 842.8,
         "y": 926.66
@@ -13586,7 +13586,7 @@
       "id": "game-horde-b328",
       "title": "Bear Creek Hot Springs Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Bear Creek Hot Springs Ambush Camp.",
       "position": {
         "x": 1204.57,
         "y": 576.64

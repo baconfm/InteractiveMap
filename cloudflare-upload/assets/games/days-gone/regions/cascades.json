@@ -10813,7 +10813,7 @@
       "id": "game-horde-c026",
       "title": "Grotto Caves Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"Lots of Sick People\"; gone again after the mission \"For an Outlaw Biker\" until the job \"There's Nothing You Can Do\" is done. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: after the mission \"Lots of Sick People\". It is gone after \"For an Outlaw Biker\", and comes back once you finish the job \"There's Nothing You Can Do\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
       "position": {
         "x": 3521.09,
         "y": 639.49
@@ -10832,7 +10832,7 @@
       "id": "game-horde-c110",
       "title": "Cascade Highway Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
       "position": {
         "x": 3450.18,
         "y": 1454.04
@@ -10851,7 +10851,7 @@
       "id": "game-horde-c163",
       "title": "Proxy Falls Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Horse Creek Ambush Camp.",
       "position": {
         "x": 3338,
         "y": 1994.91
@@ -10870,7 +10870,7 @@
       "id": "game-horde-c252",
       "title": "Little Bear Lake Horde",
       "type": "horde",
-      "note": "Size: 30 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\" and the job \"Bugged the Hell Out\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "note": "Size: 30 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\" and the job \"Bugged the Hell Out\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
       "position": {
         "x": 2441.03,
         "y": 1586.03
@@ -10889,7 +10889,7 @@
       "id": "game-horde-c284",
       "title": "O'Leary Mountain Horde",
       "type": "horde",
-      "note": "Size: 25 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "note": "Size: 25 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
       "position": {
         "x": 2869.39,
         "y": 1289.91
@@ -10908,7 +10908,7 @@
       "id": "game-horde-c299",
       "title": "White King Mine Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
       "position": {
         "x": 2538.81,
         "y": 661.18
@@ -10927,7 +10927,7 @@
       "id": "game-horde-c301",
       "title": "Death Train Horde",
       "type": "horde",
-      "note": "Size: 50 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
+      "note": "Size: 50 Freakers.\nWhen you can fight it: from the start of the game. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Radio Tower Ambush Camp.",
       "position": {
         "x": 2812.98,
         "y": 962.21
@@ -10946,7 +10946,7 @@
       "id": "game-horde-c345",
       "title": "Horse Lake Horde",
       "type": "horde",
-      "note": "Size: 25 Freakers.\nSpawn conditions: after the mission \"No One Saw It Coming\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
+      "note": "Size: 25 Freakers.\nWhen you can fight it: after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Jefferson Rail Tunnel Ambush Camp.",
       "position": {
         "x": 3033.11,
         "y": 883.09

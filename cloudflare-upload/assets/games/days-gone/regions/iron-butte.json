@@ -5810,7 +5810,7 @@
       "id": "game-horde-iron-butte-resort",
       "title": "Iron Butte Resort Horde",
       "type": "horde",
-      "note": "Size: 300 Freakers.\nSpawn conditions: none, it is there from the start of the game.\nAccess: the story keeps the area closed off until Iron Butte opens.\nIt stays in this spot day and night.\nAny you kill early count toward the job \"Keep Them Safe\", where you wipe it out.\nThat job opens after the mission \"Ascending From the Underworld\".",
+      "note": "Size: 300 Freakers.\nWhen you can fight it: as soon as Iron Butte opens, after the mission \"Don't Get Caught\".\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nIt stays in this spot day and night.\nYou can kill it before the job \"Keep Them Safe\", but get every last one. If you miss even one, the whole horde is back for the job.\nThat job opens after the mission \"Ascending From the Underworld\".",
       "position": {
         "x": 923.8,
         "y": 2518.7

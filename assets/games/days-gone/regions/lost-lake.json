@@ -12387,7 +12387,7 @@
       "id": "game-horde-ll054",
       "title": "River Flow Farms Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"You Could Have Done More\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: after the mission \"Not Like I Got a Choice\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
       "position": {
         "x": 3861.86,
         "y": 2142.26
@@ -12406,7 +12406,7 @@
       "id": "game-horde-ll058",
       "title": "Sherman's Camp Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: after the mission \"You Could Have Done More\"; not during the job \"On Tonight's Menu\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: after the mission \"Not Like I Got a Choice\", but not during the job \"On Tonight's Menu\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Deerborn Ambush Camp.",
       "position": {
         "x": 3492.66,
         "y": 2473.3
@@ -12425,7 +12425,7 @@
       "id": "game-horde-ll180",
       "title": "Berley Lake Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: as soon as Lost Lake opens, after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
       "position": {
         "x": 2929.53,
         "y": 3557.24
@@ -12444,7 +12444,7 @@
       "id": "game-horde-ll232",
       "title": "Wapinitia Road Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: as soon as Lost Lake opens, after the mission \"We've All Done Things\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
       "position": {
         "x": 2433.31,
         "y": 3261.91
@@ -12463,7 +12463,7 @@
       "id": "game-horde-ll296",
       "title": "Westfir Horde",
       "type": "horde",
-      "note": "Size: 75 Freakers.\nSpawn conditions: none, it is there from the start of the game; not while the mission \"Don't Get Caught\" is waiting to be started. Never during a story mission.\nAccess: Lost Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "note": "Size: 75 Freakers.\nWhen you can fight it: as soon as Lost Lake opens, after the mission \"We've All Done Things\". It is missing while \"Don't Get Caught\" is your next mission, and comes back after it. It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
       "position": {
         "x": 2295.66,
         "y": 2651.15
@@ -12482,7 +12482,7 @@
       "id": "game-horde-ll350",
       "title": "Metolius Lava Cave Horde",
       "type": "horde",
-      "note": "Size: 150 Freakers.\nSpawn conditions: after the mission \"Flow Like Buried Rivers\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
+      "note": "Size: 150 Freakers.\nWhen you can fight it: after the mission \"Flow Like Buried Rivers\". It is not there during story missions.\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Berley Lake Ambush Camp.",
       "position": {
         "x": 2836.04,
         "y": 2454.72
@@ -12501,7 +12501,7 @@
       "id": "game-horde-sawmill",
       "title": "Old Sawmill Horde",
       "type": "horde",
-      "note": "Size: 500 Freakers.\nSpawn conditions: none, it is there from the start of the game.\nAccess: the story keeps the area closed off until Lost Lake opens.\nAny you kill early count toward the job \"I'll Save Some for You\", where you wipe it out.\nThat job opens after the jobs \"Another Militia Attack\", \"Kill Every One of the Bastards\", \"The Last of 'Em\" and \"Nose Down, They Feed Ya\".\nAbout 300 are out at once, and the rest come in as you kill them.",
+      "note": "Size: 500 Freakers.\nWhen you can fight it: as soon as Lost Lake opens, after the mission \"We've All Done Things\".\nThe north is closed from \"Riding Nomad Again\" until you finish \"Ascending From the Underworld\", so you can't get here in between.\nYou can kill it before the job \"I'll Save Some for You\", but get every last one. If you miss even one, the whole horde is back for the job.\nThat job opens after the jobs \"Another Militia Attack\", \"Kill Every One of the Bastards\", \"The Last of 'Em\" and \"Nose Down, They Feed Ya\".\nAbout 300 are out at once, and the rest come in as you kill them.",
       "position": {
         "x": 3100.9,
         "y": 3211.4

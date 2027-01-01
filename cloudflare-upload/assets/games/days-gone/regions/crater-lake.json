@@ -16640,7 +16640,7 @@
       "id": "game-horde-cl090",
       "title": "Rimview Ranch Horde",
       "type": "horde",
-      "note": "Size: 150 Freakers.\nSpawn conditions: after clearing the Rimview Ranch Infestation and the Tumblebug River Infestation. Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
+      "note": "Size: 150 Freakers.\nWhen you can fight it: after you clear the Rimview Ranch and Tumblebug River infestations. It is not there during story missions.\nThe south closes with \"Shadow of Death\" and only opens again after \"For an Outlaw Biker\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
       "position": {
         "x": 2593.72,
         "y": 4456.71
@@ -16659,7 +16659,7 @@
       "id": "game-horde-cl285",
       "title": "Mt. Bailey Horde",
       "type": "horde",
-      "note": "Size: 300 Freakers.\nSpawn conditions: none, it is there from the start of the game. Never during a story mission.\nAccess: Crater Lake opens later in the story.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Spruce Lake Ambush Camp.",
+      "note": "Size: 300 Freakers.\nWhen you can fight it: as soon as the south opens, after the mission \"A War We Can Win\". It is not there during story missions.\nThe south closes with \"Shadow of Death\" and only opens again after \"For an Outlaw Biker\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Spruce Lake Ambush Camp.",
       "position": {
         "x": 651.24,
         "y": 4170.2
@@ -16678,7 +16678,7 @@
       "id": "game-horde-cl355",
       "title": "McLeod Ridge Horde",
       "type": "horde",
-      "note": "Size: 150 Freakers.\nSpawn conditions: after the mission \"This Could Be It\". Never during a story mission.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
+      "note": "Size: 150 Freakers.\nWhen you can fight it: after the mission \"This Could Be It\". It is not there during story missions.\nThe south closes with \"Shadow of Death\" and only opens again after \"For an Outlaw Biker\", so you can't get here in between.\nDay, 06:30 to 17:30 game time: asleep in this den. Night: moves between its feeding and water spots.\nIf you leave it half killed, it grows back by up to 20 a game day, less for each infestation you clear in its region. Once wiped out, it stays gone.\nShown on the in-game map after clearing the Cascade Lakes Railway Ambush Camp.",
       "position": {
         "x": 1470.46,
         "y": 3819.6
